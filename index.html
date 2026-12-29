@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>DJI-Drone — Simulator Terbang Drone 3D</title>
 
-  <!-- Tailwind CSS CDN untuk UI glassmorphism responsif -->
+  <!-- Tailwind CSS CDN untuk tata letak glassmorphism responsif -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter & JetBrains Mono untuk telemetri tajam -->
+  <!-- Google Fonts: Inter & JetBrains Mono untuk telemetri presisi -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -59,7 +59,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Kanvas utama memenuhi layar */
+    /* Kanvas utama 3D memenuhi seluruh viewport */
     #gameCanvas {
       position: fixed;
       inset: 0;
@@ -69,9 +69,9 @@
       z-index: 1;
     }
 
-    /* Efek Glassmorphism UI DJI Fly */
+    /* Panel Glassmorphism bergaya DJI Fly */
     .glass-panel {
-      background: rgba(9, 13, 24, 0.72);
+      background: rgba(9, 13, 24, 0.76);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -79,7 +79,7 @@
     }
 
     .glass-pill {
-      background: rgba(9, 13, 24, 0.62);
+      background: rgba(9, 13, 24, 0.66);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -88,26 +88,26 @@
     /* Dual Virtual Joystick */
     .joystick-zone {
       position: relative;
-      width: 126px;
-      height: 126px;
+      width: 120px;
+      height: 120px;
       border-radius: 9999px;
-      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.38) 0%, rgba(15, 23, 42, 0.72) 72%, rgba(255, 255, 255, 0.08) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.36) 0%, rgba(15, 23, 42, 0.74) 72%, rgba(255, 255, 255, 0.08) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
       box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.6), 0 6px 20px rgba(0, 0, 0, 0.45);
       touch-action: none;
     }
 
     @media (min-width: 768px) {
       .joystick-zone {
-        width: 144px;
-        height: 144px;
+        width: 142px;
+        height: 142px;
       }
     }
 
     @media (max-height: 520px) {
       .joystick-zone {
-        width: 108px;
-        height: 108px;
+        width: 102px;
+        height: 102px;
       }
     }
 
@@ -115,10 +115,10 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 50px;
-      height: 50px;
-      margin-left: -25px;
-      margin-top: -25px;
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      margin-top: -24px;
       border-radius: 9999px;
       background: radial-gradient(circle at 35% 30%, #f1f5f9 0%, #94a3b8 45%, #334155 100%);
       border: 2px solid rgba(255, 255, 255, 0.65);
@@ -139,6 +139,7 @@
       background: rgba(255, 255, 255, 0.14);
       pointer-events: none;
     }
+
     .joystick-crosshair::before {
       left: 50%;
       top: 16%;
@@ -146,6 +147,7 @@
       width: 1px;
       transform: translateX(-50%);
     }
+
     .joystick-crosshair::after {
       top: 50%;
       left: 16%;
@@ -154,18 +156,11 @@
       transform: translateY(-50%);
     }
 
-    /* Slider Gimbal Vertikal di sisi kiri */
-    .gimbal-slider-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
+    /* Slider Gimbal Tilt Vertikal di sisi kiri (-90 s/d +20 derajat) */
     .gimbal-range-vertical {
       -webkit-appearance: none;
       appearance: none;
-      width: 152px;
+      width: 146px;
       height: 28px;
       background: transparent;
       transform: rotate(-90deg);
@@ -176,14 +171,14 @@
 
     @media (max-height: 520px) {
       .gimbal-range-vertical {
-        width: 120px;
+        width: 112px;
       }
     }
 
     .gimbal-range-vertical::-webkit-slider-runnable-track {
       height: 6px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(249, 115, 22, 0.9) 0%, rgba(6, 182, 212, 0.75) 82%, rgba(255, 255, 255, 0.65) 100%);
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.92) 0%, rgba(6, 182, 212, 0.78) 82%, rgba(255, 255, 255, 0.72) 100%);
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
@@ -202,7 +197,7 @@
     .gimbal-range-vertical::-moz-range-track {
       height: 6px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(249, 115, 22, 0.9) 0%, rgba(6, 182, 212, 0.75) 82%, rgba(255, 255, 255, 0.65) 100%);
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.92) 0%, rgba(6, 182, 212, 0.78) 82%, rgba(255, 255, 255, 0.72) 100%);
     }
 
     .gimbal-range-vertical::-moz-range-thumb {
@@ -230,19 +225,19 @@
       );
     }
 
-    /* Animasi 4 LED Hijau Berurutan Charging Hub */
+    /* Animasi 4 LED Hijau Berurutan pada Charging Hub */
     .hub-led {
       width: 11px;
       height: 11px;
       border-radius: 9999px;
       background: #1e293b;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       transition: background 0.15s ease, box-shadow 0.15s ease;
     }
 
     .hub-led.solid {
       background: #22c55e;
-      box-shadow: 0 0 10px #22c55e, 0 0 18px rgba(34, 197, 94, 0.7);
+      box-shadow: 0 0 10px #22c55e, 0 0 18px rgba(34, 197, 94, 0.72);
       border-color: #bbf7d0;
     }
 
@@ -260,12 +255,12 @@
     }
 
     .hub-led.blink {
-      animation: ledSequentialPulse 0.65s infinite ease-in-out;
+      animation: ledSequentialPulse 0.68s infinite ease-in-out;
     }
 
-    /* Animasi Cabut-Pasang Baterai pada UI Drone Bay */
+    /* Animasi cabut-pasang baterai di kompartemen drone */
     .battery-cartridge {
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
     }
 
     .battery-cartridge.ejecting {
@@ -278,7 +273,7 @@
       opacity: 0.2;
     }
 
-    /* Animasi pulse tombol Connect & Fly */
+    /* Animasi glow tombol CONNECT & FLY */
     @keyframes djiPulseGlow {
       0%, 100% {
         box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55), 0 10px 28px rgba(249, 115, 22, 0.35);
@@ -287,49 +282,57 @@
         box-shadow: 0 0 0 10px rgba(249, 115, 22, 0), 0 12px 34px rgba(249, 115, 22, 0.55);
       }
     }
+
     .btn-connect-glow {
       animation: djiPulseGlow 2.2s infinite;
     }
 
-    /* Blink indikator REC & Pairing LED */
+    /* Animasi berkedip LED pairing & REC */
     @keyframes fastBlink {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0.2; }
     }
+
     .blink-fast {
-      animation: fastBlink 0.55s infinite;
+      animation: fastBlink 0.52s infinite;
     }
+
     .blink-slow {
       animation: fastBlink 1.15s infinite;
     }
 
-    /* Animasi transisi Goggles switch */
+    /* Transisi kilat saat berpindah Remote <-> FPV Goggles */
     @keyframes visorFlash {
       0% { opacity: 0; }
       35% { opacity: 0.92; }
       100% { opacity: 0; }
     }
+
     .visor-flash {
-      animation: visorFlash 0.5s ease-out forwards;
+      animation: visorFlash 0.48s ease-out forwards;
     }
 
-    /* Scrollbar halus di modal baterai */
+    /* Scrollbar rapi untuk modal Battery Manager & error panel */
     .nice-scroll::-webkit-scrollbar {
       width: 6px;
     }
+
     .nice-scroll::-webkit-scrollbar-track {
       background: rgba(15, 23, 42, 0.4);
       border-radius: 999px;
     }
+
     .nice-scroll::-webkit-scrollbar-thumb {
       background: rgba(148, 163, 184, 0.45);
       border-radius: 999px;
     }
 
-    /* Tombol taktil game */
+    /* Efek tekan tombol taktil */
     .game-btn {
       transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
     }
+
     .game-btn:active {
       transform: scale(0.94);
     }
@@ -337,12 +340,12 @@
 </head>
 <body>
 
-  <!-- Kanvas 3D Three.js Utama -->
+  <!-- Kanvas Utama 3D Three.js -->
   <canvas id="gameCanvas"></canvas>
 
-  <!-- Overlay Transisi Kamera FPV / Goggles -->
+  <!-- Overlay Transisi Optical Link (Mode Remote <-> Mode FPV Goggles) -->
   <div id="cameraFlash" class="fixed inset-0 z-30 pointer-events-none opacity-0 bg-slate-950 flex items-center justify-center">
-    <div class="text-cyan-400 font-mono-tech text-sm tracking-widest uppercase border border-cyan-400/40 px-4 py-2 rounded-full bg-slate-900/90">
+    <div class="text-cyan-400 font-mono-tech text-xs sm:text-sm tracking-widest uppercase border border-cyan-400/40 px-4 py-2 rounded-full bg-slate-900/90">
       SWITCHING OPTICAL LINK...
     </div>
   </div>
@@ -351,8 +354,7 @@
        OVERLAY FPV GOGGLES (OSD + VISOR LENSA) - AKTIF DI MODE FPV
        ===================================================================== -->
   <div id="fpvOverlay" class="fixed inset-0 z-10 pointer-events-none hidden fpv-scanlines">
-    <!-- Frame Sudut Goggles -->
-    <div class="absolute inset-4 sm:inset-8 border border-cyan-400/20 rounded-[44px] pointer-events-none"></div>
+    <div class="absolute inset-4 sm:inset-8 border border-cyan-400/20 rounded-[40px] pointer-events-none"></div>
 
     <!-- Artificial Horizon Tengah -->
     <div id="fpvHorizonWrap" class="absolute left-1/2 top-1/2 w-56 h-56 -ml-28 -mt-28 flex items-center justify-center">
@@ -361,13 +363,12 @@
         <span class="w-3 h-3 border-2 border-orange-400 rounded-full"></span>
         <span class="w-12 h-[2px] bg-cyan-300/80 shadow-[0_0_8px_rgba(34,211,238,0.8)]"></span>
       </div>
-      <!-- Tanda derajat gimbal center -->
-      <div id="fpvGimbalMark" class="absolute bottom-4 font-mono-tech text-[11px] text-cyan-200/90 bg-slate-950/55 px-2 py-0.5 rounded-full border border-cyan-300/30">
+      <div id="fpvGimbalMark" class="absolute bottom-4 font-mono-tech text-[11px] text-cyan-200/90 bg-slate-950/60 px-2 py-0.5 rounded-full border border-cyan-300/30">
         GIMBAL 0°
       </div>
     </div>
 
-    <!-- Indikator kiri FPV (Mode & Speed) -->
+    <!-- OSD Kiri FPV -->
     <div class="absolute left-5 sm:left-10 top-1/2 -translate-y-1/2 flex flex-col gap-2 font-mono-tech text-xs text-cyan-100/90">
       <div class="bg-slate-950/55 border border-cyan-400/25 px-2.5 py-1 rounded-lg">
         SPD <span id="fpvSpeed" class="font-bold text-white">0.0</span> m/s
@@ -377,7 +378,7 @@
       </div>
     </div>
 
-    <!-- Indikator kanan FPV (Altitude & Home Distance) -->
+    <!-- OSD Kanan FPV -->
     <div class="absolute right-5 sm:right-10 top-1/2 -translate-y-1/2 flex flex-col gap-2 font-mono-tech text-xs text-cyan-100/90 text-right">
       <div class="bg-slate-950/55 border border-cyan-400/25 px-2.5 py-1 rounded-lg">
         ALT <span id="fpvAlt" class="font-bold text-white">0.0</span> m
@@ -387,8 +388,8 @@
       </div>
     </div>
 
-    <!-- Status Bawah FPV -->
-    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-3 font-mono-tech text-[11px] bg-slate-950/65 px-4 py-1.5 rounded-full border border-white/15">
+    <!-- Bar Status Bawah FPV -->
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2.5 sm:gap-3 font-mono-tech text-[10px] sm:text-[11px] bg-slate-950/65 px-3.5 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
       <span class="flex items-center gap-1.5 text-red-400 font-bold">
         <span class="w-2 h-2 rounded-full bg-red-500 blink-slow"></span> REC
       </span>
@@ -404,13 +405,13 @@
   <!-- =====================================================================
        TOAST NOTIFICATIONS (Pengganti alert() / confirm())
        ===================================================================== -->
-  <div id="toastContainer" class="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-4"></div>
+  <div id="toastContainer" class="fixed top-20 sm:top-24 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-4"></div>
 
   <!-- =====================================================================
-       PANEL ERROR PEMUATAN .GLB (Tetap terlihat sampai ditutup user)
+       PANEL ERROR PEMUATAN FILE .GLB
        ===================================================================== -->
-  <div id="glbErrorPanel" class="fixed top-24 left-1/2 -translate-x-1/2 z-40 hidden w-[calc(100%-1.5rem)] max-w-md">
-    <div class="glass-panel rounded-2xl border border-rose-500/60 bg-rose-950/90 p-3.5 shadow-2xl">
+  <div id="glbErrorPanel" class="fixed top-24 sm:top-28 left-1/2 -translate-x-1/2 z-40 hidden w-[calc(100%-1.5rem)] max-w-md">
+    <div class="glass-panel rounded-2xl border border-rose-500/60 bg-rose-950/92 p-3.5 shadow-2xl">
       <div class="flex items-start justify-between gap-2 mb-2">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-rose-500 blink-fast shrink-0"></span>
@@ -422,13 +423,13 @@
       </div>
       <div id="glbErrorList" class="flex flex-col gap-1.5 max-h-36 overflow-y-auto nice-scroll text-[11px] font-mono-tech text-rose-100"></div>
       <div class="mt-2 pt-2 border-t border-rose-400/20 text-[10px] text-rose-200/85 leading-snug">
-        Model 3D fallback tetap aktif agar simulator bisa dimainkan. Pastikan file .glb berada di folder yang sama (case-sensitive) dan dijalankan melalui HTTP server (bukan file://).
+        Model 3D fallback tetap aktif agar simulator bisa dimainkan. Pastikan file .glb berada di folder yang sama (huruf besar/kecil sesuai) dan dijalankan lewat HTTP server (bukan file://).
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       BANNER STATUS PAIRING (Saat menekan CONNECT & FLY)
+       BANNER STATUS PAIRING (Muncul saat CONNECT & FLY ditekan)
        ===================================================================== -->
   <div id="pairingBanner" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 hidden pointer-events-none">
     <div class="glass-panel rounded-2xl px-6 py-4 flex flex-col items-center gap-2.5 border border-amber-400/40 min-w-[260px]">
@@ -436,7 +437,7 @@
         <div id="pairLedDot" class="w-4 h-4 rounded-full bg-amber-400 blink-fast shadow-[0_0_16px_rgba(245,158,11,0.9)]"></div>
         <span id="pairTitle" class="font-bold tracking-wide text-sm text-amber-300">PAIRING DRONE...</span>
       </div>
-      <p id="pairSubtitle" class="text-xs text-slate-300 font-mono-tech text-center">Menyalakan layar remote & mengunci sinyal O4</p>
+      <p id="pairSubtitle" class="text-xs text-slate-300 font-mono-tech text-center">Menyalakan layar remote &amp; mengunci sinyal O4</p>
       <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
         <div id="pairProgress" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 w-0 transition-all duration-150"></div>
       </div>
@@ -446,13 +447,12 @@
   <!-- =====================================================================
        MENU UTAMA INSTAN (< 1 DETIK)
        ===================================================================== -->
-  <div id="mainMenu" class="fixed inset-0 z-30 flex flex-col justify-between p-4 sm:p-6 bg-gradient-to-t from-slate-950/88 via-slate-950/35 to-slate-950/55">
+  <div id="mainMenu" class="fixed inset-0 z-30 flex flex-col justify-between p-3.5 sm:p-6 bg-gradient-to-t from-slate-950/88 via-slate-950/32 to-slate-950/58">
     <!-- Bar Atas Menu -->
-    <div class="flex items-start justify-between gap-3">
+    <div class="flex flex-wrap items-start justify-between gap-2.5">
       <!-- Branding -->
-      <div class="glass-pill rounded-2xl px-4 py-2.5 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/30">
-          <!-- Ikon Drone SVG -->
+      <div class="glass-pill rounded-2xl px-3.5 py-2.5 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/30 shrink-0">
           <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/>
             <path d="M7 7l3 3m7-3l-3 3M7 17l3-3m7 3l-3-3"/>
@@ -461,55 +461,59 @@
         </div>
         <div>
           <div class="text-base sm:text-lg font-extrabold tracking-tight leading-none">DJI-Drone <span class="text-orange-400 font-semibold text-xs align-top">3D</span></div>
-          <div class="text-[11px] text-slate-300 mt-0.5">Flight Simulator & FPV Cockpit</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">Flight Simulator &amp; FPV Cockpit</div>
         </div>
       </div>
 
-      <!-- Tombol Kanan Atas: Mode AR Kamera + Indikator Loading GLB -->
-      <div class="flex flex-col items-end gap-2">
-        <a href="ar.html" class="game-btn glass-pill hover:border-cyan-400/70 hover:bg-cyan-500/20 text-cyan-200 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border border-cyan-400/35">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Kanan Atas Menu: Status Unduhan .GLB Berurutan + Tombol Mode AR Kamera -->
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <div id="assetStatusBadge" class="glass-pill rounded-xl px-3 py-2 flex flex-col gap-1 min-w-[185px] sm:min-w-[235px] text-[10px] font-mono-tech text-slate-300">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="assetStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+              <span id="assetStatusText" class="truncate">3D Siap • Menyiapkan antrean...</span>
+            </div>
+            <span id="assetProgressPct" class="font-bold text-amber-300 shrink-0">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden border border-white/10">
+            <div id="assetProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150"></div>
+          </div>
+          <div id="assetProgressMeta" class="text-[9px] text-slate-400 flex items-center justify-between gap-2">
+            <span>Mode berurutan (tanpa timeout)</span>
+            <span>0/5</span>
+          </div>
+        </div>
+
+        <a href="ar.html" class="game-btn glass-pill rounded-xl px-3 py-2 text-[11px] font-semibold text-cyan-200 border border-cyan-400/40 hover:bg-cyan-500/20 flex items-center gap-1.5 whitespace-nowrap" title="Buka Mode AR Kamera">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-            <circle cx="12" cy="13" r="4"/>
+            <circle cx="12" cy="13" r="3.5"/>
           </svg>
-          Mode AR Kamera
+          <span>Mode AR Kamera</span>
         </a>
-
-        <!-- Indikator kecil loading latar belakang .glb -->
-        <div id="assetStatusBadge" class="glass-pill rounded-xl px-3 py-1.5 flex items-center gap-2 text-[10px] font-mono-tech text-slate-300">
-          <span id="assetStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="assetStatusText">3D Siap • Memuat .glb...</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Area Tengah Kosong agar Preview Drone 3D di Landasan "H" terlihat jelas -->
-    <div class="flex-1 flex flex-col items-center justify-center pointer-events-none">
-      <div class="hidden sm:flex items-center gap-2 glass-pill px-3.5 py-1 rounded-full text-[11px] text-slate-200/90 mt-28">
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        Live Preview di Homepoint "H" — Siap Terbang &lt; 1 Detik
       </div>
     </div>
 
     <!-- Panel Bawah Pemilihan Drone & Tombol CONNECT & FLY -->
     <div class="w-full max-w-3xl mx-auto flex flex-col gap-3">
-      <!-- Daftar Status File GLB Ringkas -->
+      <!-- Badge Status 5 File GLB Sesuai Urutan Unduhan -->
       <div class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono-tech">
-        <span id="badgeNeo" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">Neo-v1.glb: •</span>
-        <span id="badgeMavic" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">mavic-v1.glb: •</span>
-        <span id="badgeRemote" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">remote-v1.glb: •</span>
-        <span id="badgeGoggles" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">goggles-v1.glb: •</span>
+        <span id="badgeNeo" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">1. Neo-v1.glb: Antre</span>
+        <span id="badgeRemote" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">2. remote-v1.glb: Antre</span>
+        <span id="badgeMap" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">3. map-v1.glb: Antre</span>
+        <span id="badgeMavic" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">4. mavic-v1.glb: Antre</span>
+        <span id="badgeGoggles" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">5. goggles-v1.glb: Antre</span>
       </div>
 
       <!-- Pilihan Drone Cards -->
       <div class="grid grid-cols-2 gap-3">
         <!-- DJI Neo Card -->
         <button id="selectNeoBtn" type="button" class="game-btn glass-panel text-left rounded-2xl p-3 sm:p-4 border-2 border-orange-500 bg-orange-500/10 hover:bg-orange-500/15 transition-all relative overflow-hidden">
-          <div class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-orange-400 shadow-[0_0_8px_#f97316]" id="neoCheck"></div>
+          <div id="neoCheck" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-orange-400 shadow-[0_0_8px_#f97316]"></div>
           <div class="text-[10px] font-mono-tech uppercase tracking-wider text-orange-300">Cinewhoop Ringan</div>
           <div class="text-base sm:text-xl font-extrabold text-white mt-0.5">DJI Neo</div>
           <div class="text-[11px] text-slate-300 mt-1 hidden sm:block">Pelindung baling-baling penuh, lincah bermanuver melewati ring checkpoint.</div>
-          <div class="flex items-center gap-2 mt-2 text-[10px] font-mono-tech text-slate-200">
+          <div class="flex flex-wrap items-center gap-1.5 mt-2 text-[10px] font-mono-tech text-slate-200">
             <span class="bg-slate-800/80 px-2 py-0.5 rounded-md">AGI 95</span>
             <span class="bg-slate-800/80 px-2 py-0.5 rounded-md">135g</span>
             <span class="bg-slate-800/80 px-2 py-0.5 rounded-md">HD</span>
@@ -518,11 +522,11 @@
 
         <!-- DJI Mavic Card -->
         <button id="selectMavicBtn" type="button" class="game-btn glass-panel text-left rounded-2xl p-3 sm:p-4 border-2 border-white/15 hover:border-cyan-400/60 hover:bg-cyan-500/10 transition-all relative overflow-hidden">
-          <div class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-slate-600" id="mavicCheck"></div>
+          <div id="mavicCheck" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-slate-600"></div>
           <div class="text-[10px] font-mono-tech uppercase tracking-wider text-cyan-300">Pro Aerial Cinema</div>
           <div class="text-base sm:text-xl font-extrabold text-white mt-0.5">DJI Mavic</div>
           <div class="text-[11px] text-slate-300 mt-1 hidden sm:block">Stabil di kecepatan tinggi, gimbal presisi, jangkauan jelajah luas.</div>
-          <div class="flex items-center gap-2 mt-2 text-[10px] font-mono-tech text-slate-200">
+          <div class="flex flex-wrap items-center gap-1.5 mt-2 text-[10px] font-mono-tech text-slate-200">
             <span class="bg-slate-800/80 px-2 py-0.5 rounded-md">SPD 96</span>
             <span class="bg-slate-800/80 px-2 py-0.5 rounded-md">900g</span>
             <span class="bg-slate-800/80 px-2 py-0.5 rounded-md">4K</span>
@@ -543,13 +547,13 @@
   </div>
 
   <!-- =====================================================================
-       IN-FLIGHT HUD (Aktif Setelah CONNECT & FLY)
+       IN-FLIGHT HUD (Aktif Setelah Pairing Selesai)
        ===================================================================== -->
   <div id="flightHud" class="fixed inset-0 z-20 pointer-events-none hidden">
     <!-- BAR ATAS TELEMETRI -->
     <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-3 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
-      <!-- Status Kiri: Home, Altitude, Speed, Rings -->
-      <div class="pointer-events-auto glass-pill rounded-2xl px-2.5 sm:px-3.5 py-1.5 flex items-center gap-2 sm:gap-3.5 text-[11px] sm:text-xs font-mono-tech">
+      <!-- Kiri: Status, Home, Altitude, Speed, Rings -->
+      <div class="pointer-events-auto glass-pill rounded-2xl px-2.5 sm:px-3.5 py-1.5 flex items-center gap-2 sm:gap-3.5 text-[10px] sm:text-xs font-mono-tech">
         <span id="statusBadge" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold text-[10px]">
           LANDED
         </span>
@@ -571,31 +575,28 @@
         </div>
       </div>
 
-      <!-- Status Kanan: Baterai, Kamera, Suara, Mode AR -->
-      <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
-        <!-- Baterai Pill (Klik untuk buka Battery Manager saat mendarat) -->
-        <button id="hudBatteryBtn" type="button" class="game-btn glass-pill rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 font-mono-tech text-[11px] sm:text-xs border border-emerald-400/35 hover:border-emerald-400">
+      <!-- Kanan: Baterai, Mode Terbang, Kamera, Audio, Mode AR -->
+      <div class="pointer-events-auto flex items-center gap-1 sm:gap-2">
+        <button id="hudBatteryBtn" type="button" class="game-btn glass-pill rounded-xl px-2 sm:px-2.5 py-1.5 flex items-center gap-1.5 font-mono-tech text-[10px] sm:text-xs border border-emerald-400/35 hover:border-emerald-400" title="Buka Battery Manager">
           <span id="hudBatIcon" class="w-5 h-2.5 rounded-sm border border-white/60 p-[1px] flex items-center">
             <span id="hudBatBar" class="h-full bg-emerald-400 rounded-[1px]" style="width:100%"></span>
           </span>
           <span id="hudBatText" class="font-bold text-emerald-300">100%</span>
         </button>
 
-        <!-- Toggle Normal / Sport Mode -->
         <button id="btnFlightMode" type="button" class="game-btn glass-pill rounded-xl px-2 sm:px-2.5 py-1.5 text-[10px] sm:text-xs font-bold font-mono-tech text-cyan-300 border border-cyan-400/35">
           N-MODE
         </button>
 
-        <!-- Toggle Kamera: Remote (3rd Person) vs FPV Goggles -->
-        <button id="btnCamToggle" type="button" class="game-btn glass-pill rounded-xl px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-xs font-bold flex items-center gap-1.5 border border-orange-400/45 text-orange-200 hover:bg-orange-500/20">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <button id="btnCamToggle" type="button" class="game-btn glass-pill rounded-xl px-2 sm:px-3 py-1.5 text-[10px] sm:text-xs font-bold flex items-center gap-1.5 border border-orange-400/45 text-orange-200 hover:bg-orange-500/20">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M2 8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4l-2-3h-4l-2 3H4a2 2 0 0 1-2-2V8z"/>
             <circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/>
           </svg>
-          <span id="camToggleLabel">FPV Goggles</span>
+          <span id="camToggleLabel" class="hidden sm:inline">FPV Goggles</span>
+          <span class="sm:hidden">CAM</span>
         </button>
 
-        <!-- Mute Audio -->
         <button id="btnAudioToggle" type="button" class="game-btn glass-pill rounded-xl p-1.5 text-slate-200 hover:text-white" title="Suara / Mute">
           <svg id="audioIconOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -607,9 +608,8 @@
           </svg>
         </button>
 
-        <!-- Tombol Kecil Mode AR Kamera ke ar.html -->
-        <a href="ar.html" class="game-btn glass-pill rounded-xl px-2.5 py-1.5 text-[10px] sm:text-xs font-semibold text-cyan-200 border border-cyan-400/40 hover:bg-cyan-500/20 flex items-center gap-1" title="Buka Mode AR Kamera">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <a href="ar.html" class="game-btn glass-pill rounded-xl px-2 sm:px-2.5 py-1.5 text-[10px] sm:text-xs font-semibold text-cyan-200 border border-cyan-400/40 hover:bg-cyan-500/20 flex items-center gap-1 whitespace-nowrap" title="Buka Mode AR Kamera">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
             <circle cx="12" cy="13" r="3.5"/>
           </svg>
@@ -619,21 +619,36 @@
       </div>
     </div>
 
+    <!-- INDIKATOR DOWNLOAD .GLB BERURUTAN SAAT TERBANG (0% - 100%) -->
+    <div id="hudAssetLoader" class="absolute top-12 sm:top-14 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+      <div class="glass-pill rounded-xl px-3 py-1.5 flex items-center gap-2.5 text-[10px] font-mono-tech text-slate-200 border border-cyan-400/25 min-w-[220px] sm:min-w-[270px]">
+        <span id="hudAssetDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+        <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="hudAssetText" class="truncate">Menyiapkan unduhan .glb...</span>
+            <span id="hudAssetPct" class="font-bold text-amber-300 shrink-0">0%</span>
+          </div>
+          <div class="w-full h-1 bg-slate-800/90 rounded-full overflow-hidden">
+            <div id="hudAssetBar" class="h-full w-0 bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- SLIDER GIMBAL TILT (-90° s/d +20°) DI SISI KIRI -->
     <div class="pointer-events-auto absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 glass-pill rounded-2xl py-2.5 px-1.5 flex flex-col items-center gap-1.5">
-      <button id="gimbalUpBtn" type="button" class="text-[9px] font-mono-tech text-cyan-300 font-bold hover:text-white px-1">+20°</button>
-      <div class="relative w-8 h-[154px] max-h-[30vh] flex items-center justify-center">
+      <button id="gimbalUpBtn" type="button" class="text-[9px] font-mono-tech text-cyan-300 font-bold hover:text-white px-1 cursor-pointer">+20°</button>
+      <div class="relative w-8 h-[148px] max-h-[30vh] flex items-center justify-center">
         <input id="gimbalSlider" type="range" min="-90" max="20" step="1" value="0" class="gimbal-range-vertical" aria-label="Gimbal Tilt" />
       </div>
-      <button id="gimbalDownBtn" type="button" class="text-[9px] font-mono-tech text-orange-300 font-bold hover:text-white px-1">-90°</button>
+      <button id="gimbalDownBtn" type="button" class="text-[9px] font-mono-tech text-orange-300 font-bold hover:text-white px-1 cursor-pointer">-90°</button>
       <div id="gimbalValueLabel" class="font-mono-tech text-[10px] font-bold text-white bg-slate-900/90 px-1.5 py-0.5 rounded-md border border-white/15">
         0°
       </div>
     </div>
 
-    <!-- PANEL AKSI SISI KANAN: Takeoff/Land, RTH, Battery Manager, Menu -->
+    <!-- PANEL AKSI SISI KANAN: Takeoff/Land, RTH, Battery Hub, Menu -->
     <div class="pointer-events-auto absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 flex flex-col gap-2">
-      <!-- Takeoff / Land -->
       <button id="btnTakeoffLand" type="button" class="game-btn glass-panel rounded-2xl w-14 h-14 sm:w-16 sm:h-16 flex flex-col items-center justify-center gap-0.5 border border-emerald-400/50 hover:bg-emerald-500/20">
         <svg id="takeoffIcon" class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
           <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
@@ -641,13 +656,11 @@
         <span id="takeoffLabel" class="text-[9px] font-bold uppercase text-emerald-200 tracking-wide">Takeoff</span>
       </button>
 
-      <!-- RTH Homepoint "H" -->
       <button id="btnRth" type="button" class="game-btn glass-panel rounded-2xl w-14 h-12 sm:w-16 sm:h-14 flex flex-col items-center justify-center gap-0.5 border border-amber-400/40 hover:bg-amber-500/20">
         <span class="text-sm font-black text-amber-400 leading-none">H</span>
         <span class="text-[9px] font-bold uppercase text-amber-200 tracking-wide">RTH</span>
       </button>
 
-      <!-- Battery Manager & Charging Hub -->
       <button id="btnBatteryManager" type="button" class="game-btn glass-panel rounded-2xl w-14 h-14 sm:w-16 sm:h-16 flex flex-col items-center justify-center gap-0.5 border border-cyan-400/45 hover:bg-cyan-500/20 relative">
         <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><path d="M7 10v4m4-4v4"/>
@@ -656,14 +669,12 @@
         <span id="hubChargingDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 blink-slow"></span>
       </button>
 
-      <!-- Kembali ke Menu -->
       <button id="btnBackMenu" type="button" class="game-btn glass-panel rounded-2xl w-14 h-10 sm:w-16 sm:h-11 flex items-center justify-center text-[10px] font-bold text-slate-300 hover:text-white border border-white/15">
         MENU
       </button>
     </div>
 
-    <!-- DUAL VIRTUAL JOYSTICK DI BAWAH KIRI & KANAN -->
-    <!-- Kiri: Throttle (Naik/Turun) & Yaw (Putar) -->
+    <!-- DUAL VIRTUAL JOYSTICK -->
     <div class="pointer-events-auto absolute bottom-3 left-3 sm:bottom-5 sm:left-6 flex flex-col items-center gap-1">
       <div id="joystickLeft" class="joystick-zone joystick-crosshair">
         <div id="knobLeft" class="joystick-knob"></div>
@@ -673,7 +684,6 @@
       </div>
     </div>
 
-    <!-- Kanan: Pitch (Maju/Mundur) & Roll (Geser Kiri/Kanan) -->
     <div class="pointer-events-auto absolute bottom-3 right-3 sm:bottom-5 sm:right-6 flex flex-col items-center gap-1">
       <div id="joystickRight" class="joystick-zone joystick-crosshair">
         <div id="knobRight" class="joystick-knob"></div>
@@ -683,8 +693,8 @@
       </div>
     </div>
 
-    <!-- Label Kecil Info Kokpit Remote Bawah Tengah -->
-    <div id="remoteCockpitHint" class="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-mono-tech text-slate-200/70 bg-slate-950/45 px-2.5 py-0.5 rounded-full border border-white/10 whitespace-nowrap">
+    <!-- Label Kokpit Remote Bawah Tengah -->
+    <div id="remoteCockpitHint" class="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-mono-tech text-slate-200/75 bg-slate-950/50 px-2.5 py-0.5 rounded-full border border-white/10 whitespace-nowrap">
       LIVE FEED • RC-N3 3D COCKPIT
     </div>
   </div>
@@ -694,8 +704,7 @@
        ===================================================================== -->
   <div id="batteryModal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
     <div class="glass-panel rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden border border-cyan-400/35">
-      <!-- Header Panel -->
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-slate-900/50">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-slate-900/55">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -704,7 +713,7 @@
           </div>
           <div>
             <h2 class="text-sm sm:text-base font-extrabold leading-tight">Battery Manager &amp; Charging Hub</h2>
-            <p class="text-[11px] text-slate-400">Lepas-pasang baterai drone &amp; isi daya di 3-Bay Hub (4 LED hijau berurutan)</p>
+            <p class="text-[11px] text-slate-400">Lepas-pasang baterai drone &amp; isi daya di 3-Slot Hub (4 LED hijau berurutan)</p>
           </div>
         </div>
         <button id="closeBatteryModalBtn" type="button" class="game-btn rounded-xl px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-white/15">
@@ -712,9 +721,8 @@
         </button>
       </div>
 
-      <!-- Konten Scrollable -->
       <div class="p-4 sm:p-5 overflow-y-auto nice-scroll flex flex-col gap-4">
-        <!-- 1. SLOT BATERAI DRONE (Animasi Cabut-Pasang) -->
+        <!-- 1. Kompartemen Baterai Drone -->
         <div class="rounded-2xl bg-slate-900/65 border border-white/10 p-4">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
@@ -725,13 +733,10 @@
               TERPASANG
             </span>
           </div>
-
-          <div id="droneBatteryBay" class="min-h-[92px] rounded-2xl border-2 border-dashed border-white/20 bg-slate-950/60 flex items-center justify-center p-3 relative overflow-hidden">
-            <!-- Diisi dinamis oleh JS dengan animasi slide -->
-          </div>
+          <div id="droneBatteryBay" class="min-h-[96px] rounded-2xl border-2 border-dashed border-white/20 bg-slate-950/60 flex items-center justify-center p-3 relative overflow-hidden"></div>
         </div>
 
-        <!-- 2. THREE-WAY CHARGING HUB (4 LED Hijau Berkedip Berurutan) -->
+        <!-- 2. Three-Way Charging Hub (4 LED Hijau Berurutan) -->
         <div class="rounded-2xl bg-slate-900/65 border border-emerald-400/25 p-4">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
@@ -740,24 +745,18 @@
             </div>
             <span class="text-[10px] font-mono-tech text-slate-400">PD 65W • 4-LED Indicator</span>
           </div>
-
-          <div id="chargingHubSlots" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <!-- 3 slot Charging Hub diisi dinamis oleh JS -->
-          </div>
+          <div id="chargingHubSlots" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         </div>
 
-        <!-- 3. TRAY BATERAI LEPAS (Jika baru dicabut dari Drone / Hub) -->
+        <!-- 3. Tray Baterai Lepas -->
         <div class="rounded-2xl bg-slate-900/50 border border-white/10 p-3.5">
           <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2">Baterai Di Tangan / Tray Penyimpanan</div>
-          <div id="batteryTray" class="flex flex-wrap gap-2.5 min-h-[48px] items-center">
-            <!-- Diisi dinamis oleh JS -->
-          </div>
+          <div id="batteryTray" class="flex flex-wrap gap-2.5 min-h-[48px] items-center"></div>
         </div>
       </div>
 
-      <!-- Footer -->
-      <div class="px-5 py-3 border-t border-white/10 bg-slate-900/50 flex items-center justify-between text-[11px] text-slate-300">
-        <span>Tip: Charging Hub tetap mengisi di latar belakang saat kamu terbang!</span>
+      <div class="px-5 py-3 border-t border-white/10 bg-slate-900/55 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+        <span>Tip: Charging Hub tetap mengisi daya saat kamu terbang memakai baterai lain!</span>
         <button id="doneBatteryBtn" type="button" class="game-btn px-4 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold text-xs">
           Selesai
         </button>
@@ -774,43 +773,1147 @@
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
     /* =====================================================================
-       1. KONFIGURASI GLOBAL & STATE SIMULATOR
+       1. KONFIGURASI & STATE UTAMA SIMULATOR
        ===================================================================== */
-// ... existing code ... -->
-      // Status Pemuatan Aset GLB
-      assetStatus: {
-        neo: 'loading',
-        mavic: 'loading',
-        remote: 'loading',
-        goggles: 'loading'
+    const DRONE_SPECS = {
+      neo: {
+        id: 'neo',
+        name: 'DJI Neo',
+        file: './Neo-v1.glb',
+        maxSpeedNormal: 13.5,
+        maxSpeedSport: 21.0,
+        climbSpeed: 7.5,
+        yawSpeed: 2.35,
+        maxTilt: 0.42,
+        drag: 3.1,
+        batteryDrainIdle: 0.65,
+        batteryDrainMove: 0.72,
+        targetSize: 1.05
       },
-      // Menyimpan detail pesan error jika file .glb gagal dimuat / didekompresi
+      mavic: {
+        id: 'mavic',
+        name: 'DJI Mavic',
+        file: './mavic-v1.glb',
+        maxSpeedNormal: 16.5,
+        maxSpeedSport: 26.5,
+        climbSpeed: 8.8,
+        yawSpeed: 1.95,
+        maxTilt: 0.36,
+        drag: 2.4,
+        batteryDrainIdle: 0.52,
+        batteryDrainMove: 0.62,
+        targetSize: 1.38
+      }
+    };
+
+    const state = {
+      selectedDrone: 'neo',
+      inFlight: false,
+      pairing: false,
+      paired: false,
+      flightStatus: 'landed', // 'landed' | 'takingoff' | 'flying' | 'landing' | 'rth'
+      flightMode: 'normal',   // 'normal' | 'sport'
+      cameraMode: 'remote',   // 'remote' | 'fpv'
+      gimbalDeg: 0,           // -90 (bawah) s/d +20 (atas)
+      audioEnabled: true,
+      batteryAnimating: false,
+      lowBatteryWarned20: false,
+      lowBatteryWarned10: false,
+
+      // Kinematika drone
+      pos: new THREE.Vector3(0, 0.08, 0),
+      vel: new THREE.Vector3(0, 0, 0),
+      yaw: 0,
+      tiltPitch: 0,
+      tiltRoll: 0,
+
+      // Input gabungan dari Dual Virtual Joystick & Keyboard
+      joyLeft: { x: 0, y: 0 },   // x = yaw, y = throttle
+      joyRight: { x: 0, y: 0 },  // x = roll, y = pitch
+      keys: new Set(),
+
+      // Progres Ring Checkpoint
+      ringsPassed: 0,
+      totalRings: 8,
+      ringResetTimer: null,
+
+      // Status Pemuatan Aset GLB Berurutan (Neo -> Remote -> Map -> Mavic -> Goggles)
+      assetStatus: {
+        neo: 'queued',
+        remote: 'queued',
+        map: 'queued',
+        mavic: 'queued',
+        goggles: 'queued'
+      },
+      assetProgress: {
+        neo: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' },
+        remote: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' },
+        map: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' },
+        mavic: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' },
+        goggles: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' }
+      },
       assetErrors: {},
 
-      // Sistem 3 Baterai Lepas-Pasang & Charging Hub 3-Bay
-// ... existing code ... -->
+      // Sistem 3 Baterai Lepas-Pasang & Charging Hub 3-Slot
+      batteries: [
+        { id: 1, name: 'Battery 1', charge: 100, location: 'drone', slot: null },
+        { id: 2, name: 'Battery 2', charge: 64, location: 'hub', slot: 0 },
+        { id: 3, name: 'Battery 3', charge: 28, location: 'hub', slot: 1 }
+      ]
+    };
+
+    /* =====================================================================
+       2. REFERENSI ELEMEN DOM
+       ===================================================================== */
+    const dom = {
+      canvas: document.getElementById('gameCanvas'),
+      cameraFlash: document.getElementById('cameraFlash'),
+
+      // Overlay FPV
+      fpvOverlay: document.getElementById('fpvOverlay'),
+      fpvHorizon: document.getElementById('fpvHorizon'),
+      fpvGimbalMark: document.getElementById('fpvGimbalMark'),
+      fpvSpeed: document.getElementById('fpvSpeed'),
+      fpvMode: document.getElementById('fpvMode'),
+      fpvAlt: document.getElementById('fpvAlt'),
+      fpvHome: document.getElementById('fpvHome'),
+      fpvGogglesBat: document.getElementById('fpvGogglesBat'),
+
+      // Pairing banner
+      pairingBanner: document.getElementById('pairingBanner'),
+      pairLedDot: document.getElementById('pairLedDot'),
+      pairTitle: document.getElementById('pairTitle'),
+      pairSubtitle: document.getElementById('pairSubtitle'),
+      pairProgress: document.getElementById('pairProgress'),
+
+      // Menu utama
+      mainMenu: document.getElementById('mainMenu'),
+      selectNeoBtn: document.getElementById('selectNeoBtn'),
+      selectMavicBtn: document.getElementById('selectMavicBtn'),
+      neoCheck: document.getElementById('neoCheck'),
+      mavicCheck: document.getElementById('mavicCheck'),
+      connectFlyBtn: document.getElementById('connectFlyBtn'),
+
+      // Indikator pemuatan GLB di Menu & HUD
+      assetStatusDot: document.getElementById('assetStatusDot'),
+      assetStatusText: document.getElementById('assetStatusText'),
+      assetProgressPct: document.getElementById('assetProgressPct'),
+      assetProgressBar: document.getElementById('assetProgressBar'),
+      assetProgressMeta: document.getElementById('assetProgressMeta'),
+      badgeNeo: document.getElementById('badgeNeo'),
+      badgeRemote: document.getElementById('badgeRemote'),
+      badgeMap: document.getElementById('badgeMap'),
+      badgeMavic: document.getElementById('badgeMavic'),
+      badgeGoggles: document.getElementById('badgeGoggles'),
+
+      hudAssetLoader: document.getElementById('hudAssetLoader'),
+      hudAssetDot: document.getElementById('hudAssetDot'),
+      hudAssetText: document.getElementById('hudAssetText'),
+      hudAssetPct: document.getElementById('hudAssetPct'),
+      hudAssetBar: document.getElementById('hudAssetBar'),
+
+      // HUD terbang
+      flightHud: document.getElementById('flightHud'),
+      statusBadge: document.getElementById('statusBadge'),
+      hudHomeDist: document.getElementById('hudHomeDist'),
+      hudAlt: document.getElementById('hudAlt'),
+      hudSpeed: document.getElementById('hudSpeed'),
+      hudRings: document.getElementById('hudRings'),
+      hudBatteryBtn: document.getElementById('hudBatteryBtn'),
+      hudBatBar: document.getElementById('hudBatBar'),
+      hudBatText: document.getElementById('hudBatText'),
+      btnFlightMode: document.getElementById('btnFlightMode'),
+      btnCamToggle: document.getElementById('btnCamToggle'),
+      camToggleLabel: document.getElementById('camToggleLabel'),
+      btnAudioToggle: document.getElementById('btnAudioToggle'),
+      audioIconOn: document.getElementById('audioIconOn'),
+      audioIconOff: document.getElementById('audioIconOff'),
+
+      // Kontrol Gimbal & Aksi
+      gimbalSlider: document.getElementById('gimbalSlider'),
+      gimbalUpBtn: document.getElementById('gimbalUpBtn'),
+      gimbalDownBtn: document.getElementById('gimbalDownBtn'),
+      gimbalValueLabel: document.getElementById('gimbalValueLabel'),
+      btnTakeoffLand: document.getElementById('btnTakeoffLand'),
+      takeoffIcon: document.getElementById('takeoffIcon'),
+      takeoffLabel: document.getElementById('takeoffLabel'),
+      btnRth: document.getElementById('btnRth'),
+      btnBatteryManager: document.getElementById('btnBatteryManager'),
+      hubChargingDot: document.getElementById('hubChargingDot'),
+      btnBackMenu: document.getElementById('btnBackMenu'),
+      remoteCockpitHint: document.getElementById('remoteCockpitHint'),
+
+      // Dual Joystick
+      joystickLeft: document.getElementById('joystickLeft'),
+      knobLeft: document.getElementById('knobLeft'),
+      joystickRight: document.getElementById('joystickRight'),
+      knobRight: document.getElementById('knobRight'),
+
+      // Battery Manager modal
+      batteryModal: document.getElementById('batteryModal'),
+      closeBatteryModalBtn: document.getElementById('closeBatteryModalBtn'),
+      doneBatteryBtn: document.getElementById('doneBatteryBtn'),
+      bmDroneName: document.getElementById('bmDroneName'),
+      bmDroneBayStatus: document.getElementById('bmDroneBayStatus'),
+      droneBatteryBay: document.getElementById('droneBatteryBay'),
+      chargingHubSlots: document.getElementById('chargingHubSlots'),
       batteryTray: document.getElementById('batteryTray'),
 
+      // Panel error & toast
       glbErrorPanel: document.getElementById('glbErrorPanel'),
       glbErrorList: document.getElementById('glbErrorList'),
       closeGlbErrorBtn: document.getElementById('closeGlbErrorBtn'),
-
       toastContainer: document.getElementById('toastContainer')
     };
-// ... existing code ... -->
+
     /* =====================================================================
-       9. PEMUATAN LATAR BELAKANG .GLB (CASE-SENSITIVE + DRACO DECODER)
+       3. NOTIFIKASI TOAST (PENGGANTI alert() / confirm())
+       ===================================================================== */
+    function showToast(message, type = 'info', duration = 2600) {
+      const palette = {
+        info: 'border-cyan-400/50 bg-slate-900/90 text-cyan-100',
+        success: 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100',
+        warn: 'border-amber-400/50 bg-amber-950/90 text-amber-100',
+        danger: 'border-rose-500/60 bg-rose-950/92 text-rose-100'
+      };
+      const el = document.createElement('div');
+      el.className = `glass-panel rounded-xl px-3.5 py-2 text-xs font-semibold border shadow-xl text-center transition-all duration-300 opacity-0 -translate-y-2 ${palette[type] || palette.info}`;
+      el.textContent = message;
+      dom.toastContainer.appendChild(el);
+
+      requestAnimationFrame(() => {
+        el.classList.remove('opacity-0', '-translate-y-2');
+      });
+
+      setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 320);
+      }, duration);
+    }
+
+    /* =====================================================================
+       4. WEB AUDIO API ENGINE (BEEP PAIRING, MOTOR HUM & EFEK SUARA)
+       ===================================================================== */
+    const SoundEngine = {
+      ctx: null,
+      motorOsc1: null,
+      motorOsc2: null,
+      motorGain: null,
+      motorFilter: null,
+      unlocked: false,
+
+      unlock() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!this.ctx) {
+            this.ctx = new AudioCtx();
+            this.initMotorHum();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          this.unlocked = true;
+        } catch (err) {
+          console.warn('Web Audio tidak tersedia:', err);
+        }
+      },
+
+      initMotorHum() {
+        if (!this.ctx || this.motorGain) return;
+        this.motorOsc1 = this.ctx.createOscillator();
+        this.motorOsc2 = this.ctx.createOscillator();
+        this.motorFilter = this.ctx.createBiquadFilter();
+        this.motorGain = this.ctx.createGain();
+
+        this.motorOsc1.type = 'sawtooth';
+        this.motorOsc2.type = 'triangle';
+        this.motorOsc1.frequency.value = 115;
+        this.motorOsc2.frequency.value = 230;
+
+        this.motorFilter.type = 'lowpass';
+        this.motorFilter.frequency.value = 340;
+        this.motorGain.gain.value = 0;
+
+        this.motorOsc1.connect(this.motorFilter);
+        this.motorOsc2.connect(this.motorFilter);
+        this.motorFilter.connect(this.motorGain);
+        this.motorGain.connect(this.ctx.destination);
+
+        this.motorOsc1.start();
+        this.motorOsc2.start();
+      },
+
+      updateMotor(rpmRatio, active) {
+        if (!this.ctx || !this.motorGain) return;
+        const now = this.ctx.currentTime;
+        const targetGain = active && state.audioEnabled ? (0.015 + rpmRatio * 0.048) : 0;
+        const baseFreq = state.selectedDrone === 'neo' ? 148 : 96;
+        const f1 = baseFreq + rpmRatio * 140;
+        const f2 = f1 * 2.02;
+
+        this.motorGain.gain.setTargetAtTime(targetGain, now, 0.08);
+        this.motorOsc1.frequency.setTargetAtTime(f1, now, 0.08);
+        this.motorOsc2.frequency.setTargetAtTime(f2, now, 0.08);
+        this.motorFilter.frequency.setTargetAtTime(280 + rpmRatio * 680, now, 0.08);
+      },
+
+      beep(freq = 880, duration = 0.09, volume = 0.08, type = 'sine', delay = 0) {
+        if (!this.ctx || !state.audioEnabled) return;
+        try {
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (err) {
+          console.warn('Gagal memutar beep:', err);
+        }
+      },
+
+      playClick() {
+        this.beep(640, 0.045, 0.05, 'triangle');
+      },
+
+      playPairingSequence() {
+        this.beep(784, 0.11, 0.07, 'sine', 0.05);
+        this.beep(784, 0.11, 0.07, 'sine', 0.35);
+        this.beep(988, 0.11, 0.08, 'sine', 0.65);
+        // Nada kunci sinyal hijau solid
+        this.beep(1046.5, 0.14, 0.09, 'triangle', 1.15);
+        this.beep(1318.5, 0.14, 0.09, 'triangle', 1.30);
+        this.beep(1568.0, 0.28, 0.10, 'triangle', 1.46);
+      },
+
+      playTakeoff() {
+        this.beep(523.25, 0.12, 0.08, 'sine', 0);
+        this.beep(783.99, 0.18, 0.09, 'sine', 0.12);
+      },
+
+      playLand() {
+        this.beep(783.99, 0.12, 0.07, 'sine', 0);
+        this.beep(523.25, 0.20, 0.08, 'sine', 0.12);
+      },
+
+      playRing() {
+        this.beep(880, 0.11, 0.09, 'triangle', 0);
+        this.beep(1174.66, 0.12, 0.09, 'triangle', 0.09);
+        this.beep(1760, 0.24, 0.10, 'triangle', 0.18);
+      },
+
+      playBatteryAction(insert = true) {
+        if (insert) {
+          this.beep(420, 0.07, 0.08, 'square', 0);
+          this.beep(840, 0.10, 0.08, 'triangle', 0.08);
+        } else {
+          this.beep(660, 0.07, 0.07, 'triangle', 0);
+          this.beep(330, 0.09, 0.07, 'triangle', 0.07);
+        }
+      },
+
+      playLowBattery() {
+        this.beep(980, 0.10, 0.08, 'square', 0);
+        this.beep(980, 0.10, 0.08, 'square', 0.16);
+      }
+    };
+
+    /* =====================================================================
+       5. INISIALISASI SCENE, RENDERER, KAMERA & PENCAHAYAAN THREE.JS
+       ===================================================================== */
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#7dd3fc');
+    scene.fog = new THREE.FogExp2('#bae6fd', 0.0042);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas: dom.canvas,
+      antialias: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+
+    // Kamera utama (3rd-person Remote / Menu / FPV)
+    const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.06, 1000);
+    scene.add(camera);
+
+    // Kamera onboard drone (dipakai untuk live screen di remote & orientasi FPV)
+    const droneCam = new THREE.PerspectiveCamera(78, 16 / 9, 0.08, 650);
+
+    // WebGLRenderTarget untuk layar LCD kecil live camera pada kokpit remote 3D
+    const remoteScreenRT = new THREE.WebGLRenderTarget(384, 216, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      depthBuffer: true
+    });
+
+    // Pencahayaan Siang Cerah
+    const hemiLight = new THREE.HemisphereLight('#f0f9ff', '#3f6212', 1.15);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight('#fffbeb', 1.9);
+    sunLight.position.set(68, 95, 52);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 10;
+    sunLight.shadow.camera.far = 260;
+    const dShadow = 92;
+    sunLight.shadow.camera.left = -dShadow;
+    sunLight.shadow.camera.right = dShadow;
+    sunLight.shadow.camera.top = dShadow;
+    sunLight.shadow.camera.bottom = -dShadow;
+    sunLight.shadow.bias = -0.0006;
+    scene.add(sunLight);
+
+    // Kubah langit gradien halus
+    function createSkyDome() {
+      const geo = new THREE.SphereGeometry(420, 24, 16);
+      const canvas = document.createElement('canvas');
+      canvas.width = 16;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0.0, '#0284c7');
+      grad.addColorStop(0.38, '#38bdf8');
+      grad.addColorStop(0.55, '#bae6fd');
+      grad.addColorStop(0.68, '#f0f9ff');
+      grad.addColorStop(1.0, '#cbd5e1');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 16, 256);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false });
+      const dome = new THREE.Mesh(geo, mat);
+      dome.name = 'SkyDome';
+      return dome;
+    }
+    scene.add(createSkyDome());
+
+    /* =====================================================================
+       6. ARENA MAP 3D CADANGAN, HOMEPOINT "H", RING CHECKPOINT & NPC
+       ===================================================================== */
+    const fallbackCityGroup = new THREE.Group();
+    fallbackCityGroup.name = 'FallbackCityArena';
+    scene.add(fallbackCityGroup);
+
+    const homepointGroup = new THREE.Group();
+    homepointGroup.name = 'HomepointPad';
+    scene.add(homepointGroup);
+
+    const checkpointsGroup = new THREE.Group();
+    checkpointsGroup.name = 'CheckpointsGroup';
+    scene.add(checkpointsGroup);
+
+    const npcCarsGroup = new THREE.Group();
+    npcCarsGroup.name = 'NpcCarsGroup';
+    scene.add(npcCarsGroup);
+
+    const npcDronesGroup = new THREE.Group();
+    npcDronesGroup.name = 'NpcDronesGroup';
+    scene.add(npcDronesGroup);
+
+    const particlesGroup = new THREE.Group();
+    particlesGroup.name = 'ParticlesGroup';
+    scene.add(particlesGroup);
+
+    // Tekstur Landasan Helipad "H"
+    function createHelipadTexture() {
+      const size = 512;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, size, size);
+
+      // Lingkaran oranye DJI Homepoint
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.44, 0, Math.PI * 2);
+      ctx.fillStyle = '#1e293b';
+      ctx.fill();
+      ctx.lineWidth = 22;
+      ctx.strokeStyle = '#f97316';
+      ctx.stroke();
+
+      // Lingkaran dalam putus-putus putih
+      ctx.beginPath();
+      ctx.setLineDash([28, 18]);
+      ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Huruf H tebal
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(size * 0.31, size * 0.25, size * 0.085, size * 0.50);
+      ctx.fillRect(size * 0.605, size * 0.25, size * 0.085, size * 0.50);
+      ctx.fillRect(size * 0.31, size * 0.455, size * 0.38, size * 0.09);
+
+      // Penanda arah utara
+      ctx.fillStyle = '#f97316';
+      ctx.font = 'bold 42px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('N', size / 2, size * 0.19);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // Buat Homepoint "H" permanen di (0, 0, 0)
+    function buildHomepoint() {
+      const baseGeo = new THREE.CylinderGeometry(2.6, 2.85, 0.08, 36);
+      const sideMat = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.7 });
+      const topMat = new THREE.MeshStandardMaterial({ map: createHelipadTexture(), roughness: 0.6, metalness: 0.1 });
+      const pad = new THREE.Mesh(baseGeo, [sideMat, topMat, sideMat]);
+      pad.position.y = 0.04;
+      pad.receiveShadow = true;
+      pad.name = 'HomepointHMesh';
+      homepointGroup.add(pad);
+
+      // 8 LED penanda tepi Homepoint
+      const ledGeo = new THREE.SphereGeometry(0.085, 10, 10);
+      const ledMat = new THREE.MeshBasicMaterial({ color: '#22c55e' });
+      for (let i = 0; i < 8; i++) {
+        const angle = (i / 8) * Math.PI * 2;
+        const led = new THREE.Mesh(ledGeo, ledMat);
+        led.position.set(Math.cos(angle) * 2.55, 0.09, Math.sin(angle) * 2.55);
+        homepointGroup.add(led);
+      }
+    }
+    buildHomepoint();
+
+    // Tekstur jendela gedung prosedural untuk kota cadangan
+    function createWindowTexture(baseHex, litHex) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 128;
+      canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 128, 128);
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 4; c++) {
+          const isLit = (r * 7 + c * 13) % 3 !== 0;
+          ctx.fillStyle = isLit ? litHex : '#0f172a';
+          ctx.fillRect(8 + c * 30, 6 + r * 15, 20, 9);
+        }
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    // Bangun Kota, Jalan Raya Loop & Taman sebagai cadangan sementara saat map-v1.glb dimuat
+    const ROAD_RADIUS_X = 48;
+    const ROAD_RADIUS_Z = 42;
+    function buildFallbackCityArena() {
+      // Hamparan tanah hijau luas
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(480, 480),
+        new THREE.MeshStandardMaterial({ color: '#4d7c0f', roughness: 0.95 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -0.02;
+      ground.receiveShadow = true;
+      fallbackCityGroup.add(ground);
+
+      // Plaza beton di bawah Homepoint
+      const plaza = new THREE.Mesh(
+        new THREE.CylinderGeometry(11.5, 12, 0.04, 32),
+        new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.85 })
+      );
+      plaza.position.y = -0.01;
+      plaza.receiveShadow = true;
+      fallbackCityGroup.add(plaza);
+
+      // Jalan raya loop oval tempat mobil NPC melaju
+      const roadShape = new THREE.Shape();
+      roadShape.absellipse(0, 0, ROAD_RADIUS_X + 6.5, ROAD_RADIUS_Z + 6.5, 0, Math.PI * 2, false, 0);
+      const hole = new THREE.Path();
+      hole.absellipse(0, 0, ROAD_RADIUS_X - 6.5, ROAD_RADIUS_Z - 6.5, 0, Math.PI * 2, true, 0);
+      roadShape.holes.push(hole);
+      const roadGeo = new THREE.ShapeGeometry(roadShape, 64);
+      const road = new THREE.Mesh(
+        roadGeo,
+        new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.88 })
+      );
+      road.rotation.x = -Math.PI / 2;
+      road.position.y = 0.015;
+      road.receiveShadow = true;
+      fallbackCityGroup.add(road);
+
+      // Garis putus-putus pembagi lajur jalan
+      const dashMat = new THREE.MeshBasicMaterial({ color: '#f8fafc' });
+      const dashGeo = new THREE.PlaneGeometry(2.8, 0.28);
+      for (let i = 0; i < 42; i++) {
+        const a = (i / 42) * Math.PI * 2;
+        const x = Math.cos(a) * ROAD_RADIUS_X;
+        const z = Math.sin(a) * ROAD_RADIUS_Z;
+        const tx = -Math.sin(a) * ROAD_RADIUS_X;
+        const tz = Math.cos(a) * ROAD_RADIUS_Z;
+        const dash = new THREE.Mesh(dashGeo, dashMat);
+        dash.rotation.x = -Math.PI / 2;
+        dash.rotation.z = -Math.atan2(tz, tx);
+        dash.position.set(x, 0.03, z);
+        fallbackCityGroup.add(dash);
+      }
+
+      // Danau mini di taman
+      const lake = new THREE.Mesh(
+        new THREE.CircleGeometry(14, 28),
+        new THREE.MeshStandardMaterial({ color: '#0284c7', roughness: 0.18, metalness: 0.45 })
+      );
+      lake.rotation.x = -Math.PI / 2;
+      lake.position.set(-22, 0.02, -16);
+      lake.receiveShadow = true;
+      fallbackCityGroup.add(lake);
+
+      // Gedung-gedung kota bertingkat di sekeliling jalan raya
+      const winTex1 = createWindowTexture('#475569', '#bae6fd');
+      const winTex2 = createWindowTexture('#334155', '#fde68a');
+      const winTex3 = createWindowTexture('#64748b', '#e0f2fe');
+      const bldTextures = [winTex1, winTex2, winTex3];
+      const roofMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.75 });
+
+      const buildingSpots = [
+        [72, -45, 14, 34, 14], [78, -14, 12, 26, 18], [74, 22, 16, 44, 15], [62, 54, 14, 22, 12],
+        [-70, -48, 15, 38, 15], [-78, -12, 13, 28, 16], [-72, 28, 16, 36, 14], [-58, 58, 15, 24, 13],
+        [-24, -68, 18, 42, 14], [14, -72, 15, 30, 14], [44, -66, 13, 25, 13],
+        [-26, 66, 14, 29, 13], [16, 70, 18, 39, 14], [40, 62, 12, 20, 12],
+        [24, -18, 11, 16, 11], [28, 14, 10, 12, 10]
+      ];
+
+      buildingSpots.forEach(([x, z, w, h, d], idx) => {
+        const wallMat = new THREE.MeshStandardMaterial({
+          map: bldTextures[idx % bldTextures.length],
+          roughness: 0.55,
+          metalness: 0.25
+        });
+        const bld = new THREE.Mesh(
+          new THREE.BoxGeometry(w, h, d),
+          [wallMat, wallMat, roofMat, roofMat, wallMat, wallMat]
+        );
+        bld.position.set(x, h / 2, z);
+        bld.castShadow = true;
+        bld.receiveShadow = true;
+        fallbackCityGroup.add(bld);
+      });
+
+      // Pohon-pohon taman
+      const trunkMat = new THREE.MeshStandardMaterial({ color: '#78350f', roughness: 0.9 });
+      const leafMat1 = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.85 });
+      const leafMat2 = new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.85 });
+      const treeCoords = [
+        [-18, 10], [-25, 14], [-30, 2], [-15, 24], [-6, 26], [12, 24], [18, -2], [14, -26],
+        [-2, -28], [-12, -32], [32, -28], [34, 24], [-34, -24], [58, 0], [-60, 4], [0, 56]
+      ];
+      treeCoords.forEach(([tx, tz], i) => {
+        const tree = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 2.2, 8), trunkMat);
+        trunk.position.y = 1.1;
+        trunk.castShadow = true;
+        tree.add(trunk);
+
+        const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.85 + (i % 3) * 0.35, 0), i % 2 === 0 ? leafMat1 : leafMat2);
+        crown.position.y = 3.2;
+        crown.castShadow = true;
+        tree.add(crown);
+
+        tree.position.set(tx, 0, tz);
+        fallbackCityGroup.add(tree);
+      });
+
+      // Awan tipis di langit
+      const cloudMat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.78 });
+      const cloudSpots = [[-80, 68, -90], [60, 76, -110], [110, 64, 40], [-95, 72, 75], [15, 84, 95]];
+      cloudSpots.forEach(([cx, cy, cz]) => {
+        const c = new THREE.Group();
+        for (let j = 0; j < 3; j++) {
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(8 + j * 2, 10, 8), cloudMat);
+          puff.position.set((j - 1) * 9, (j % 2) * 2, 0);
+          puff.scale.set(1.4, 0.55, 0.9);
+          c.add(puff);
+        }
+        c.position.set(cx, cy, cz);
+        fallbackCityGroup.add(c);
+      });
+    }
+    buildFallbackCityArena();
+
+    // 8 Ring Checkpoint bercahaya
+    const checkpoints = [];
+    function buildCheckpointRings() {
+      const ringDefs = [
+        { pos: [0, 5.5, -18], rotY: 0 },
+        { pos: [20, 8.0, -34], rotY: -0.65 },
+        { pos: [44, 11.5, -26], rotY: -1.35 },
+        { pos: [46, 9.5, 16], rotY: -2.4 },
+        { pos: [22, 13.0, 40], rotY: 2.9 },
+        { pos: [-16, 10.5, 38], rotY: 2.15 },
+        { pos: [-44, 8.0, 12], rotY: 1.45 },
+        { pos: [-26, 7.5, -16], rotY: 0.72 }
+      ];
+
+      ringDefs.forEach((def, idx) => {
+        const group = new THREE.Group();
+        group.name = `CheckpointRing_${idx + 1}`;
+        group.position.set(def.pos[0], def.pos[1], def.pos[2]);
+        group.rotation.y = def.rotY;
+
+        const torusMat = new THREE.MeshStandardMaterial({
+          color: '#f97316',
+          emissive: '#f97316',
+          emissiveIntensity: 0.7,
+          roughness: 0.25,
+          metalness: 0.4
+        });
+        const torus = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.24, 12, 36), torusMat);
+        group.add(torus);
+
+        const innerRing = new THREE.Mesh(
+          new THREE.TorusGeometry(2.95, 0.06, 8, 32),
+          new THREE.MeshBasicMaterial({ color: '#22d3ee', transparent: true, opacity: 0.7 })
+        );
+        group.add(innerRing);
+
+        checkpointsGroup.add(group);
+        checkpoints.push({ group, torusMat, innerRing, passed: false, basePos: group.position.clone() });
+      });
+    }
+    buildCheckpointRings();
+
+    // Partikel ledakan kecil saat melewati checkpoint ring
+    const activeParticles = [];
+    function spawnRingBurst(origin) {
+      const geo = new THREE.BoxGeometry(0.24, 0.24, 0.24);
+      const colors = ['#22d3ee', '#4ade80', '#facc15', '#fb923c'];
+      for (let i = 0; i < 18; i++) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: colors[i % colors.length],
+          transparent: true,
+          opacity: 1
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(origin);
+        particlesGroup.add(mesh);
+        activeParticles.push({
+          mesh,
+          vel: new THREE.Vector3(
+            (Math.random() - 0.5) * 14,
+            (Math.random() - 0.2) * 12,
+            (Math.random() - 0.5) * 14
+          ),
+          life: 0.95
+        });
+      }
+    }
+
+    // NPC 6 Mobil melaju di jalan raya loop (2 lajur berlawanan)
+    const npcCars = [];
+    function buildNpcCars() {
+      const colors = ['#ef4444', '#3b82f6', '#eab308', '#f8fafc', '#10b981', '#a855f7'];
+      const wheelGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.22, 12);
+      const wheelMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.9 });
+
+      for (let i = 0; i < 6; i++) {
+        const car = new THREE.Group();
+        car.name = `NpcCar_${i + 1}`;
+
+        const bodyMat = new THREE.MeshStandardMaterial({ color: colors[i], roughness: 0.35, metalness: 0.4 });
+        const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.72, 4.1), bodyMat);
+        body.position.y = 0.58;
+        body.castShadow = true;
+        car.add(body);
+
+        const cabin = new THREE.Mesh(
+          new THREE.BoxGeometry(1.62, 0.62, 2.2),
+          new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.2, metalness: 0.6 })
+        );
+        cabin.position.set(0, 1.15, -0.15);
+        car.add(cabin);
+
+        // Lampu depan & belakang
+        const headMat = new THREE.MeshBasicMaterial({ color: '#fef9c3' });
+        const tailMat = new THREE.MeshBasicMaterial({ color: '#ef4444' });
+        [-0.65, 0.65].forEach((ox) => {
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.08), headMat);
+          hl.position.set(ox, 0.62, 2.06);
+          car.add(hl);
+          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.16, 0.08), tailMat);
+          tl.position.set(ox, 0.62, -2.06);
+          car.add(tl);
+        });
+
+        // 4 roda
+        [[-0.95, 1.25], [0.95, 1.25], [-0.95, -1.25], [0.95, -1.25]].forEach(([wx, wz]) => {
+          const w = new THREE.Mesh(wheelGeo, wheelMat);
+          w.rotation.z = Math.PI / 2;
+          w.position.set(wx, 0.32, wz);
+          car.add(w);
+        });
+
+        const dir = i % 2 === 0 ? 1 : -1;
+        const laneOffset = dir === 1 ? -2.9 : 2.9;
+        npcCarsGroup.add(car);
+        npcCars.push({
+          mesh: car,
+          angle: (i / 6) * Math.PI * 2,
+          speed: (0.24 + (i % 3) * 0.05) * dir,
+          laneOffset
+        });
+      }
+    }
+    buildNpcCars();
+
+    // NPC 2 Drone Patroli bergerak di udara
+    const npcDrones = [];
+    function buildNpcDrones() {
+      const patrolConfigs = [
+        { cx: -22, cy: 17, cz: -14, rx: 18, rz: 14, speed: 0.55, color: '#06b6d4' },
+        { cx: 24, cy: 21, cz: 16, rx: 20, rz: 16, speed: -0.46, color: '#f59e0b' }
+      ];
+
+      patrolConfigs.forEach((cfg, idx) => {
+        const d = new THREE.Group();
+        d.name = `NpcPatrolDrone_${idx + 1}`;
+
+        const hull = new THREE.Mesh(
+          new THREE.BoxGeometry(0.65, 0.22, 0.85),
+          new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.4, metalness: 0.5 })
+        );
+        d.add(hull);
+
+        const strobeMat = new THREE.MeshBasicMaterial({ color: cfg.color });
+        const strobe = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), strobeMat);
+        strobe.position.set(0, 0.2, 0);
+        d.add(strobe);
+
+        const armMat = new THREE.MeshStandardMaterial({ color: '#475569' });
+        const propMat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.65 });
+        const props = [];
+        [[-0.55, -0.55], [0.55, -0.55], [-0.55, 0.55], [0.55, 0.55]].forEach(([px, pz]) => {
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.78, 6), armMat);
+          arm.rotation.x = Math.PI / 2;
+          arm.rotation.z = px * pz > 0 ? Math.PI / 4 : -Math.PI / 4;
+          arm.position.set(px * 0.5, 0, pz * 0.5);
+          d.add(arm);
+
+          const prop = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.025, 0.08), propMat);
+          prop.position.set(px, 0.14, pz);
+          d.add(prop);
+          props.push(prop);
+        });
+
+        npcDronesGroup.add(d);
+        npcDrones.push({ mesh: d, props, strobe, cfg, phase: idx * Math.PI });
+      });
+    }
+    buildNpcDrones();
+
+    /* =====================================================================
+       7. MODEL 3D DRONE PEMAIN (FALLBACK INSTAN NEO & MAVIC) + GIMBAL + LED
+       ===================================================================== */
+    const droneRoot = new THREE.Group();
+    droneRoot.name = 'PlayerDroneRoot';
+    droneRoot.position.copy(state.pos);
+    scene.add(droneRoot);
+
+    const droneTiltGroup = new THREE.Group();
+    droneRoot.add(droneTiltGroup);
+
+    const neoModelSlot = new THREE.Group();
+    const mavicModelSlot = new THREE.Group();
+    droneTiltGroup.add(neoModelSlot);
+    droneTiltGroup.add(mavicModelSlot);
+
+    // Pivot gimbal kamera onboard (mengikuti Slider Gimbal Tilt -90 s/d +20 derajat)
+    const gimbalPivot = new THREE.Group();
+    gimbalPivot.position.set(0, -0.02, -0.34);
+    droneTiltGroup.add(gimbalPivot);
+    gimbalPivot.add(droneCam);
+
+    // LED Status Pairing pada bodi drone (berkedip kuning -> hijau solid)
+    const droneLedMat = new THREE.MeshBasicMaterial({ color: '#f59e0b' });
+    const droneLedMesh = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), droneLedMat);
+    droneLedMesh.position.set(0, 0.16, 0.28);
+    droneTiltGroup.add(droneLedMesh);
+
+    const neoProps = [];
+    const mavicProps = [];
+
+    function buildFallbackNeo() {
+      const g = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.35, metalness: 0.2 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.5 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.4 });
+      const propMat = new THREE.MeshBasicMaterial({ color: '#334155' });
+
+      // Badan kompak cinewhoop DJI Neo
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.46), bodyMat);
+      body.position.y = 0.09;
+      body.castShadow = true;
+      g.add(body);
+
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.025, 0.26), accentMat);
+      stripe.position.set(0, 0.15, 0);
+      g.add(stripe);
+
+      // Rumah kamera depan
+      const camHousing = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 0.14), darkMat);
+      camHousing.position.set(0, 0.07, -0.26);
+      g.add(camHousing);
+
+      const lens = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04, 0.04, 0.05, 12),
+        new THREE.MeshStandardMaterial({ color: '#0ea5e9', metalness: 0.9, roughness: 0.1 })
+      );
+      lens.rotation.x = Math.PI / 2;
+      lens.position.set(0, 0.07, -0.33);
+      g.add(lens);
+
+      // 4 Pelindung baling-baling (propeller guard khas Neo)
+      const ductPositions = [[-0.24, -0.22], [0.24, -0.22], [-0.24, 0.22], [0.24, 0.22]];
+      ductPositions.forEach(([x, z]) => {
+        const guard = new THREE.Mesh(new THREE.TorusGeometry(0.175, 0.022, 10, 24), bodyMat);
+        guard.rotation.x = Math.PI / 2;
+        guard.position.set(x, 0.09, z);
+        guard.castShadow = true;
+        g.add(guard);
+
+        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.06, 10), darkMat);
+        motor.position.set(x, 0.09, z);
+        g.add(motor);
+
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.012, 0.042), propMat);
+        blade.position.set(x, 0.125, z);
+        g.add(blade);
+        neoProps.push(blade);
+      });
+
+      return g;
+    }
+
+    function buildFallbackMavic() {
+      const g = new THREE.Group();
+      const grayMat = new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.35, metalness: 0.35 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.45, metalness: 0.4 });
+      const propMat = new THREE.MeshBasicMaterial({ color: '#1e293b' });
+
+      // Badan aerodinamis DJI Mavic
+      const hull = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.68), grayMat);
+      hull.position.y = 0.14;
+      hull.castShadow = true;
+      g.add(hull);
+
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.06, 0.45), darkMat);
+      canopy.position.set(0, 0.22, 0.02);
+      g.add(canopy);
+
+      // Kamera Hasselblad di depan bawah
+      const gimbal = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.13, 0.16), darkMat);
+      gimbal.position.set(0, 0.08, -0.35);
+      g.add(gimbal);
+
+      const armPositions = [[-0.50, -0.34], [0.50, -0.34], [-0.46, 0.36], [0.46, 0.36]];
+      armPositions.forEach(([ax, az]) => {
+        const dx = ax;
+        const dz = az * 0.72;
+        const len = Math.hypot(dx, dz);
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.045, len), grayMat);
+        arm.position.set(dx * 0.5, 0.15, az * 0.5);
+        arm.lookAt(ax, 0.15, az);
+        arm.castShadow = true;
+        g.add(arm);
+
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.015, 0.18, 8), darkMat);
+        leg.position.set(ax * 0.88, 0.09, az * 0.88);
+        g.add(leg);
+
+        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.07, 12), darkMat);
+        motor.position.set(ax, 0.185, az);
+        g.add(motor);
+
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.012, 0.048), propMat);
+        blade.position.set(ax, 0.23, az);
+        g.add(blade);
+        mavicProps.push(blade);
+      });
+
+      return g;
+    }
+
+    neoModelSlot.add(buildFallbackNeo());
+    mavicModelSlot.add(buildFallbackMavic());
+    mavicModelSlot.visible = false;
+
+    function applySelectedDroneVisibility() {
+      neoModelSlot.visible = state.selectedDrone === 'neo';
+      mavicModelSlot.visible = state.selectedDrone === 'mavic';
+      dom.bmDroneName.textContent = DRONE_SPECS[state.selectedDrone].name;
+    }
+
+    /* =====================================================================
+       8. KOKPIT REMOTE 3D (LIVE CAMERA SCREEN + 2 STIK 3D) & GOGGLES 3D
+       ===================================================================== */
+    const cockpitGroup = new THREE.Group();
+    cockpitGroup.name = 'RemoteCockpitGroup';
+    cockpitGroup.visible = false;
+    camera.add(cockpitGroup);
+
+    const remoteBodySlot = new THREE.Group();
+    cockpitGroup.add(remoteBodySlot);
+
+    // Pivot 2 stik 3D yang miring mengikuti Dual Virtual Joystick
+    const leftStickPivot = new THREE.Group();
+    const rightStickPivot = new THREE.Group();
+    cockpitGroup.add(leftStickPivot);
+    cockpitGroup.add(rightStickPivot);
+
+    // Layar kecil live camera feed drone pada remote (WebGLRenderTarget)
+    const remoteScreenMat = new THREE.MeshBasicMaterial({
+      color: '#0f172a',
+      toneMapped: false
+    });
+    const remoteScreenMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.255), remoteScreenMat);
+    remoteScreenMesh.position.set(0, 0.055, 0.04);
+    cockpitGroup.add(remoteScreenMesh);
+
+    const remoteScreenLedMat = new THREE.MeshBasicMaterial({ color: '#f59e0b' });
+    const remoteLed = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 8), remoteScreenLedMat);
+    remoteLed.position.set(0, -0.105, 0.05);
+    cockpitGroup.add(remoteLed);
+
+    function buildFallbackRemote() {
+      const g = new THREE.Group();
+      const shellMat = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.45, metalness: 0.25 });
+      const gripMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.72 });
+      const bezelMat = new THREE.MeshStandardMaterial({ color: '#020617', roughness: 0.25 });
+
+      // Badan utama Remote RC
+      const mainBody = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.34, 0.07), shellMat);
+      mainBody.position.set(0, -0.05, 0);
+      g.add(mainBody);
+
+      // Grip ergonomis kiri & kanan
+      [-0.39, 0.39].forEach((gx) => {
+        const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.075, 0.30, 12), gripMat);
+        grip.rotation.z = gx < 0 ? 0.16 : -0.16;
+        grip.position.set(gx, -0.08, -0.01);
+        g.add(grip);
+      });
+
+      // Dudukan HP / layar di atas
+      const phoneFrame = new THREE.Mesh(new THREE.BoxGeometry(0.495, 0.285, 0.028), bezelMat);
+      phoneFrame.position.set(0, 0.055, 0.022);
+      g.add(phoneFrame);
+
+      // Ring gimbal stik 3D kiri & kanan
+      [-0.22, 0.22].forEach((sx) => {
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.042, 0.056, 20), bezelMat);
+        ring.position.set(sx, -0.135, 0.038);
+        g.add(ring);
+      });
+
+      return g;
+    }
+
+    function buildThumbStick(targetPivot, posX) {
+      targetPivot.position.set(posX, -0.135, 0.038);
+      const shaftMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.8, roughness: 0.2 });
+      const capMat = new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.35, metalness: 0.2 });
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.075, 10), shaftMat);
+      shaft.rotation.x = Math.PI / 2;
+      shaft.position.z = 0.038;
+      targetPivot.add(shaft);
+
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.026, 0.02, 16), capMat);
+      cap.rotation.x = Math.PI / 2;
+      cap.position.z = 0.076;
+      targetPivot.add(cap);
+    }
+
+    remoteBodySlot.add(buildFallbackRemote());
+    buildThumbStick(leftStickPivot, -0.22);
+    buildThumbStick(rightStickPivot, 0.22);
+
+    // Posisi kokpit remote tepat di bawah pandangan kamera 3rd-person
+    cockpitGroup.position.set(0, -0.43, -0.92);
+    cockpitGroup.rotation.x = -0.34;
+    cockpitGroup.scale.setScalar(0.86);
+
+    // Slot model goggles-v1.glb (dipasang kecil di atas kepala saat mode FPV & untuk validasi loading)
+    const gogglesModelSlot = new THREE.Group();
+    gogglesModelSlot.name = 'GogglesModelSlot';
+    gogglesModelSlot.visible = false;
+    gogglesModelSlot.position.set(0, 0.28, -0.45);
+    camera.add(gogglesModelSlot);
+
+    function buildFallbackGoggles() {
+      const g = new THREE.Group();
+      const shell = new THREE.Mesh(
+        new THREE.BoxGeometry(0.42, 0.17, 0.18),
+        new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.4, metalness: 0.3 })
+      );
+      g.add(shell);
+      const visor = new THREE.Mesh(
+        new THREE.BoxGeometry(0.39, 0.12, 0.03),
+        new THREE.MeshStandardMaterial({ color: '#020617', roughness: 0.1, metalness: 0.9 })
+      );
+      visor.position.z = 0.085;
+      g.add(visor);
+      return g;
+    }
+    gogglesModelSlot.add(buildFallbackGoggles());
+
+    /* =====================================================================
+       9. PEMUATAN BERURUTAN .GLB TANPA TIMEOUT (DRACO + MAP-V1.GLB + PROGRESS)
        ===================================================================== */
     const dracoLoader = new DRACOLoader();
-    // Menggunakan path resmi lengkap folder decoder Draco di gstatic.com
-    // (jika hanya 'https://gstatic.com', DRACOLoader akan gagal mencari draco_decoder.wasm/js)
+    // Path resmi folder decoder Draco di gstatic.com agar draco_wasm_wrapper.js & .wasm terunduh tepat
     dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
 
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
+    // Urutan wajib satu per satu sesuai spesifikasi user
+    const GLB_LOAD_ORDER = ['neo', 'remote', 'map', 'mavic', 'goggles'];
+    const GLB_FILE_LABELS = {
+      neo: 'Neo-v1.glb',
+      remote: 'remote-v1.glb',
+      map: 'map-v1.glb',
+      mavic: 'mavic-v1.glb',
+      goggles: 'goggles-v1.glb'
+    };
+
+    const glbQueueMap = new Map();
+    let glbQueueStarted = false;
+    let glbQueueRunning = false;
+    let currentGlbKey = null;
+    let hudLoaderHideTimer = null;
+    let externalMapRoot = null;
+
     function normalizeModelScale(object3d, targetSize) {
+      object3d.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(object3d);
+      if (box.isEmpty()) return;
       const size = new THREE.Vector3();
       const center = new THREE.Vector3();
       box.getSize(size);
@@ -819,6 +1922,136 @@
       const scale = targetSize / maxDim;
       object3d.scale.setScalar(scale);
       object3d.position.sub(center.multiplyScalar(scale));
+      object3d.updateMatrixWorld(true);
+    }
+
+    function collectPropellers(object3d, targetArray) {
+      object3d.traverse((child) => {
+        if (/prop|rotor|blade|fan/i.test(child.name || '')) {
+          targetArray.push(child);
+        }
+      });
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '0 KB';
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    // Raycast grid 5x5 di area tengah map-v1.glb untuk menentukan ketinggian tanah dominan
+    function findMapGroundElevation(mapRoot, centeredBox) {
+      mapRoot.updateMatrixWorld(true);
+      const raycaster = new THREE.Raycaster();
+      const down = new THREE.Vector3(0, -1, 0);
+      const rayStartY = centeredBox.max.y + 50;
+
+      const meshes = [];
+      mapRoot.traverse((child) => {
+        if (child.isMesh) meshes.push(child);
+      });
+      if (meshes.length === 0) return centeredBox.min.y;
+
+      const size = new THREE.Vector3();
+      centeredBox.getSize(size);
+      const spanX = Math.max(8, size.x * 0.3);
+      const spanZ = Math.max(8, size.z * 0.3);
+      const sampleHits = [];
+
+      for (let ix = -2; ix <= 2; ix++) {
+        for (let iz = -2; iz <= 2; iz++) {
+          const px = (ix / 2) * spanX;
+          const pz = (iz / 2) * spanZ;
+          raycaster.set(new THREE.Vector3(px, rayStartY, pz), down);
+          const hits = raycaster.intersectObjects(meshes, false);
+          if (hits.length > 0) sampleHits.push(hits[0].point.y);
+        }
+      }
+
+      raycaster.set(new THREE.Vector3(0, rayStartY, 0), down);
+      const centerHits = raycaster.intersectObjects(meshes, false);
+
+      if (sampleHits.length === 0 && centerHits.length === 0) {
+        return centeredBox.min.y;
+      }
+
+      sampleHits.sort((a, b) => a - b);
+      const p20Idx = Math.max(0, Math.floor(sampleHits.length * 0.2));
+      const groundEstimate = sampleHits.length > 0 ? sampleHits[p20Idx] : centeredBox.min.y;
+
+      if (centerHits.length > 0) {
+        let bestCenterY = centerHits[0].point.y;
+        let bestDiff = Math.abs(bestCenterY - groundEstimate);
+        for (let i = 1; i < centerHits.length; i++) {
+          const y = centerHits[i].point.y;
+          const diff = Math.abs(y - groundEstimate);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            bestCenterY = y;
+          }
+        }
+        if (bestDiff <= 8) return bestCenterY;
+      }
+
+      return groundEstimate;
+    }
+
+    // Pasang map-v1.glb, atur skala & elevasi pas di bawah Homepoint "H", lalu sembunyikan kota cadangan
+    function applyExternalMapModel(rawMapScene) {
+      const wrapper = new THREE.Group();
+      wrapper.name = 'ExternalMapRoot';
+      wrapper.add(rawMapScene);
+      wrapper.updateMatrixWorld(true);
+
+      const rawBox = new THREE.Box3().setFromObject(wrapper);
+      if (rawBox.isEmpty()) {
+        throw new Error('File map-v1.glb tidak berisi geometri mesh 3D.');
+      }
+
+      const rawSize = new THREE.Vector3();
+      rawBox.getSize(rawSize);
+      const horizSpan = Math.max(rawSize.x, rawSize.z) || 1;
+
+      let scale = 1;
+      if (horizSpan < 200 || horizSpan > 420) {
+        scale = 260 / horizSpan;
+      }
+      wrapper.scale.multiplyScalar(scale);
+      wrapper.updateMatrixWorld(true);
+
+      const scaledBox = new THREE.Box3().setFromObject(wrapper);
+      const scaledCenter = new THREE.Vector3();
+      scaledBox.getCenter(scaledCenter);
+      wrapper.position.x -= scaledCenter.x;
+      wrapper.position.z -= scaledCenter.z;
+      wrapper.updateMatrixWorld(true);
+
+      const centeredBox = new THREE.Box3().setFromObject(wrapper);
+      const detectedGroundY = findMapGroundElevation(wrapper, centeredBox);
+      wrapper.position.y += (-0.03) - detectedGroundY;
+      wrapper.updateMatrixWorld(true);
+
+      wrapper.traverse((child) => {
+        if (child.isMesh) {
+          child.receiveShadow = true;
+          child.castShadow = true;
+          if (child.material) {
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach((m) => {
+              if (m && m.map) m.map.anisotropy = 4;
+            });
+          }
+        }
+      });
+
+      if (externalMapRoot && externalMapRoot.parent) {
+        externalMapRoot.parent.remove(externalMapRoot);
+      }
+      externalMapRoot = wrapper;
+      scene.add(externalMapRoot);
+
+      // Hanya sembunyikan kota bawaan cadangan; Homepoint "H", checkpoint & NPC tetap aktif
+      fallbackCityGroup.visible = false;
     }
 
     function formatGlbErrorMessage(err) {
@@ -828,12 +2061,16 @@
           msg = err.message;
         } else if (err.target && typeof err.target.status === 'number') {
           if (err.target.status === 404) {
-            msg = 'HTTP 404 — File tidak ditemukan (cek nama huruf besar/kecil).';
+            msg = 'HTTP 404 — File tidak ditemukan (cek huruf besar/kecil).';
           } else if (err.target.status === 0) {
-            msg = 'Koneksi ditolak / CORS (jalankan via server HTTP, bukan file://).';
+            msg = 'Koneksi ditolak / CORS (jalankan lewat server HTTP, bukan file://).';
           } else {
             msg = `HTTP ${err.target.status} saat mengunduh file.`;
           }
+        } else if (typeof err.status === 'number') {
+          msg = err.status === 404
+            ? 'HTTP 404 — File tidak ditemukan (cek huruf besar/kecil).'
+            : `HTTP ${err.status} saat mengunduh file.`;
         }
       } else if (typeof err === 'string' && err.trim()) {
         msg = err.trim();
@@ -848,9 +2085,19 @@
       const fileName = url.replace('./', '');
       const reason = formatGlbErrorMessage(err);
       state.assetStatus[key] = 'fallback';
+      state.assetProgress[key] = {
+        percent: 0,
+        loadedBytes: 0,
+        totalBytes: 0,
+        computable: true,
+        stage: 'error'
+      };
       state.assetErrors[key] = { fileName, reason };
 
-      // Render daftar error di panel layar secara aman menggunakan textContent
+      if (key === 'map') {
+        fallbackCityGroup.visible = true;
+      }
+
       dom.glbErrorList.innerHTML = '';
       Object.values(state.assetErrors).forEach((item) => {
         const row = document.createElement('div');
@@ -876,86 +2123,1435 @@
 
     function updateAssetBadges() {
       const mapEl = {
-        neo: [dom.badgeNeo, 'Neo-v1.glb'],
-        mavic: [dom.badgeMavic, 'mavic-v1.glb'],
-        remote: [dom.badgeRemote, 'remote-v1.glb'],
-        goggles: [dom.badgeGoggles, 'goggles-v1.glb']
+        neo: [dom.badgeNeo, '1. Neo-v1.glb'],
+        remote: [dom.badgeRemote, '2. remote-v1.glb'],
+        map: [dom.badgeMap, '3. map-v1.glb'],
+        mavic: [dom.badgeMavic, '4. mavic-v1.glb'],
+        goggles: [dom.badgeGoggles, '5. goggles-v1.glb']
       };
+
+      const totalCount = GLB_LOAD_ORDER.length;
       let loadedCount = 0;
       let errorCount = 0;
       let doneCount = 0;
-      for (const [k, [el, fname]] of Object.entries(mapEl)) {
-        const st = state.assetStatus[k];
+
+      for (const key of GLB_LOAD_ORDER) {
+        const entry = mapEl[key];
+        if (!entry || !entry[0]) continue;
+        const [el, label] = entry;
+        const st = state.assetStatus[key] || 'queued';
+        const prog = state.assetProgress[key] || { percent: 0, stage: st };
+
         if (st === 'loaded') {
-          el.textContent = `${fname}: GLB ✓`;
+          el.textContent = `${label}: 100% ✓`;
           el.className = 'glass-pill px-2 py-0.5 rounded-full text-emerald-300 border border-emerald-400/35';
           loadedCount++;
           doneCount++;
         } else if (st === 'fallback') {
-          if (state.assetErrors[k]) {
-            el.textContent = `${fname}: Gagal ✗`;
+          if (state.assetErrors[key]) {
+            el.textContent = `${label}: Gagal ✗`;
             el.className = 'glass-pill px-2 py-0.5 rounded-full text-rose-300 border border-rose-500/45';
             errorCount++;
           } else {
-            el.textContent = `${fname}: Fallback 3D`;
+            el.textContent = `${label}: Fallback 3D`;
             el.className = 'glass-pill px-2 py-0.5 rounded-full text-slate-300';
           }
           doneCount++;
+        } else if (st === 'loading') {
+          if (prog.stage === 'decoding') {
+            el.textContent = `${label}: 100% Dekode...`;
+            el.className = 'glass-pill px-2 py-0.5 rounded-full text-cyan-200 border border-cyan-400/45';
+          } else {
+            el.textContent = `${label}: ${prog.percent}%`;
+            el.className = 'glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/45';
+          }
         } else {
-          el.textContent = `${fname}: Memuat...`;
-          el.className = 'glass-pill px-2 py-0.5 rounded-full text-amber-300';
+          el.textContent = `${label}: Antre`;
+          el.className = 'glass-pill px-2 py-0.5 rounded-full text-slate-400';
         }
       }
 
-      if (errorCount > 0 && doneCount < 4) {
-        dom.assetStatusDot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-pulse';
-        dom.assetStatusText.textContent = `${loadedCount} GLB • ${errorCount} Gagal • Memuat...`;
-      } else if (doneCount === 4) {
-        if (errorCount > 0) {
-          dom.assetStatusDot.className = 'w-2 h-2 rounded-full bg-rose-500';
-          dom.assetStatusText.textContent = `${loadedCount}/4 GLB • ${errorCount} Gagal`;
-        } else {
-          dom.assetStatusDot.className = loadedCount > 0 ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-cyan-400';
-          dom.assetStatusText.textContent = loadedCount > 0 ? `${loadedCount}/4 GLB Aktif` : '4/4 3D Fallback Aktif';
-        }
+      if (hudLoaderHideTimer) {
+        clearTimeout(hudLoaderHideTimer);
+        hudLoaderHideTimer = null;
+      }
+
+      if (doneCount < totalCount) {
+        const activeKey = currentGlbKey
+          || GLB_LOAD_ORDER.find((k) => state.assetStatus[k] === 'loading')
+          || GLB_LOAD_ORDER.find((k) => state.assetStatus[k] === 'queued')
+          || 'neo';
+        const activeIdx = GLB_LOAD_ORDER.indexOf(activeKey) + 1;
+        const activeName = GLB_FILE_LABELS[activeKey];
+        const prog = state.assetProgress[activeKey] || { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' };
+        const pct = Math.min(100, Math.max(0, prog.percent || 0));
+
+        const statusText = prog.stage === 'decoding'
+          ? `[${activeIdx}/${totalCount}] Dekode ${activeName}`
+          : `[${activeIdx}/${totalCount}] ${activeName}`;
+        const sizeMeta = prog.stage === 'decoding'
+          ? 'Dekompresi Draco...'
+          : (prog.totalBytes > 0
+            ? `${formatBytes(prog.loadedBytes)} / ${formatBytes(prog.totalBytes)}`
+            : (prog.loadedBytes > 0 ? `${formatBytes(prog.loadedBytes)} diunduh` : 'Menghubungkan...'));
+
+        dom.assetStatusDot.className = errorCount > 0
+          ? 'w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0'
+          : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+        dom.assetStatusText.textContent = statusText;
+        dom.assetProgressPct.textContent = `${pct}%`;
+        dom.assetProgressPct.className = prog.stage === 'decoding' ? 'font-bold text-cyan-300 shrink-0' : 'font-bold text-amber-300 shrink-0';
+        dom.assetProgressBar.style.width = `${pct}%`;
+        dom.assetProgressMeta.innerHTML = '';
+        const left = document.createElement('span');
+        left.textContent = sizeMeta;
+        const right = document.createElement('span');
+        right.textContent = `Selesai ${doneCount}/${totalCount}`;
+        dom.assetProgressMeta.appendChild(left);
+        dom.assetProgressMeta.appendChild(right);
+
+        dom.hudAssetLoader.classList.remove('hidden');
+        dom.hudAssetDot.className = errorCount > 0
+          ? 'w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0'
+          : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+        dom.hudAssetText.textContent = statusText;
+        dom.hudAssetPct.textContent = `${pct}%`;
+        dom.hudAssetPct.className = prog.stage === 'decoding' ? 'font-bold text-cyan-300 shrink-0' : 'font-bold text-amber-300 shrink-0';
+        dom.hudAssetBar.style.width = `${pct}%`;
+      } else {
+        const finalSummary = errorCount > 0
+          ? `${loadedCount}/${totalCount} GLB • ${errorCount} Gagal`
+          : (loadedCount > 0 ? `${loadedCount}/${totalCount} GLB Aktif` : `${totalCount}/${totalCount} Fallback Aktif`);
+
+        dom.assetStatusDot.className = errorCount > 0
+          ? 'w-2 h-2 rounded-full bg-rose-500 shrink-0'
+          : (loadedCount > 0 ? 'w-2 h-2 rounded-full bg-emerald-400 shrink-0' : 'w-2 h-2 rounded-full bg-cyan-400 shrink-0');
+        dom.assetStatusText.textContent = finalSummary;
+        dom.assetProgressPct.textContent = '100%';
+        dom.assetProgressPct.className = errorCount > 0 ? 'font-bold text-rose-300 shrink-0' : 'font-bold text-emerald-300 shrink-0';
+        dom.assetProgressBar.style.width = '100%';
+        dom.assetProgressMeta.innerHTML = '';
+        const left = document.createElement('span');
+        left.textContent = errorCount > 0 ? 'Fallback aktif untuk file gagal' : 'Semua model siap digunakan';
+        const right = document.createElement('span');
+        right.textContent = `${totalCount}/${totalCount}`;
+        dom.assetProgressMeta.appendChild(left);
+        dom.assetProgressMeta.appendChild(right);
+
+        dom.hudAssetDot.className = errorCount > 0
+          ? 'w-2 h-2 rounded-full bg-rose-500 shrink-0'
+          : 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+        dom.hudAssetText.textContent = finalSummary;
+        dom.hudAssetPct.textContent = '100%';
+        dom.hudAssetPct.className = errorCount > 0 ? 'font-bold text-rose-300 shrink-0' : 'font-bold text-emerald-300 shrink-0';
+        dom.hudAssetBar.style.width = '100%';
+        hudLoaderHideTimer = setTimeout(() => {
+          dom.hudAssetLoader.classList.add('hidden');
+        }, 2800);
       }
     }
 
-    function loadSingleGlb(key, url, onSuccess) {
-      try {
-        gltfLoader.load(
-          url,
-          (gltf) => {
-            try {
-              onSuccess(gltf.scene);
-              state.assetStatus[key] = 'loaded';
-              delete state.assetErrors[key];
-              updateAssetBadges();
-              showToast(`Model ${url.replace('./', '')} berhasil dimuat`, 'success', 1900);
-            } catch (procErr) {
-              // Kesalahan saat memproses scene GLB setelah file terunduh
-              reportGlbError(key, url, procErr);
-            }
-          },
-          undefined,
-          (loadErr) => {
-            // File tidak ditemukan, CORS, atau gagal decode Draco — tampilkan error & pakai fallback
-            reportGlbError(key, url, loadErr);
+    // Unduh file .glb tanpa batas timeout (xhr.timeout = 0) dengan pelaporan persentase real-time
+    function downloadGlbWithoutTimeout(url, onProgress) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', url, true);
+        xhr.responseType = 'arraybuffer';
+        xhr.timeout = 0;
+
+        xhr.addEventListener('progress', (event) => {
+          if (typeof onProgress !== 'function') return;
+          if (event.lengthComputable && event.total > 0) {
+            const pct = Math.min(100, Math.max(0, Math.round((event.loaded / event.total) * 100)));
+            onProgress(pct, event.loaded, event.total, true);
+          } else {
+            const estPct = Math.min(95, Math.round((1 - Math.exp(-event.loaded / (2.5 * 1024 * 1024))) * 100));
+            onProgress(estPct, event.loaded, 0, false);
           }
-        );
-      } catch (syncErr) {
-        reportGlbError(key, url, syncErr);
+        });
+
+        xhr.addEventListener('load', () => {
+          const okStatus = (xhr.status >= 200 && xhr.status < 300) || (xhr.status === 0 && xhr.response && xhr.response.byteLength > 0);
+          if (okStatus) {
+            const len = xhr.response ? xhr.response.byteLength : 0;
+            if (typeof onProgress === 'function') onProgress(100, len, len, true);
+            resolve(xhr.response);
+          } else {
+            reject({ target: xhr, status: xhr.status });
+          }
+        });
+
+        xhr.addEventListener('error', () => {
+          reject({
+            target: xhr,
+            message: xhr.status === 0
+              ? 'Koneksi ditolak / CORS (jalankan via server HTTP, bukan file://).'
+              : `HTTP ${xhr.status} saat mengunduh file.`
+          });
+        });
+
+        xhr.addEventListener('abort', () => {
+          reject(new Error('Unduhan dibatalkan.'));
+        });
+
+        xhr.send();
+      });
+    }
+
+    function executeGlbTask(task) {
+      const { key, url, onSuccess } = task;
+      const fileName = url.replace('./', '');
+      currentGlbKey = key;
+      state.assetStatus[key] = 'loading';
+      state.assetProgress[key] = {
+        percent: 0,
+        loadedBytes: 0,
+        totalBytes: 0,
+        computable: true,
+        stage: 'downloading'
+      };
+      updateAssetBadges();
+
+      return downloadGlbWithoutTimeout(url, (percent, loadedBytes, totalBytes, computable) => {
+        state.assetProgress[key] = { percent, loadedBytes, totalBytes, computable, stage: 'downloading' };
+        updateAssetBadges();
+      })
+        .then((arrayBuffer) => {
+          const totalLen = arrayBuffer ? arrayBuffer.byteLength : 0;
+          state.assetProgress[key] = {
+            percent: 100,
+            loadedBytes: totalLen,
+            totalBytes: totalLen,
+            computable: true,
+            stage: 'decoding'
+          };
+          updateAssetBadges();
+
+          return new Promise((resolve) => {
+            try {
+              gltfLoader.parse(
+                arrayBuffer,
+                './',
+                (gltf) => {
+                  try {
+                    onSuccess(gltf.scene);
+                    state.assetStatus[key] = 'loaded';
+                    state.assetProgress[key] = {
+                      percent: 100,
+                      loadedBytes: totalLen,
+                      totalBytes: totalLen,
+                      computable: true,
+                      stage: 'done'
+                    };
+                    delete state.assetErrors[key];
+                    updateAssetBadges();
+                    showToast(`Model ${fileName} berhasil dimuat (100%)`, 'success', 2000);
+                  } catch (procErr) {
+                    reportGlbError(key, url, procErr);
+                  }
+                  resolve();
+                },
+                (parseErr) => {
+                  reportGlbError(key, url, parseErr);
+                  resolve();
+                }
+              );
+            } catch (syncParseErr) {
+              reportGlbError(key, url, syncParseErr);
+              resolve();
+            }
+          });
+        })
+        .catch((loadErr) => {
+          reportGlbError(key, url, loadErr);
+        });
+    }
+
+    function processNextGlbInQueue() {
+      if (glbQueueRunning) return;
+      const nextKey = GLB_LOAD_ORDER.find((key) => glbQueueMap.has(key));
+      if (!nextKey) {
+        currentGlbKey = null;
+        updateAssetBadges();
+        return;
+      }
+
+      const task = glbQueueMap.get(nextKey);
+      glbQueueMap.delete(nextKey);
+      glbQueueRunning = true;
+
+      executeGlbTask(task).finally(() => {
+        glbQueueRunning = false;
+        currentGlbKey = null;
+        processNextGlbInQueue();
+      });
+    }
+
+    function loadSingleGlb(key, url, onSuccess) {
+      glbQueueMap.set(key, { key, url, onSuccess });
+      state.assetStatus[key] = 'queued';
+      state.assetProgress[key] = {
+        percent: 0,
+        loadedBytes: 0,
+        totalBytes: 0,
+        computable: true,
+        stage: 'queued'
+      };
+      updateAssetBadges();
+
+      if (!glbQueueStarted) {
+        glbQueueStarted = true;
+        setTimeout(() => {
+          processNextGlbInQueue();
+        }, 0);
+      } else if (!glbQueueRunning) {
+        processNextGlbInQueue();
       }
     }
 
     function startBackgroundAssetLoading() {
-// ... existing code ... -->
+      loadSingleGlb('neo', './Neo-v1.glb', (model) => {
+        normalizeModelScale(model, DRONE_SPECS.neo.targetSize);
+        model.position.y += 0.14;
+        model.traverse((c) => {
+          if (c.isMesh) {
+            c.castShadow = true;
+            c.receiveShadow = true;
+          }
+        });
+        neoProps.length = 0;
+        collectPropellers(model, neoProps);
+        neoModelSlot.clear();
+        neoModelSlot.add(model);
+      });
+
+      loadSingleGlb('remote', './remote-v1.glb', (model) => {
+        normalizeModelScale(model, 0.78);
+        model.traverse((c) => {
+          if (c.isMesh) {
+            c.castShadow = false;
+            c.receiveShadow = false;
+          }
+        });
+        remoteBodySlot.clear();
+        remoteBodySlot.add(model);
+        remoteScreenMesh.position.set(0, 0.065, 0.09);
+        leftStickPivot.position.set(-0.20, -0.12, 0.09);
+        rightStickPivot.position.set(0.20, -0.12, 0.09);
+        remoteLed.position.set(0, -0.11, 0.10);
+      });
+
+      loadSingleGlb('map', './map-v1.glb', applyExternalMapModel);
+
+      loadSingleGlb('mavic', './mavic-v1.glb', (model) => {
+        normalizeModelScale(model, DRONE_SPECS.mavic.targetSize);
+        model.position.y += 0.18;
+        model.traverse((c) => {
+          if (c.isMesh) {
+            c.castShadow = true;
+            c.receiveShadow = true;
+          }
+        });
+        mavicProps.length = 0;
+        collectPropellers(model, mavicProps);
+        mavicModelSlot.clear();
+        mavicModelSlot.add(model);
+      });
+
+      loadSingleGlb('goggles', './goggles-v1.glb', (model) => {
+        normalizeModelScale(model, 0.45);
+        gogglesModelSlot.clear();
+        gogglesModelSlot.add(model);
+      });
+    }
+
+    /* =====================================================================
+       10. SISTEM 3 BATERAI LEPAS-PASANG & CHARGING HUB (4-LED HIJAU)
+       ===================================================================== */
+    function getInstalledBattery() {
+      return state.batteries.find((b) => b.location === 'drone') || null;
+    }
+
+    function getBatteryColorClass(charge) {
+      if (charge > 50) return 'bg-emerald-400';
+      if (charge > 20) return 'bg-amber-400';
+      return 'bg-rose-500';
+    }
+
+    function getBatteryTextClass(charge) {
+      if (charge > 50) return 'text-emerald-300';
+      if (charge > 20) return 'text-amber-300';
+      return 'text-rose-400';
+    }
+
+    function renderBatteryModal() {
+      const installed = getInstalledBattery();
+      dom.bmDroneName.textContent = DRONE_SPECS[state.selectedDrone].name;
+
+      // 1. Kompartemen Baterai Drone
+      if (installed) {
+        const pct = Math.round(installed.charge);
+        dom.bmDroneBayStatus.textContent = 'TERPASANG';
+        dom.bmDroneBayStatus.className = 'text-[10px] font-mono-tech px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35';
+
+        dom.droneBatteryBay.innerHTML = `
+          <div id="installedCartridge" class="battery-cartridge w-full flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-900/90 border border-orange-400/45 rounded-xl p-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <div class="w-11 h-11 rounded-xl bg-orange-500/20 border border-orange-400/40 flex items-center justify-center font-mono-tech font-bold text-orange-300">
+                B${installed.id}
+              </div>
+              <div class="flex-1">
+                <div class="text-sm font-extrabold text-white">${installed.name}</div>
+                <div class="flex items-center gap-2 mt-1">
+                  <div class="w-28 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-white/10">
+                    <div class="h-full ${getBatteryColorClass(pct)} transition-all duration-150" style="width:${pct}%"></div>
+                  </div>
+                  <span class="font-mono-tech text-xs font-bold ${getBatteryTextClass(pct)}" data-bat-pct="${installed.id}">${pct}%</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-action="eject-drone" class="game-btn w-full sm:w-auto px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/40 text-xs font-bold">
+              Cabut Baterai ↑
+            </button>
+          </div>
+        `;
+      } else {
+        dom.bmDroneBayStatus.textContent = 'KOSONG';
+        dom.bmDroneBayStatus.className = 'text-[10px] font-mono-tech px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/35';
+        dom.droneBatteryBay.innerHTML = `
+          <div class="text-center text-xs text-slate-400 py-2">
+            Kompartemen kosong — pilih baterai di <span class="text-emerald-300 font-semibold">Charging Hub</span> atau <span class="text-cyan-300 font-semibold">Tray</span> untuk memasangnya.
+          </div>
+        `;
+      }
+
+      // 2. Charging Hub 3-Slot dengan 4 LED Hijau Berkedip Berurutan
+      dom.chargingHubSlots.innerHTML = '';
+      for (let slotIdx = 0; slotIdx < 3; slotIdx++) {
+        const bat = state.batteries.find((b) => b.location === 'hub' && b.slot === slotIdx);
+        const card = document.createElement('div');
+        card.className = 'rounded-xl p-3 border flex flex-col gap-2.5 transition-all ' +
+          (bat ? 'bg-slate-950/85 border-emerald-400/40' : 'bg-slate-950/40 border-dashed border-white/15');
+
+        if (bat) {
+          const pct = Math.round(bat.charge);
+          const isFull = bat.charge >= 99.9;
+          const solidCount = isFull ? 4 : Math.floor(bat.charge / 25);
+
+          let ledsHtml = '';
+          for (let l = 0; l < 4; l++) {
+            const isSolid = l < solidCount;
+            const isBlink = !isFull && l >= solidCount;
+            const delay = (l * 0.16).toFixed(2);
+            ledsHtml += `<span class="hub-led ${isSolid ? 'solid' : ''} ${isBlink ? 'blink' : ''}" data-hub-led="${slotIdx}-${l}" style="${isBlink ? `animation-delay:${delay}s` : ''}"></span>`;
+          }
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech text-slate-400">SLOT ${slotIdx + 1}</span>
+              <span class="text-[10px] font-mono-tech font-bold ${isFull ? 'text-emerald-300' : 'text-amber-300'}" data-hub-status="${slotIdx}">
+                ${isFull ? 'PENUH 100%' : 'CHARGING'}
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-extrabold text-white">${bat.name}</span>
+              <span class="font-mono-tech text-xs font-bold ${getBatteryTextClass(pct)}" data-bat-pct="${bat.id}">${pct}%</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 py-1 rounded-lg bg-slate-900/90 border border-white/10">
+              ${ledsHtml}
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full ${getBatteryColorClass(pct)} transition-all duration-150" data-bat-bar="${bat.id}" style="width:${pct}%"></div>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" data-action="install" data-bat-id="${bat.id}" class="game-btn flex-1 px-2 py-1.5 rounded-lg bg-orange-500/25 hover:bg-orange-500/40 text-orange-200 border border-orange-400/40 text-[10px] font-bold">
+                Pasang
+              </button>
+              <button type="button" data-action="to-tray" data-bat-id="${bat.id}" class="game-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/15 text-[10px] font-bold">
+                Lepas
+              </button>
+            </div>
+          `;
+        } else {
+          const ejectBtnDisabled = installed ? '' : 'opacity-40 cursor-not-allowed';
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-tech text-slate-500">SLOT ${slotIdx + 1}</span>
+              <span class="text-[10px] font-mono-tech text-slate-500">KOSONG</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 py-1 rounded-lg bg-slate-900/50 border border-white/5">
+              <span class="hub-led"></span><span class="hub-led"></span><span class="hub-led"></span><span class="hub-led"></span>
+            </div>
+            <div class="flex-1 flex items-center justify-center text-[11px] text-slate-500 py-2">Siap mengisi daya</div>
+            <button type="button" data-action="hub-from-drone" data-slot="${slotIdx}" class="game-btn w-full px-2 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/35 text-[10px] font-bold ${ejectBtnDisabled}">
+              Taruh dari Drone
+            </button>
+          `;
+        }
+        dom.chargingHubSlots.appendChild(card);
+      }
+
+      // 3. Tray Baterai Lepas
+      const trayBats = state.batteries.filter((b) => b.location === 'tray');
+      dom.batteryTray.innerHTML = '';
+      if (trayBats.length === 0) {
+        dom.batteryTray.innerHTML = '<span class="text-xs text-slate-500">Tidak ada baterai di tray penyimpanan.</span>';
+      } else {
+        trayBats.forEach((bat) => {
+          const pct = Math.round(bat.charge);
+          const chip = document.createElement('div');
+          chip.className = 'rounded-xl bg-slate-950/85 border border-cyan-400/35 px-3 py-2 flex items-center gap-2.5';
+          chip.innerHTML = `
+            <div>
+              <div class="text-xs font-bold text-white">${bat.name}</div>
+              <div class="text-[10px] font-mono-tech ${getBatteryTextClass(pct)}" data-bat-pct="${bat.id}">${pct}%</div>
+            </div>
+            <button type="button" data-action="install" data-bat-id="${bat.id}" class="game-btn px-2.5 py-1 rounded-lg bg-orange-500/25 hover:bg-orange-500/40 text-orange-200 border border-orange-400/40 text-[10px] font-bold">
+              Pasang
+            </button>
+            <button type="button" data-action="to-hub" data-bat-id="${bat.id}" class="game-btn px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 text-[10px] font-bold">
+              Charge
+            </button>
+          `;
+          dom.batteryTray.appendChild(chip);
+        });
+      }
+    }
+
+    function updateBatteryModalLiveNumbers() {
+      if (dom.batteryModal.classList.contains('hidden')) return;
+      state.batteries.forEach((bat) => {
+        const pct = Math.round(bat.charge);
+        document.querySelectorAll(`[data-bat-pct="${bat.id}"]`).forEach((el) => {
+          el.textContent = `${pct}%`;
+          el.className = el.className.replace(/text-(emerald|amber|rose)-\d+/g, '').trim() + ' ' + getBatteryTextClass(pct);
+        });
+        document.querySelectorAll(`[data-bat-bar="${bat.id}"]`).forEach((el) => {
+          el.style.width = `${pct}%`;
+          el.className = el.className.replace(/bg-(emerald|amber|rose)-\d+/g, '').trim() + ' ' + getBatteryColorClass(pct);
+        });
+        if (bat.location === 'hub' && bat.slot !== null) {
+          const isFull = bat.charge >= 99.9;
+          const solidCount = isFull ? 4 : Math.floor(bat.charge / 25);
+          const stEl = document.querySelector(`[data-hub-status="${bat.slot}"]`);
+          if (stEl) {
+            stEl.textContent = isFull ? 'PENUH 100%' : 'CHARGING';
+            stEl.className = `text-[10px] font-mono-tech font-bold ${isFull ? 'text-emerald-300' : 'text-amber-300'}`;
+          }
+          for (let l = 0; l < 4; l++) {
+            const led = document.querySelector(`[data-hub-led="${bat.slot}-${l}"]`);
+            if (!led) continue;
+            const isSolid = l < solidCount;
+            const isBlink = !isFull && l >= solidCount;
+            led.classList.toggle('solid', isSolid);
+            led.classList.toggle('blink', isBlink);
+            led.style.animationDelay = isBlink ? `${(l * 0.16).toFixed(2)}s` : '';
+          }
+        }
+      });
+    }
+
+    function openBatteryManager() {
+      SoundEngine.unlock();
+      if (state.flightStatus !== 'landed') {
+        showToast('Mendaratkan drone dulu sebelum membuka Battery Hub!', 'warn', 2400);
+        return;
+      }
+      SoundEngine.playClick();
+      renderBatteryModal();
+      dom.batteryModal.classList.remove('hidden');
+      dom.batteryModal.classList.add('flex');
+    }
+
+    function closeBatteryManager() {
+      SoundEngine.playClick();
+      dom.batteryModal.classList.add('hidden');
+      dom.batteryModal.classList.remove('flex');
+    }
+
+    function ejectDroneBattery(toHubSlot = null) {
+      if (state.batteryAnimating) return;
+      const installed = getInstalledBattery();
+      if (!installed) {
+        showToast('Tidak ada baterai di drone.', 'warn');
+        return;
+      }
+      state.batteryAnimating = true;
+      SoundEngine.playBatteryAction(false);
+
+      const cart = document.getElementById('installedCartridge');
+      if (cart) cart.classList.add('ejecting');
+
+      setTimeout(() => {
+        if (toHubSlot !== null && !state.batteries.some((b) => b.location === 'hub' && b.slot === toHubSlot)) {
+          installed.location = 'hub';
+          installed.slot = toHubSlot;
+          showToast(`${installed.name} dicabut & ditaruh di Slot ${toHubSlot + 1} Hub`, 'success', 2000);
+        } else {
+          installed.location = 'tray';
+          installed.slot = null;
+          showToast(`${installed.name} dicabut ke tray`, 'info', 1800);
+        }
+        state.lowBatteryWarned20 = false;
+        state.lowBatteryWarned10 = false;
+        state.batteryAnimating = false;
+        renderBatteryModal();
+        updateHudBattery();
+      }, 360);
+    }
+
+    function installBatteryToDrone(batId) {
+      if (state.batteryAnimating) return;
+      const target = state.batteries.find((b) => b.id === batId);
+      if (!target) return;
+
+      const current = getInstalledBattery();
+      state.batteryAnimating = true;
+      SoundEngine.playBatteryAction(true);
+
+      const prevSlot = target.location === 'hub' ? target.slot : null;
+      if (current) {
+        // Tukar langsung ke slot hub jika tersedia, kalau tidak taruh ke tray
+        const freeSlot = prevSlot !== null
+          ? prevSlot
+          : [0, 1, 2].find((s) => !state.batteries.some((b) => b.location === 'hub' && b.slot === s));
+        if (freeSlot !== undefined && freeSlot !== null) {
+          current.location = 'hub';
+          current.slot = freeSlot;
+        } else {
+          current.location = 'tray';
+          current.slot = null;
+        }
+      }
+
+      target.location = 'drone';
+      target.slot = null;
+      state.lowBatteryWarned20 = target.charge <= 20;
+      state.lowBatteryWarned10 = target.charge <= 10;
+
+      renderBatteryModal();
+      const cart = document.getElementById('installedCartridge');
+      if (cart) {
+        cart.classList.add('inserting');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            cart.classList.remove('inserting');
+          });
+        });
+      }
+
+      setTimeout(() => {
+        state.batteryAnimating = false;
+        updateHudBattery();
+        showToast(`${target.name} (${Math.round(target.charge)}%) terpasang!`, 'success', 2000);
+      }, 380);
+    }
+
+    function moveBatteryToHub(batId) {
+      const bat = state.batteries.find((b) => b.id === batId);
+      if (!bat) return;
+      const freeSlot = [0, 1, 2].find((s) => !state.batteries.some((b) => b.location === 'hub' && b.slot === s));
+      if (freeSlot === undefined) {
+        showToast('Semua slot Charging Hub penuh!', 'warn');
+        return;
+      }
+      bat.location = 'hub';
+      bat.slot = freeSlot;
+      SoundEngine.playBatteryAction(true);
+      renderBatteryModal();
+      showToast(`${bat.name} mulai diisi di Slot ${freeSlot + 1}`, 'success', 1900);
+    }
+
+    function moveBatteryToTray(batId) {
+      const bat = state.batteries.find((b) => b.id === batId);
+      if (!bat) return;
+      bat.location = 'tray';
+      bat.slot = null;
+      SoundEngine.playBatteryAction(false);
+      renderBatteryModal();
+    }
+
+    // Delegasi klik di modal Battery Manager
+    dom.batteryModal.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === 'eject-drone') {
+        ejectDroneBattery(null);
+      } else if (action === 'hub-from-drone') {
+        const slot = parseInt(btn.dataset.slot, 10);
+        ejectDroneBattery(slot);
+      } else if (action === 'install') {
+        installBatteryToDrone(parseInt(btn.dataset.batId, 10));
+      } else if (action === 'to-hub') {
+        moveBatteryToHub(parseInt(btn.dataset.batId, 10));
+      } else if (action === 'to-tray') {
+        moveBatteryToTray(parseInt(btn.dataset.batId, 10));
+      }
+    });
+
+    function updateHudBattery() {
+      const bat = getInstalledBattery();
+      const pct = bat ? Math.round(bat.charge) : 0;
+      dom.hudBatText.textContent = bat ? `${pct}%` : 'EMPTY';
+      dom.hudBatBar.style.width = `${pct}%`;
+      dom.hudBatBar.className = `h-full rounded-[1px] transition-all duration-150 ${getBatteryColorClass(pct)}`;
+      dom.hudBatText.className = `font-bold ${bat ? getBatteryTextClass(pct) : 'text-rose-400'}`;
+      dom.fpvGogglesBat.textContent = bat ? `BAT ${pct}%` : 'NO BAT';
+
+      const anyCharging = state.batteries.some((b) => b.location === 'hub' && b.charge < 99.9);
+      dom.hubChargingDot.classList.toggle('hidden', !anyCharging);
+    }
+
+    /* =====================================================================
+       11. PAIRING, FULLSCREEN, TAKEOFF / LAND, RTH & KAMERA
+       ===================================================================== */
+    function requestFullscreenSafe() {
+      try {
+        const docEl = document.documentElement;
+        if (!document.fullscreenElement && docEl.requestFullscreen) {
+          docEl.requestFullscreen().catch(() => {});
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+        }
+      } catch (err) {
+        console.warn('Fullscreen tidak didukung:', err);
+      }
+    }
+
+    function startPairingAndFly() {
+      if (state.pairing) return;
+      SoundEngine.unlock();
+      requestFullscreenSafe();
+      state.pairing = true;
+
+      dom.mainMenu.classList.add('hidden');
+      dom.pairingBanner.classList.remove('hidden');
+      dom.pairLedDot.className = 'w-4 h-4 rounded-full bg-amber-400 blink-fast shadow-[0_0_16px_rgba(245,158,11,0.9)]';
+      dom.pairTitle.textContent = 'PAIRING DRONE...';
+      dom.pairTitle.className = 'font-bold tracking-wide text-sm text-amber-300';
+      dom.pairSubtitle.textContent = `Menghubungkan RC ke ${DRONE_SPECS[state.selectedDrone].name}...`;
+      dom.pairProgress.style.width = '12%';
+
+      // Aktifkan kokpit remote segera saat animasi pairing dimulai
+      state.inFlight = true;
+      state.cameraMode = 'remote';
+      cockpitGroup.visible = true;
+      remoteScreenMat.color.set('#1e293b');
+      remoteScreenLedMat.color.set('#f59e0b');
+      droneLedMat.color.set('#f59e0b');
+      SoundEngine.playPairingSequence();
+
+      setTimeout(() => {
+        dom.pairProgress.style.width = '56%';
+        dom.pairSubtitle.textContent = 'Menyalakan layar remote & kalibrasi gimbal...';
+        remoteScreenMat.map = remoteScreenRT.texture;
+        remoteScreenMat.color.set('#ffffff');
+        remoteScreenMat.needsUpdate = true;
+      }, 600);
+
+      setTimeout(() => {
+        dom.pairProgress.style.width = '100%';
+        dom.pairLedDot.className = 'w-4 h-4 rounded-full bg-emerald-400 shadow-[0_0_18px_rgba(52,211,153,1)]';
+        dom.pairTitle.textContent = 'CONNECTED ✓';
+        dom.pairTitle.className = 'font-bold tracking-wide text-sm text-emerald-300';
+        dom.pairSubtitle.textContent = 'Sinyal O4 terkunci • Siap lepas landas!';
+        remoteScreenLedMat.color.set('#22c55e');
+        droneLedMat.color.set('#22c55e');
+        state.paired = true;
+      }, 1250);
+
+      setTimeout(() => {
+        dom.pairingBanner.classList.add('hidden');
+        dom.flightHud.classList.remove('hidden');
+        state.pairing = false;
+        updateHudBattery();
+        updateTakeoffButtonUI();
+        showToast(`${DRONE_SPECS[state.selectedDrone].name} terhubung! Tekan Takeoff atau dorong tuas kiri ke atas.`, 'success', 3200);
+      }, 1900);
+    }
+
+    function returnToMenu() {
+      SoundEngine.playClick();
+      if (state.flightStatus !== 'landed') {
+        state.pos.set(0, 0.08, 0);
+        state.vel.set(0, 0, 0);
+        state.yaw = 0;
+        state.tiltPitch = 0;
+        state.tiltRoll = 0;
+        state.flightStatus = 'landed';
+      }
+      state.inFlight = false;
+      state.paired = false;
+      state.cameraMode = 'remote';
+      cockpitGroup.visible = false;
+      gogglesModelSlot.visible = false;
+      dom.fpvOverlay.classList.add('hidden');
+      dom.flightHud.classList.add('hidden');
+      dom.mainMenu.classList.remove('hidden');
+      SoundEngine.updateMotor(0, false);
+    }
+
+    function triggerTakeoffOrLand() {
+      SoundEngine.unlock();
+      if (state.flightStatus === 'landed') {
+        const bat = getInstalledBattery();
+        if (!bat || bat.charge <= 1) {
+          showToast('Baterai kosong / belum terpasang! Buka Battery Hub dulu.', 'danger', 2800);
+          openBatteryManager();
+          return;
+        }
+        state.flightStatus = 'takingoff';
+        SoundEngine.playTakeoff();
+        showToast('Lepas landas...', 'info', 1400);
+      } else {
+        state.flightStatus = 'landing';
+        SoundEngine.playLand();
+        showToast('Mendarat otomatis...', 'info', 1500);
+      }
+      updateTakeoffButtonUI();
+    }
+
+    function triggerRth() {
+      SoundEngine.unlock();
+      if (state.flightStatus === 'landed') {
+        showToast('Drone sudah berada di tanah.', 'info', 1500);
+        return;
+      }
+      state.flightStatus = 'rth';
+      SoundEngine.playTakeoff();
+      showToast('Return To Home (H) aktif!', 'warn', 2200);
+      updateTakeoffButtonUI();
+    }
+
+    function updateTakeoffButtonUI() {
+      const badge = dom.statusBadge;
+      if (state.flightStatus === 'landed') {
+        badge.textContent = 'LANDED';
+        badge.className = 'px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold text-[10px]';
+        dom.takeoffLabel.textContent = 'Takeoff';
+        dom.takeoffLabel.className = 'text-[9px] font-bold uppercase text-emerald-200 tracking-wide';
+        dom.takeoffIcon.innerHTML = '<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>';
+        dom.takeoffIcon.className = 'w-5 h-5 text-emerald-300';
+        dom.btnTakeoffLand.className = 'game-btn glass-panel rounded-2xl w-14 h-14 sm:w-16 sm:h-16 flex flex-col items-center justify-center gap-0.5 border border-emerald-400/50 hover:bg-emerald-500/20';
+      } else if (state.flightStatus === 'rth') {
+        badge.textContent = 'RTH → H';
+        badge.className = 'px-2 py-0.5 rounded-lg bg-amber-500/25 border border-amber-400/60 text-amber-300 font-bold text-[10px] blink-slow';
+        dom.takeoffLabel.textContent = 'Cancel';
+        dom.takeoffLabel.className = 'text-[9px] font-bold uppercase text-amber-200 tracking-wide';
+        dom.takeoffIcon.innerHTML = '<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>';
+        dom.takeoffIcon.className = 'w-5 h-5 text-amber-300';
+        dom.btnTakeoffLand.className = 'game-btn glass-panel rounded-2xl w-14 h-14 sm:w-16 sm:h-16 flex flex-col items-center justify-center gap-0.5 border border-amber-400/50 hover:bg-amber-500/20';
+      } else {
+        badge.textContent = state.flightStatus === 'landing' ? 'LANDING' : (state.flightStatus === 'takingoff' ? 'TAKEOFF' : 'IN FLIGHT');
+        badge.className = 'px-2 py-0.5 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-bold text-[10px]';
+        dom.takeoffLabel.textContent = 'Land';
+        dom.takeoffLabel.className = 'text-[9px] font-bold uppercase text-rose-200 tracking-wide';
+        dom.takeoffIcon.innerHTML = '<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>';
+        dom.takeoffIcon.className = 'w-5 h-5 text-rose-300';
+        dom.btnTakeoffLand.className = 'game-btn glass-panel rounded-2xl w-14 h-14 sm:w-16 sm:h-16 flex flex-col items-center justify-center gap-0.5 border border-rose-400/50 hover:bg-rose-500/20';
+      }
+    }
+
+    function toggleCameraMode() {
+      SoundEngine.unlock();
+      SoundEngine.playClick();
+      dom.cameraFlash.classList.remove('visor-flash');
+      void dom.cameraFlash.offsetWidth;
+      dom.cameraFlash.classList.add('visor-flash');
+
+      setTimeout(() => {
+        if (state.cameraMode === 'remote') {
+          state.cameraMode = 'fpv';
+          cockpitGroup.visible = false;
+          dom.fpvOverlay.classList.remove('hidden');
+          dom.camToggleLabel.textContent = 'Mode Remote';
+          dom.remoteCockpitHint.textContent = 'FPV GOGGLES • O4 HD FEED';
+          showToast('Beralih ke Mode FPV Goggles', 'info', 1600);
+        } else {
+          state.cameraMode = 'remote';
+          cockpitGroup.visible = state.inFlight;
+          dom.fpvOverlay.classList.add('hidden');
+          dom.camToggleLabel.textContent = 'FPV Goggles';
+          dom.remoteCockpitHint.textContent = 'LIVE FEED • RC-N3 3D COCKPIT';
+          showToast('Beralih ke Mode Remote (3rd Person)', 'info', 1600);
+        }
+      }, 150);
+    }
+
+    function setGimbalAngle(deg) {
+      const clamped = Math.max(-90, Math.min(20, Math.round(deg)));
+      state.gimbalDeg = clamped;
+      dom.gimbalSlider.value = String(clamped);
+      dom.gimbalValueLabel.textContent = `${clamped}°`;
+      dom.fpvGimbalMark.textContent = `GIMBAL ${clamped}°`;
+    }
+
+    /* =====================================================================
+       12. DUAL VIRTUAL JOYSTICK (MULTI-TOUCH POINTER EVENTS) & KEYBOARD
+       ===================================================================== */
+    function bindVirtualJoystick(zoneEl, knobEl, targetVec) {
+      let activePointerId = null;
+
+      function updateFromEvent(e) {
+        const rect = zoneEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const maxR = Math.max(24, rect.width / 2 - 22);
+        let dx = e.clientX - cx;
+        let dy = e.clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxR) {
+          dx = (dx / dist) * maxR;
+          dy = (dy / dist) * maxR;
+        }
+        targetVec.x = dx / maxR;
+        targetVec.y = -dy / maxR;
+        knobEl.style.transform = `translate(${dx}px, ${dy}px)`;
+      }
+
+      zoneEl.addEventListener('pointerdown', (e) => {
+        if (activePointerId !== null) return;
+        SoundEngine.unlock();
+        activePointerId = e.pointerId;
+        try { zoneEl.setPointerCapture(e.pointerId); } catch (err) {}
+        knobEl.classList.add('active');
+        updateFromEvent(e);
+      });
+
+      zoneEl.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== activePointerId) return;
+        updateFromEvent(e);
+      });
+
+      function release(e) {
+        if (e.pointerId !== activePointerId) return;
+        activePointerId = null;
+        targetVec.x = 0;
+        targetVec.y = 0;
+        knobEl.classList.remove('active');
+        knobEl.style.transform = 'translate(0px, 0px)';
+      }
+
+      zoneEl.addEventListener('pointerup', release);
+      zoneEl.addEventListener('pointercancel', release);
+      zoneEl.addEventListener('lostpointercapture', release);
+    }
+
+    bindVirtualJoystick(dom.joystickLeft, dom.knobLeft, state.joyLeft);
+    bindVirtualJoystick(dom.joystickRight, dom.knobRight, state.joyRight);
+
+    window.addEventListener('keydown', (e) => {
+      const code = e.code;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+        e.preventDefault();
+      }
+      state.keys.add(code);
+
+      if (state.inFlight && !state.pairing) {
+        if (code === 'Space' && !e.repeat) triggerTakeoffOrLand();
+        if (code === 'KeyC' && !e.repeat) toggleCameraMode();
+        if (code === 'KeyH' && !e.repeat) triggerRth();
+        if (code === 'KeyB' && !e.repeat) {
+          if (dom.batteryModal.classList.contains('hidden')) openBatteryManager();
+          else closeBatteryManager();
+        }
+        if (code === 'KeyM' && !e.repeat) dom.btnFlightMode.click();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      state.keys.delete(e.code);
+    });
+
+    function getCombinedInputs() {
+      let thr = state.joyLeft.y;
+      let yaw = state.joyLeft.x;
+      let pitch = state.joyRight.y;
+      let roll = state.joyRight.x;
+
+      if (state.keys.has('KeyW')) thr += 1;
+      if (state.keys.has('KeyS')) thr -= 1;
+      if (state.keys.has('KeyA')) yaw -= 1;
+      if (state.keys.has('KeyD')) yaw += 1;
+
+      if (state.keys.has('ArrowUp')) pitch += 1;
+      if (state.keys.has('ArrowDown')) pitch -= 1;
+      if (state.keys.has('ArrowLeft')) roll -= 1;
+      if (state.keys.has('ArrowRight')) roll += 1;
+
+      if (state.keys.has('KeyQ')) setGimbalAngle(state.gimbalDeg - 1.2);
+      if (state.keys.has('KeyE')) setGimbalAngle(state.gimbalDeg + 1.2);
+
+      return {
+        thr: Math.max(-1, Math.min(1, thr)),
+        yaw: Math.max(-1, Math.min(1, yaw)),
+        pitch: Math.max(-1, Math.min(1, pitch)),
+        roll: Math.max(-1, Math.min(1, roll))
+      };
+    }
+
+    /* =====================================================================
+       13. EVENT LISTENER TOMBOL UI
+       ===================================================================== */
+    function selectDrone(id) {
+      SoundEngine.unlock();
+      SoundEngine.playClick();
+      state.selectedDrone = id;
+      applySelectedDroneVisibility();
+
+      if (id === 'neo') {
+        dom.selectNeoBtn.className = 'game-btn glass-panel text-left rounded-2xl p-3 sm:p-4 border-2 border-orange-500 bg-orange-500/10 hover:bg-orange-500/15 transition-all relative overflow-hidden';
+        dom.neoCheck.className = 'absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-orange-400 shadow-[0_0_8px_#f97316]';
+        dom.selectMavicBtn.className = 'game-btn glass-panel text-left rounded-2xl p-3 sm:p-4 border-2 border-white/15 hover:border-cyan-400/60 hover:bg-cyan-500/10 transition-all relative overflow-hidden';
+        dom.mavicCheck.className = 'absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-slate-600';
+      } else {
+        dom.selectMavicBtn.className = 'game-btn glass-panel text-left rounded-2xl p-3 sm:p-4 border-2 border-cyan-400 bg-cyan-500/10 hover:bg-cyan-500/15 transition-all relative overflow-hidden';
+        dom.mavicCheck.className = 'absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]';
+        dom.selectNeoBtn.className = 'game-btn glass-panel text-left rounded-2xl p-3 sm:p-4 border-2 border-white/15 hover:border-orange-400/60 hover:bg-orange-500/10 transition-all relative overflow-hidden';
+        dom.neoCheck.className = 'absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-slate-600';
+      }
+    }
+
+    dom.selectNeoBtn.addEventListener('click', () => selectDrone('neo'));
+    dom.selectMavicBtn.addEventListener('click', () => selectDrone('mavic'));
+    dom.connectFlyBtn.addEventListener('click', startPairingAndFly);
+    dom.btnTakeoffLand.addEventListener('click', triggerTakeoffOrLand);
+    dom.btnRth.addEventListener('click', triggerRth);
+    dom.btnCamToggle.addEventListener('click', toggleCameraMode);
+    dom.btnBatteryManager.addEventListener('click', openBatteryManager);
+    dom.hudBatteryBtn.addEventListener('click', openBatteryManager);
     dom.closeBatteryModalBtn.addEventListener('click', closeBatteryManager);
     dom.doneBatteryBtn.addEventListener('click', closeBatteryManager);
+    dom.btnBackMenu.addEventListener('click', returnToMenu);
+
     dom.closeGlbErrorBtn.addEventListener('click', () => {
       SoundEngine.playClick();
       dom.glbErrorPanel.classList.add('hidden');
     });
 
     dom.btnFlightMode.addEventListener('click', () => {
-// ... existing code ... -->
+      SoundEngine.unlock();
+      SoundEngine.playClick();
+      state.flightMode = state.flightMode === 'normal' ? 'sport' : 'normal';
+      const isSport = state.flightMode === 'sport';
+      dom.btnFlightMode.textContent = isSport ? 'S-MODE' : 'N-MODE';
+      dom.fpvMode.textContent = isSport ? 'S-MODE' : 'N-MODE';
+      dom.btnFlightMode.className = isSport
+        ? 'game-btn glass-pill rounded-xl px-2 sm:px-2.5 py-1.5 text-[10px] sm:text-xs font-bold font-mono-tech text-orange-300 border border-orange-400/50'
+        : 'game-btn glass-pill rounded-xl px-2 sm:px-2.5 py-1.5 text-[10px] sm:text-xs font-bold font-mono-tech text-cyan-300 border border-cyan-400/35';
+      showToast(isSport ? 'Sport Mode aktif (Kecepatan tinggi)' : 'Normal Mode aktif (Stabil)', isSport ? 'warn' : 'info', 1600);
+    });
+
+    dom.btnAudioToggle.addEventListener('click', () => {
+      SoundEngine.unlock();
+      state.audioEnabled = !state.audioEnabled;
+      dom.audioIconOn.classList.toggle('hidden', !state.audioEnabled);
+      dom.audioIconOff.classList.toggle('hidden', state.audioEnabled);
+      if (state.audioEnabled) SoundEngine.playClick();
+    });
+
+    dom.gimbalSlider.addEventListener('input', (e) => {
+      setGimbalAngle(parseFloat(e.target.value));
+    });
+    dom.gimbalUpBtn.addEventListener('click', () => {
+      SoundEngine.playClick();
+      setGimbalAngle(20);
+    });
+    dom.gimbalDownBtn.addEventListener('click', () => {
+      SoundEngine.playClick();
+      setGimbalAngle(-90);
+    });
+
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    /* =====================================================================
+       14. LOOP SIMULASI & RENDERING UTAMA (FISIKA, BATERAI, NPC, LIVE FEED)
+       ===================================================================== */
+    const clock = new THREE.Clock();
+    const tmpForward = new THREE.Vector3();
+    const tmpRight = new THREE.Vector3();
+    const tmpCamTarget = new THREE.Vector3();
+    const tmpLookTarget = new THREE.Vector3();
+    const tmpWorldPos = new THREE.Vector3();
+    const tmpWorldQuat = new THREE.Quaternion();
+    let elapsedTime = 0;
+    let uiBatteryTick = 0;
+
+    function updateNpcAndWorld(dt) {
+      // 1. Mobil NPC melaju di jalan raya loop
+      for (const car of npcCars) {
+        car.angle += car.speed * dt;
+        const rx = ROAD_RADIUS_X + car.laneOffset;
+        const rz = ROAD_RADIUS_Z + car.laneOffset;
+        const x = Math.cos(car.angle) * rx;
+        const z = Math.sin(car.angle) * rz;
+        car.mesh.position.set(x, 0, z);
+
+        const dir = car.speed >= 0 ? 1 : -1;
+        const tx = -Math.sin(car.angle) * rx * dir;
+        const tz = Math.cos(car.angle) * rz * dir;
+        car.mesh.lookAt(x + tx, 0, z + tz);
+      }
+
+      // 2. 2 Drone Patroli bergerak di udara
+      for (const d of npcDrones) {
+        d.phase += d.cfg.speed * dt;
+        const nx = d.cfg.cx + Math.cos(d.phase) * d.cfg.rx;
+        const nz = d.cfg.cz + Math.sin(d.phase) * d.cfg.rz;
+        const ny = d.cfg.cy + Math.sin(d.phase * 2.2) * 1.6;
+        d.mesh.position.set(nx, ny, nz);
+
+        const dir = d.cfg.speed >= 0 ? 1 : -1;
+        const lx = d.cfg.cx + Math.cos(d.phase + 0.08 * dir) * d.cfg.rx;
+        const lz = d.cfg.cz + Math.sin(d.phase + 0.08 * dir) * d.cfg.rz;
+        d.mesh.lookAt(lx, ny, lz);
+
+        for (const p of d.props) {
+          p.rotation.y += 38 * dt;
+        }
+        d.strobe.visible = Math.floor(elapsedTime * 5 + d.phase) % 2 === 0;
+      }
+
+      // 3. Animasi ring checkpoint & deteksi lolos
+      for (const cp of checkpoints) {
+        cp.innerRing.rotation.z += 0.85 * dt;
+        cp.group.position.y = cp.basePos.y + Math.sin(elapsedTime * 1.7 + cp.basePos.x * 0.1) * 0.35;
+
+        if (!cp.passed && state.inFlight && state.flightStatus !== 'landed') {
+          const dist = state.pos.distanceTo(cp.group.position);
+          if (dist < 3.45) {
+            cp.passed = true;
+            cp.torusMat.color.set('#10b981');
+            cp.torusMat.emissive.set('#10b981');
+            cp.innerRing.material.color.set('#86efac');
+            state.ringsPassed++;
+            dom.hudRings.textContent = `${state.ringsPassed}/${state.totalRings}`;
+            SoundEngine.playRing();
+            spawnRingBurst(cp.group.position);
+            showToast(`Checkpoint ${state.ringsPassed}/${state.totalRings} berhasil dilewati!`, 'success', 1900);
+
+            if (state.ringsPassed >= state.totalRings) {
+              showToast('Semua 8 ring selesai! Reset ring otomatis dalam 4 detik...', 'success', 3400);
+              if (state.ringResetTimer) clearTimeout(state.ringResetTimer);
+              state.ringResetTimer = setTimeout(() => {
+                state.ringsPassed = 0;
+                dom.hudRings.textContent = `0/${state.totalRings}`;
+                checkpoints.forEach((c) => {
+                  c.passed = false;
+                  c.torusMat.color.set('#f97316');
+                  c.torusMat.emissive.set('#f97316');
+                  c.innerRing.material.color.set('#22d3ee');
+                });
+              }, 4000);
+            }
+          }
+        }
+      }
+
+      // 4. Partikel ledakan ring
+      for (let i = activeParticles.length - 1; i >= 0; i--) {
+        const pt = activeParticles[i];
+        pt.life -= dt;
+        if (pt.life <= 0) {
+          particlesGroup.remove(pt.mesh);
+          pt.mesh.material.dispose();
+          activeParticles.splice(i, 1);
+          continue;
+        }
+        pt.vel.y -= 9.8 * dt;
+        pt.mesh.position.addScaledVector(pt.vel, dt);
+        pt.mesh.rotation.x += 5 * dt;
+        pt.mesh.rotation.y += 4 * dt;
+        pt.mesh.material.opacity = Math.max(0, pt.life);
+      }
+    }
+
+    function updateChargingAndBattery(dt) {
+      // Pengisian baterai di Charging Hub 3-Slot berjalan terus di latar belakang
+      const chargingBats = state.batteries.filter((b) => b.location === 'hub' && b.charge < 100);
+      if (chargingBats.length > 0) {
+        const ratePerBat = 3.2 / Math.max(1, chargingBats.length * 0.55);
+        chargingBats.forEach((b) => {
+          b.charge = Math.min(100, b.charge + ratePerBat * dt);
+        });
+      }
+
+      // Pengurangan baterai drone saat terbang
+      const installed = getInstalledBattery();
+      if (installed && state.inFlight && state.flightStatus !== 'landed') {
+        const spec = DRONE_SPECS[state.selectedDrone];
+        const moveFactor = Math.min(1, state.vel.length() / spec.maxSpeedSport);
+        const modeMult = state.flightMode === 'sport' ? 1.45 : 1.0;
+        const drain = (spec.batteryDrainIdle + moveFactor * spec.batteryDrainMove) * modeMult * dt;
+        installed.charge = Math.max(0, installed.charge - drain);
+
+        if (installed.charge <= 20 && !state.lowBatteryWarned20) {
+          state.lowBatteryWarned20 = true;
+          SoundEngine.playLowBattery();
+          showToast('Peringatan: Baterai tersisa 20%! Segera kembali ke Homepoint.', 'warn', 3000);
+        }
+        if (installed.charge <= 10 && !state.lowBatteryWarned10) {
+          state.lowBatteryWarned10 = true;
+          SoundEngine.playLowBattery();
+          showToast('Baterai kritis 10%!', 'danger', 3000);
+        }
+        if (installed.charge <= 0) {
+          if (state.flightStatus !== 'landing') {
+            state.flightStatus = 'landing';
+            SoundEngine.playLowBattery();
+            showToast('Baterai 0%! Mendarat otomatis demi keamanan.', 'danger', 3200);
+            updateTakeoffButtonUI();
+          }
+        }
+      }
+
+      // Perbarui tampilan baterai di HUD & modal secara berkala agar hemat CPU
+      uiBatteryTick += dt;
+      if (uiBatteryTick >= 0.16) {
+        uiBatteryTick = 0;
+        updateHudBattery();
+        updateBatteryModalLiveNumbers();
+      }
+    }
+
+    function updateDronePhysics(dt) {
+      const spec = DRONE_SPECS[state.selectedDrone];
+      const inp = state.inFlight && !state.pairing ? getCombinedInputs() : { thr: 0, yaw: 0, pitch: 0, roll: 0 };
+
+      // Sinkronisasi kemiringan 2 stik 3D pada kokpit remote
+      leftStickPivot.rotation.x = THREE.MathUtils.lerp(leftStickPivot.rotation.x, -inp.thr * 0.48, 0.3);
+      leftStickPivot.rotation.y = THREE.MathUtils.lerp(leftStickPivot.rotation.y, -inp.yaw * 0.48, 0.3);
+      rightStickPivot.rotation.x = THREE.MathUtils.lerp(rightStickPivot.rotation.x, -inp.pitch * 0.48, 0.3);
+      rightStickPivot.rotation.y = THREE.MathUtils.lerp(rightStickPivot.rotation.y, -inp.roll * 0.48, 0.3);
+
+      // LED status pairing / baterai pada drone
+      if (state.pairing && !state.paired) {
+        const blinkOn = Math.floor(elapsedTime * 10) % 2 === 0;
+        droneLedMat.color.set(blinkOn ? '#f59e0b' : '#451a03');
+        remoteScreenLedMat.color.set(blinkOn ? '#f59e0b' : '#451a03');
+      } else if (state.paired) {
+        const bat = getInstalledBattery();
+        if (bat && bat.charge <= 20) {
+          droneLedMat.color.set(Math.floor(elapsedTime * 6) % 2 === 0 ? '#ef4444' : '#450a0a');
+        } else {
+          droneLedMat.color.set('#22c55e');
+        }
+      }
+
+      // Buka kunci takeoff langsung jika user dorong tuas throttle ke atas
+      if (state.inFlight && !state.pairing && state.flightStatus === 'landed' && inp.thr > 0.65) {
+        const bat = getInstalledBattery();
+        if (bat && bat.charge > 1) {
+          state.flightStatus = 'takingoff';
+          SoundEngine.playTakeoff();
+          updateTakeoffButtonUI();
+        }
+      }
+
+      const maxSpeed = state.flightMode === 'sport' ? spec.maxSpeedSport : spec.maxSpeedNormal;
+
+      if (state.flightStatus === 'takingoff') {
+        state.vel.y = THREE.MathUtils.lerp(state.vel.y, 4.2, dt * 4);
+        state.pos.y += state.vel.y * dt;
+        if (state.pos.y >= 2.2) {
+          state.pos.y = 2.2;
+          state.vel.y = 0;
+          state.flightStatus = 'flying';
+          updateTakeoffButtonUI();
+        }
+      } else if (state.flightStatus === 'landing') {
+        state.vel.x *= Math.max(0, 1 - 4 * dt);
+        state.vel.z *= Math.max(0, 1 - 4 * dt);
+        state.vel.y = -3.4;
+        state.pos.addScaledVector(state.vel, dt);
+        if (state.pos.y <= 0.08) {
+          state.pos.y = 0.08;
+          state.vel.set(0, 0, 0);
+          state.flightStatus = 'landed';
+          updateTakeoffButtonUI();
+          showToast('Drone telah mendarat. Kamu bisa mengganti baterai di Battery Hub.', 'info', 2500);
+        }
+      } else if (state.flightStatus === 'rth') {
+        const dx = -state.pos.x;
+        const dz = -state.pos.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist > 0.45) {
+          const targetAlt = Math.max(state.pos.y, 12);
+          state.vel.y = (targetAlt - state.pos.y) * 1.6;
+          const speed = Math.min(11, dist * 1.6);
+          state.vel.x = (dx / dist) * speed;
+          state.vel.z = (dz / dist) * speed;
+          state.pos.addScaledVector(state.vel, dt);
+          const targetYaw = Math.atan2(-dx, -dz);
+          const diffYaw = Math.atan2(Math.sin(targetYaw - state.yaw), Math.cos(targetYaw - state.yaw));
+          state.yaw += diffYaw * dt * 2.5;
+        } else {
+          state.flightStatus = 'landing';
+          updateTakeoffButtonUI();
+        }
+      } else if (state.flightStatus === 'flying') {
+        // Putaran yaw
+        state.yaw -= inp.yaw * spec.yawSpeed * dt;
+
+        // Vektor arah horizontal dari yaw drone (-Z adalah depan)
+        tmpForward.set(-Math.sin(state.yaw), 0, -Math.cos(state.yaw));
+        tmpRight.set(Math.cos(state.yaw), 0, -Math.sin(state.yaw));
+
+        const desiredVelX = (tmpForward.x * inp.pitch + tmpRight.x * inp.roll) * maxSpeed;
+        const desiredVelZ = (tmpForward.z * inp.pitch + tmpRight.z * inp.roll) * maxSpeed;
+        const desiredVelY = inp.thr * spec.climbSpeed;
+
+        state.vel.x = THREE.MathUtils.lerp(state.vel.x, desiredVelX, Math.min(1, spec.drag * dt));
+        state.vel.z = THREE.MathUtils.lerp(state.vel.z, desiredVelZ, Math.min(1, spec.drag * dt));
+        state.vel.y = THREE.MathUtils.lerp(state.vel.y, desiredVelY, Math.min(1, 5.2 * dt));
+
+        state.pos.addScaledVector(state.vel, dt);
+
+        // Batas lantai & langit-langit serta radius jelajah aman
+        if (state.pos.y < 0.08) {
+          state.pos.y = 0.08;
+          if (inp.thr < -0.5) {
+            state.vel.set(0, 0, 0);
+            state.flightStatus = 'landed';
+            SoundEngine.playLand();
+            updateTakeoffButtonUI();
+          }
+        }
+        if (state.pos.y > 75) state.pos.y = 75;
+
+        const rDist = Math.hypot(state.pos.x, state.pos.z);
+        if (rDist > 125) {
+          const clampRatio = 125 / rDist;
+          state.pos.x *= clampRatio;
+          state.pos.z *= clampRatio;
+        }
+      }
+
+      // Kemiringan bodi (visual pitch & roll)
+      const targetPitch = state.flightStatus === 'landed' ? 0 : -inp.pitch * spec.maxTilt;
+      const targetRoll = state.flightStatus === 'landed' ? 0 : -inp.roll * spec.maxTilt;
+      state.tiltPitch = THREE.MathUtils.lerp(state.tiltPitch, targetPitch, Math.min(1, 8 * dt));
+      state.tiltRoll = THREE.MathUtils.lerp(state.tiltRoll, targetRoll, Math.min(1, 8 * dt));
+
+      droneRoot.position.copy(state.pos);
+      droneRoot.rotation.set(0, state.yaw, 0);
+      droneTiltGroup.rotation.set(state.tiltPitch, 0, state.tiltRoll, 'YXZ');
+
+      // Kemiringan Gimbal kamera onboard (-90 derajat ke bawah s/d +20 derajat ke atas)
+      gimbalPivot.rotation.set(THREE.MathUtils.degToRad(state.gimbalDeg), 0, 0);
+
+      // Putaran baling-baling & suara motor
+      const activeProps = state.selectedDrone === 'neo' ? neoProps : mavicProps;
+      const propSpeed = state.flightStatus === 'landed' ? (state.paired ? 8 : 0) : 42 + (state.vel.length() * 1.4);
+      for (const p of activeProps) {
+        p.rotation.y += propSpeed * dt;
+      }
+
+      const rpmRatio = state.flightStatus === 'landed' ? 0 : Math.min(1, 0.35 + (state.vel.length() / maxSpeed) * 0.65);
+      SoundEngine.updateMotor(rpmRatio, state.inFlight && state.flightStatus !== 'landed');
+
+      // Perbarui telemetri HUD
+      if (state.inFlight) {
+        const horizSpd = Math.hypot(state.vel.x, state.vel.z);
+        const homeDist = Math.round(Math.hypot(state.pos.x, state.pos.z));
+        const altM = Math.max(0, state.pos.y - 0.08);
+        dom.hudAlt.textContent = `${altM.toFixed(1)}m`;
+        dom.hudSpeed.textContent = horizSpd.toFixed(1);
+        dom.hudHomeDist.textContent = `${homeDist}m`;
+        dom.fpvAlt.textContent = altM.toFixed(1);
+        dom.fpvSpeed.textContent = horizSpd.toFixed(1);
+        dom.fpvHome.textContent = `${homeDist}`;
+        dom.fpvHorizon.style.transform = `rotate(${THREE.MathUtils.radToDeg(state.tiltRoll) * -1.15}deg)`;
+      }
+    }
+
+    function updateCamerasAndRender() {
+      if (!state.inFlight) {
+        // Kamera sinematik orbit lembut mengelilingi drone di Homepoint pada menu utama
+        const angle = elapsedTime * 0.32 + 0.55;
+        const radius = state.selectedDrone === 'neo' ? 2.1 : 2.65;
+        camera.position.set(
+          Math.sin(angle) * radius,
+          1.15 + Math.sin(elapsedTime * 0.7) * 0.14,
+          Math.cos(angle) * radius
+        );
+        camera.lookAt(0, 0.25, 0);
+        cockpitGroup.visible = false;
+        droneTiltGroup.visible = true;
+        renderer.setRenderTarget(null);
+        renderer.render(scene, camera);
+        return;
+      }
+
+      // Render feed kamera drone ke WebGLRenderTarget untuk layar LCD kecil pada remote 3D
+      if (state.cameraMode === 'remote') {
+        cockpitGroup.visible = false;
+        droneTiltGroup.visible = false;
+        renderer.setRenderTarget(remoteScreenRT);
+        renderer.render(scene, droneCam);
+        renderer.setRenderTarget(null);
+
+        droneTiltGroup.visible = true;
+        cockpitGroup.visible = true;
+
+        // Kamera 3rd-person halus di belakang drone
+        tmpForward.set(-Math.sin(state.yaw), 0, -Math.cos(state.yaw));
+        const distBack = state.selectedDrone === 'neo' ? 3.8 : 4.6;
+        const heightUp = state.selectedDrone === 'neo' ? 1.85 : 2.25;
+        tmpCamTarget.copy(state.pos).addScaledVector(tmpForward, -distBack);
+        tmpCamTarget.y += heightUp;
+        camera.position.lerp(tmpCamTarget, 0.14);
+
+        tmpLookTarget.copy(state.pos).addScaledVector(tmpForward, 3.2);
+        tmpLookTarget.y -= 0.15;
+        camera.lookAt(tmpLookTarget);
+
+        renderer.render(scene, camera);
+      } else {
+        // Mode FPV Goggles: kamera utama mengambil posisi & orientasi gimbal onboard
+        cockpitGroup.visible = false;
+        droneTiltGroup.visible = false;
+        gimbalPivot.getWorldPosition(tmpWorldPos);
+        gimbalPivot.getWorldQuaternion(tmpWorldQuat);
+        camera.position.copy(tmpWorldPos);
+        camera.quaternion.copy(tmpWorldQuat);
+        renderer.setRenderTarget(null);
+        renderer.render(scene, camera);
+        droneTiltGroup.visible = true;
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, clock.getDelta());
+      elapsedTime += dt;
+
+      updateNpcAndWorld(dt);
+      updateChargingAndBattery(dt);
+      updateDronePhysics(dt);
+      updateCamerasAndRender();
+    }
+
+    /* =====================================================================
+       15. INISIALISASI INSTAN (< 1 DETIK) & PEMUATAN GLB BERURUTAN
+       ===================================================================== */
+    function init() {
+      applySelectedDroneVisibility();
+      updateHudBattery();
+      updateTakeoffButtonUI();
+      setGimbalAngle(0);
+      startBackgroundAssetLoading();
+      animate();
+    }
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
