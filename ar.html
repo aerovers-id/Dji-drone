@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#030712" />
+  <meta name="description" content="Aplikasi Web AR interaktif untuk menampilkan 4 model 3D ekosistem DJI (Goggles, Neo, Mavic, Remote Controller) dengan @google/model-viewer." />
+  <title>DJI Ecosystem — Web AR 3D Showcase</title>
+
+  <!-- Satu-satunya dependensi eksternal: @google/model-viewer versi terbaru (v4.4.0) -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET (Futuristic Dark Mode - Blue / Cyan Accents)
+       ===================================================================== */
+    :root {
+      --bg-void: #030712;
+      --bg-deep: #060d1f;
+      --bg-glass: rgba(9, 18, 36, 0.72);
+      --bg-glass-strong: rgba(7, 14, 29, 0.9);
+      --bg-card-active: rgba(14, 165, 233, 0.16);
+
+      --border-subtle: rgba(56, 189, 248, 0.18);
+      --border-strong: rgba(34, 211, 238, 0.45);
+      --border-glow: rgba(34, 211, 238, 0.75);
+
+      --cyan: #22d3ee;
+      --cyan-soft: #67e8f9;
+      --blue: #0ea5e9;
+      --blue-deep: #1d4ed8;
+
+      --text-primary: #f0f9ff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --status-ready: #10b981;
+      --status-loading: #22d3ee;
+      --status-error: #f43f5e;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --shadow-glass: 0 12px 36px rgba(0, 0, 0, 0.45);
+      --shadow-cyan: 0 0 28px rgba(34, 211, 238, 0.28), 0 10px 26px rgba(2, 132, 199, 0.35);
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       APP SHELL & FUTURISTIC AMBIENT BACKGROUND
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(14, 165, 233, 0.2) 0%, rgba(12, 34, 68, 0.35) 38%, rgba(3, 7, 18, 0.96) 76%),
+        linear-gradient(180deg, #040916 0%, #030712 100%);
+    }
+
+    /* Efek grid cyber halus pada latar belakang */
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.055) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 48%, #000 18%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 48%, #000 18%, transparent 78%);
+    }
+
+    /* Cahaya halo berdenyut halus di belakang objek 3D */
+    .ambient-orb {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: min(72vw, 520px);
+      height: min(72vw, 520px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, rgba(37, 99, 235, 0.09) 42%, transparent 72%);
+      filter: blur(36px);
+      pointer-events: none;
+      z-index: 0;
+      animation: orbPulse 7s ease-in-out infinite;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.78; }
+      50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    }
+
+    /* =====================================================================
+       HEADER / TOP BAR
+       ===================================================================== */
+    .app-header {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: calc(12px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
+      background: linear-gradient(180deg, rgba(3, 7, 18, 0.88) 0%, rgba(3, 7, 18, 0) 100%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.2), rgba(29, 78, 216, 0.25));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+      color: var(--cyan-soft);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .project-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .project-subtitle {
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status-loading);
+      box-shadow: 0 0 8px var(--status-loading);
+      animation: dotBlink 1.4s ease-in-out infinite;
+    }
+
+    .status-chip.is-ready .status-dot {
+      background: var(--status-ready);
+      box-shadow: 0 0 8px var(--status-ready);
+      animation: none;
+    }
+
+    .status-chip.is-error .status-dot {
+      background: var(--status-error);
+      box-shadow: 0 0 8px var(--status-error);
+      animation: none;
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--cyan-soft);
+      background: rgba(14, 165, 233, 0.12);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .icon-btn.is-active {
+      border-color: var(--cyan);
+      color: var(--cyan-soft);
+      background: rgba(34, 211, 238, 0.15);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.2);
+    }
+
+    /* Sembunyikan teks chip status pada layar sangat sempit agar header tetap lega */
+    @media (max-width: 400px) {
+      .status-chip .status-label {
+        display: none;
+      }
+      .status-chip {
+        padding: 8px;
+      }
+    }
+
+    /* =====================================================================
+       MAIN 3D STAGE & MODEL-VIEWER
+       ===================================================================== */
+    .viewer-stage {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Panel info model aktif */
+    .model-info-panel {
+      position: absolute;
+      top: 4px;
+      left: calc(14px + var(--safe-left));
+      right: calc(14px + var(--safe-right));
+      z-index: 15;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      max-width: 390px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .model-info-panel.is-updating {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    .info-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .category-badge {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan-soft);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .file-badge {
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(9, 18, 36, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+    }
+
+    .active-model-name {
+      font-size: clamp(1.3rem, 4.6vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      text-shadow: 0 2px 18px rgba(3, 7, 18, 0.9);
+    }
+
+    .active-model-desc {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      text-shadow: 0 1px 10px rgba(3, 7, 18, 0.95);
+      max-width: 340px;
+    }
+
+    .spec-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .spec-chip {
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: rgba(10, 20, 40, 0.68);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-secondary);
+      font-size: 0.66rem;
+      font-weight: 500;
+    }
+
+    /* Komponen <model-viewer> */
+    model-viewer#drone-viewer {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      background-color: transparent;
+      --poster-color: transparent;
+      --progress-bar-color: transparent;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    model-viewer#drone-viewer.is-switching {
+      opacity: 0.28;
+      transform: scale(0.985);
+    }
+
+    /* =====================================================================
+       LOADING INDICATOR / PROGRESS BAR (slot="progress-bar")
+       ===================================================================== */
+    .progress-bar {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(86vw, 310px);
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass-strong);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-glass), 0 0 32px rgba(14, 165, 233, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 1;
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .progress-bar.hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -46%) scale(0.96);
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .progress-spinner {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(34, 211, 238, 0.2);
+      border-top-color: var(--cyan);
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .progress-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-percent {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan-soft);
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .update-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #0284c7 0%, #22d3ee 60%, #a5f3fc 100%);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.85);
+      transition: width 0.16s ease-out;
+    }
+
+    .progress-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* =====================================================================
+       AR PROMPT (Animasi ikon saat mencari bidang datar di mode WebXR)
+       ===================================================================== */
+    @keyframes arSlide {
+      0%, 100% { transform: translateX(-28px); }
+      50% { transform: translateX(28px); }
+    }
+
+    #ar-prompt {
+      position: absolute;
+      left: 50%;
+      bottom: 96px;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass-strong);
+      border: 1px solid var(--border-strong);
+      color: var(--cyan-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      animation: arSlide 2.6s ease-in-out infinite;
+    }
+
+    model-viewer[ar-status="session-started"] > #ar-prompt {
+      display: flex;
+    }
+
+    /* =====================================================================
+       TOMBOL UTAMA AR (slot="ar-button") & FALLBACK DESKTOP
+       ===================================================================== */
+    .ar-cta-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 22;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      max-width: calc(100% - 32px);
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(165, 243, 252, 0.55);
+      background: linear-gradient(135deg, #0891b2 0%, #0284c7 52%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: var(--shadow-cyan), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .ar-cta-btn::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(120deg, rgba(165, 243, 252, 0.85), rgba(56, 189, 248, 0.1), rgba(96, 165, 250, 0.7));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .ar-cta-btn:hover {
+      transform: translateX(-50%) translateY(-2px);
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.48), 0 14px 30px rgba(2, 132, 199, 0.45);
+      filter: brightness(1.08);
+    }
+
+    .ar-cta-btn:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    .ar-cta-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Tombol fallback tampil hanya jika perangkat tidak mendukung AR langsung (mis. desktop) */
+    .ar-fallback-btn {
+      display: none;
+      background: linear-gradient(135deg, rgba(8, 145, 178, 0.9) 0%, rgba(3, 105, 161, 0.92) 55%, rgba(29, 78, 216, 0.92) 100%);
+    }
+
+    .ar-fallback-btn.is-visible {
+      display: inline-flex;
+    }
+
+    /* Petunjuk interaksi drag/pinch halus di pojok kanan bawah stage (desktop) */
+    .gesture-hint {
+      position: absolute;
+      right: calc(16px + var(--safe-right));
+      bottom: 24px;
+      z-index: 12;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 13, 31, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* =====================================================================
+       OVERLAY ERROR PEMUATAN FILE .GLB
+       ===================================================================== */
+    .error-overlay {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%) scale(0.96);
+      z-index: 26;
+      width: min(88vw, 370px);
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass-strong);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      box-shadow: var(--shadow-glass), 0 0 28px rgba(244, 63, 94, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    .error-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .error-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.38);
+      color: #fda4af;
+    }
+
+    .error-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .error-message {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .error-message code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan-soft);
+    }
+
+    .retry-btn {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--cyan-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .retry-btn:hover {
+      background: rgba(34, 211, 238, 0.24);
+    }
+
+    .retry-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* =====================================================================
+       BOTTOM NAVIGATION DOCK (TAB PEMILIH 4 MODEL)
+       ===================================================================== */
+    .dock-wrapper {
+      position: relative;
+      z-index: 24;
+      width: 100%;
+      padding: 8px calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(12px + var(--safe-left));
+      background: linear-gradient(0deg, rgba(3, 7, 18, 0.96) 0%, rgba(3, 7, 18, 0.72) 72%, rgba(3, 7, 18, 0) 100%);
+    }
+
+    .model-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 6px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+
+    .model-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: 1 0 auto;
+      min-width: 102px;
+      min-height: 60px;
+      padding: 8px 10px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      scroll-snap-align: center;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.16s ease, box-shadow 0.22s ease;
+    }
+
+    .tab-btn svg {
+      width: 22px;
+      height: 22px;
+      opacity: 0.78;
+      transition: transform 0.22s ease, opacity 0.22s ease, color 0.22s ease;
+    }
+
+    .tab-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .tab-file {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--text-dim);
+      transition: color 0.22s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .tab-btn:active {
+      transform: scale(0.96);
+    }
+
+    .tab-btn.is-active {
+      background: linear-gradient(160deg, rgba(34, 211, 238, 0.22) 0%, rgba(14, 116, 144, 0.22) 55%, rgba(29, 78, 216, 0.24) 100%);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.18), inset 0 1px 0 rgba(165, 243, 252, 0.35);
+    }
+
+    .tab-btn.is-active svg {
+      color: var(--cyan-soft);
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.is-active .tab-file {
+      color: var(--cyan-soft);
+    }
+
+    /* =====================================================================
+       MODAL INFORMASI AR (Menggantikan alert() saat diakses di Desktop)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(170deg, rgba(11, 23, 46, 0.96) 0%, rgba(5, 11, 25, 0.98) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-glass), 0 0 40px rgba(14, 165, 233, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.24s ease;
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      background: rgba(148, 163, 184, 0.1);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--cyan-soft);
+    }
+
+    .modal-body {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-tips {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+    }
+
+    .modal-tips li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .modal-tips li::before {
+      content: "›";
+      color: var(--cyan);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .modal-action {
+      min-height: 44px;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #0891b2 0%, #0284c7 60%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+      transition: filter 0.2s ease, transform 0.16s ease;
+    }
+
+    .modal-action:hover {
+      filter: brightness(1.08);
+    }
+
+    .modal-action:active {
+      transform: scale(0.97);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS (Tablet & Desktop Enhancement)
+       ===================================================================== */
+    @media (min-width: 640px) {
+      .app-header {
+        padding: calc(16px + var(--safe-top)) calc(24px + var(--safe-right)) 12px calc(24px + var(--safe-left));
+      }
+
+      .project-title {
+        font-size: 1.12rem;
+      }
+
+      .model-info-panel {
+        top: 10px;
+        left: calc(24px + var(--safe-left));
+      }
+
+      .tab-btn {
+        min-height: 66px;
+        padding: 10px 14px;
+      }
+
+      .tab-name {
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .gesture-hint {
+        display: inline-flex;
+      }
+
+      .model-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .tab-btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 11px;
+        padding: 11px 15px;
+        min-height: 62px;
+        text-align: left;
+      }
+
+      .tab-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+      }
+
+      .tab-name {
+        font-size: 0.8rem;
+      }
+
+      .dock-wrapper {
+        padding-bottom: calc(18px + var(--safe-bottom));
+      }
+    }
+
+    @media (max-width: 899px) {
+      .tab-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Di mobile sembunyikan deskripsi panjang agar area 3D tetap lapang */
+      .active-model-desc {
+        display: none;
+      }
+    }
+
+    /* Penghormatan terhadap preferensi pengurangan animasi */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Latar belakang futuristik -->
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <div class="ambient-orb" aria-hidden="true"></div>
+
+    <!-- Header proyek -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="18" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="18" r="3"></circle>
+            <path d="M8.5 8.5L15.5 15.5M15.5 8.5L8.5 15.5"></path>
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor" fill-opacity="0.25"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="project-title">DJI Ecosystem 3D</h1>
+          <p class="project-subtitle">Web AR Showcase</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="status-chip" class="status-chip" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-label" class="status-label">Memuat</span>
+        </div>
+
+        <button id="toggle-rotate-btn" class="icon-btn is-active" type="button" title="Putar otomatis" aria-label="Aktifkan atau nonaktifkan putar otomatis" aria-pressed="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+
+        <button id="reset-camera-btn" class="icon-btn" type="button" title="Reset sudut kamera" aria-label="Reset sudut kamera">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <circle cx="12" cy="12" r="2"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Area utama penampil model 3D -->
+    <main class="viewer-stage">
+      <!-- Informasi model yang sedang aktif -->
+      <section id="model-info-panel" class="model-info-panel" aria-live="polite">
+        <div class="info-meta-row">
+          <span id="model-category" class="category-badge">FPV Headset</span>
+          <span id="model-filename" class="file-badge">goggles.glb</span>
+        </div>
+        <h2 id="model-name" class="active-model-name">DJI Goggles</h2>
+        <p id="model-desc" class="active-model-desc">
+          Kacamata FPV imersif dengan tampilan layar berdefinisi tinggi dan transmisi video latensi rendah.
+        </p>
+        <div id="model-specs" class="spec-list">
+          <span class="spec-chip">HD FPV</span>
+          <span class="spec-chip">Low Latency</span>
+          <span class="spec-chip">Ergonomic</span>
+        </div>
+      </section>
+
+      <!-- Komponen utama @google/model-viewer -->
+      <model-viewer
+        id="drone-viewer"
+        src="goggles.glb"
+        alt="Model 3D DJI Goggles"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        ar-scale="auto"
+        camera-controls
+        auto-rotate
+        auto-rotate-delay="1200"
+        rotation-per-second="22deg"
+        shadow-intensity="1"
+        shadow-softness="1"
+        exposure="1.08"
+        tone-mapping="neutral"
+        environment-image="neutral"
+        touch-action="pan-y"
+        interaction-prompt="auto"
+      >
+        <!-- Indikator loading (progress-bar) -->
+        <div id="loading-bar" class="progress-bar" slot="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-header">
+            <div class="progress-title-wrap">
+              <span class="progress-spinner" aria-hidden="true"></span>
+              <span id="progress-label" class="progress-label">Memuat model 3D...</span>
+            </div>
+            <span id="progress-percent" class="progress-percent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="update-bar" class="update-bar"></div>
+          </div>
+          <div class="progress-sub">
+            <span id="progress-filename">goggles.glb</span>
+            <span>WebGL / glTF</span>
+          </div>
+        </div>
+
+        <!-- Petunjuk gerakan saat masuk mode AR WebXR -->
+        <div id="ar-prompt" slot="ar-prompt">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5-7 7 7 7"></path>
+          </svg>
+          <span>Gerakkan kamera ke permukaan datar</span>
+        </div>
+
+        <!-- Tombol AR resmi (slot="ar-button") -->
+        <button id="ar-button" class="ar-cta-btn" slot="ar-button" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.29 7 12 12 20.71 7"></polyline>
+            <line x1="12" y1="22" x2="12" y2="12"></line>
+          </svg>
+          <span>Lihat di Ruang Nyata (AR)</span>
+        </button>
+      </model-viewer>
+
+      <!-- Tombol tampilan AR khusus desktop / perangkat tanpa WebXR -->
+      <button id="ar-fallback-btn" class="ar-cta-btn ar-fallback-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.29 7 12 12 20.71 7"></polyline>
+          <line x1="12" y1="22" x2="12" y2="12"></line>
+        </svg>
+        <span>Lihat di Ruang Nyata (AR)</span>
+      </button>
+
+      <!-- Petunjuk kontrol mouse pada layar besar -->
+      <div class="gesture-hint" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 3"></path>
+        </svg>
+        <span>Seret untuk putar • Scroll untuk zoom</span>
+      </div>
+
+      <!-- Pesan error ramah pengguna jika file .glb gagal dimuat -->
+      <div id="error-overlay" class="error-overlay" role="alert" aria-live="assertive">
+        <div class="error-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <h3 id="error-title" class="error-title">File Model Tidak Ditemukan</h3>
+        <p id="error-message" class="error-message">
+          Gagal memuat <code>goggles.glb</code>. Pastikan file tersebut berada satu folder dengan <code>index.html</code> dan dijalankan melalui server lokal (HTTP/HTTPS).
+        </p>
+        <button id="retry-btn" class="retry-btn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+          <span>Coba Muat Ulang</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Menu Navigasi Tab untuk berpindah antar 4 model tanpa reload -->
+    <nav class="dock-wrapper" aria-label="Pilih model 3D DJI">
+      <div class="model-tabs" role="tablist" aria-label="Daftar model 3D">
+        <!-- Tab 1: DJI Goggles -->
+        <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-model-id="goggles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-3.2a2 2 0 0 1-1.6-.8l-.6-.8a.8.8 0 0 0-1.2 0l-.6.8a2 2 0 0 1-1.6.8H6a3 3 0 0 1-3-3v-4z"></path>
+            <circle cx="8" cy="12" r="2"></circle>
+            <circle cx="16" cy="12" r="2"></circle>
+          </svg>
+          <span class="tab-meta">
+            <span class="tab-name">DJI Goggles</span>
+            <span class="tab-file">goggles.glb</span>
+          </span>
+        </button>
+
+        <!-- Tab 2: DJI Neo -->
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-model-id="neo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6.5" cy="6.5" r="3.2"></circle>
+            <circle cx="17.5" cy="6.5" r="3.2"></circle>
+            <circle cx="6.5" cy="17.5" r="3.2"></circle>
+            <circle cx="17.5" cy="17.5" r="3.2"></circle>
+            <rect x="9.8" y="8.6" width="4.4" height="6.8" rx="1.8"></rect>
+          </svg>
+          <span class="tab-meta">
+            <span class="tab-name">DJI Neo</span>
+            <span class="tab-file">neo.glb</span>
+          </span>
+        </button>
+
+        <!-- Tab 3: DJI Mavic -->
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-model-id="mavic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 6h6M16 6h6M2 18h6M16 18h6"></path>
+            <path d="M5 6l4.5 4.5M19 6l-4.5 4.5M5 18l4.5-4.5M19 18l-4.5-4.5"></path>
+            <rect x="9" y="8.5" width="6" height="7" rx="2"></rect>
+            <circle cx="12" cy="11.5" r="1.2"></circle>
+          </svg>
+          <span class="tab-meta">
+            <span class="tab-name">DJI Mavic</span>
+            <span class="tab-file">mavic.glb</span>
+          </span>
+        </button>
+
+        <!-- Tab 4: DJI Remote Controller -->
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-model-id="remote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="12" rx="4"></rect>
+            <circle cx="8" cy="12" r="2.1"></circle>
+            <circle cx="16" cy="12" r="2.1"></circle>
+            <line x1="12" y1="9" x2="12" y2="11"></line>
+            <path d="M8 6V4M16 6V4"></path>
+          </svg>
+          <span class="tab-meta">
+            <span class="tab-name">DJI Remote</span>
+            <span class="tab-file">remote.glb</span>
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Modal panduan AR saat dibuka di perangkat non-AR (Desktop) -->
+    <div id="ar-info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ar-modal-title" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="ar-modal-title" class="modal-title">Mode Augmented Reality (AR)</h3>
+          <button id="ar-modal-close" class="modal-close" type="button" aria-label="Tutup panduan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Perangkat atau browser saat ini tidak mendukung peluncuran Web AR secara langsung. Gunakan ponsel atau tablet yang kompatibel untuk menempatkan model di ruang nyata.
+          </p>
+          <ul class="modal-tips">
+            <li><span><strong>Android:</strong> Chrome terbaru dengan dukungan ARCore (WebXR / Scene Viewer).</span></li>
+            <li><span><strong>iPhone / iPad:</strong> Safari dengan dukungan AR Quick Look.</span></li>
+            <li><span><strong>Syarat Jaringan:</strong> Akses halaman melalui protokol <strong>HTTPS</strong> agar kamera AR dapat diaktifkan.</span></li>
+          </ul>
+        </div>
+        <button id="ar-modal-ok" class="modal-action" type="button">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /**
+       * Katalog 4 model 3D DJI sesuai ketentuan teknis.
+       */
+      const MODELS = [
+        {
+          id: "goggles",
+          name: "DJI Goggles",
+          file: "goggles.glb",
+          category: "FPV Headset",
+          description: "Kacamata FPV imersif dengan tampilan layar berdefinisi tinggi dan transmisi video latensi rendah.",
+          specs: ["HD FPV", "Low Latency", "Ergonomic"],
+          orbit: "30deg 76deg auto"
+        },
+        {
+          id: "neo",
+          name: "DJI Neo",
+          file: "neo.glb",
+          category: "Palm Drone",
+          description: "Drone ultra-ringan untuk vlogging yang dapat lepas landas dan mendarat langsung dari telapak tangan.",
+          specs: ["Ultra-Light", "4K Video", "AI Tracking"],
+          orbit: "-28deg 72deg auto"
+        },
+        {
+          id: "mavic",
+          name: "DJI Mavic",
+          file: "mavic.glb",
+          category: "Flagship Drone",
+          description: "Drone sinematografi profesional dengan kamera presisi, sensor rintangan menyeluruh, dan daya terbang panjang.",
+          specs: ["Pro Camera", "Obstacle Sense", "Long Range"],
+          orbit: "36deg 70deg auto"
+        },
+        {
+          id: "remote",
+          name: "DJI Remote Controller",
+          file: "remote.glb",
+          category: "Controller",
+          description: "Pengendali jarak jauh ergonomis dengan stik kontrol presisi tinggi dan konektivitas sinyal stabil.",
+          specs: ["Dual-Stick", "Low Latency", "Long Battery"],
+          orbit: "0deg 65deg auto"
+        }
+      ];
+
+      // Referensi elemen DOM
+      const viewer = document.getElementById("drone-viewer");
+      const infoPanel = document.getElementById("model-info-panel");
+      const modelCategoryEl = document.getElementById("model-category");
+      const modelFilenameEl = document.getElementById("model-filename");
+      const modelNameEl = document.getElementById("model-name");
+      const modelDescEl = document.getElementById("model-desc");
+      const modelSpecsEl = document.getElementById("model-specs");
+
+      const statusChip = document.getElementById("status-chip");
+      const statusLabel = document.getElementById("status-label");
+
+      const loadingBar = document.getElementById("loading-bar");
+      const updateBar = document.getElementById("update-bar");
+      const progressLabel = document.getElementById("progress-label");
+      const progressPercent = document.getElementById("progress-percent");
+      const progressFilename = document.getElementById("progress-filename");
+
+      const errorOverlay = document.getElementById("error-overlay");
+      const errorTitle = document.getElementById("error-title");
+      const errorMessage = document.getElementById("error-message");
+      const retryBtn = document.getElementById("retry-btn");
+
+      const toggleRotateBtn = document.getElementById("toggle-rotate-btn");
+      const resetCameraBtn = document.getElementById("reset-camera-btn");
+      const arFallbackBtn = document.getElementById("ar-fallback-btn");
+
+      const arInfoModal = document.getElementById("ar-info-modal");
+      const arModalClose = document.getElementById("ar-modal-close");
+      const arModalOk = document.getElementById("ar-modal-ok");
+
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+
+      let activeModel = MODELS[0];
+      let autoRotateEnabled = true;
+      let loadHideTimer = null;
+
+      /**
+       * Mengubah indikator status di header ("loading", "ready", "error").
+       */
+      function setStatus(state, text) {
+        statusChip.classList.remove("is-ready", "is-error");
+        if (state === "ready") statusChip.classList.add("is-ready");
+        if (state === "error") statusChip.classList.add("is-error");
+        statusLabel.textContent = text;
+      }
+
+      /**
+       * Memperbarui progress bar saat file GLB sedang diunduh/diproses.
+       */
+      function setProgress(ratio, labelText = "Memuat model 3D...") {
+        const clamped = Math.max(0, Math.min(1, Number.isFinite(ratio) ? ratio : 0));
+        const percent = Math.round(clamped * 100);
+
+        updateBar.style.width = `${percent}%`;
+        progressPercent.textContent = `${percent}%`;
+        progressLabel.textContent = labelText;
+        progressFilename.textContent = activeModel.file;
+        loadingBar.setAttribute("aria-valuenow", String(percent));
+
+        if (loadHideTimer) {
+          clearTimeout(loadHideTimer);
+          loadHideTimer = null;
+        }
+        loadingBar.classList.remove("hide");
+      }
+
+      /**
+       * Menyembunyikan progress bar dengan jeda halus setelah pemuatan selesai.
+       */
+      function hideProgress(immediate = false) {
+        if (loadHideTimer) {
+          clearTimeout(loadHideTimer);
+          loadHideTimer = null;
+        }
+        if (immediate) {
+          loadingBar.classList.add("hide");
+          return;
+        }
+        loadHideTimer = setTimeout(() => {
+          loadingBar.classList.add("hide");
+        }, 220);
+      }
+
+      /**
+       * Menampilkan atau menyembunyikan pesan error pemuatan file.
+       */
+      function showError(title, htmlMessage) {
+        errorTitle.textContent = title;
+        errorMessage.innerHTML = htmlMessage;
+        errorOverlay.classList.add("is-visible");
+        hideProgress(true);
+        setStatus("error", "Gagal");
+      }
+
+      function hideError() {
+        errorOverlay.classList.remove("is-visible");
+      }
+
+      /**
+       * Menyesuaikan apakah tombol AR fallback (untuk desktop/non-AR) perlu tampil
+       * agar tombol AR yang menonjol tetap mudah diakses tanpa duplikasi di ponsel AR.
+       */
+      function syncARButtonVisibility() {
+        try {
+          const canAR = Boolean(viewer && viewer.canActivateAR);
+          arFallbackBtn.classList.toggle("is-visible", !canAR);
+        } catch (err) {
+          arFallbackBtn.classList.add("is-visible");
+        }
+      }
+
+      /**
+       * Merender informasi teks & spesifikasi untuk model aktif.
+       */
+      function updateInfoPanel(model) {
+        infoPanel.classList.add("is-updating");
+        setTimeout(() => {
+          modelCategoryEl.textContent = model.category;
+          modelFilenameEl.textContent = model.file;
+          modelNameEl.textContent = model.name;
+          modelDescEl.textContent = model.description;
+          modelSpecsEl.innerHTML = model.specs
+            .map((spec) => `<span class="spec-chip">${spec}</span>`)
+            .join("");
+          infoPanel.classList.remove("is-updating");
+        }, 120);
+      }
+
+      /**
+       * Memilih dan memuat model 3D secara mulus tanpa reload halaman.
+       */
+      function selectModel(modelId, options = { forceReload: false }) {
+        const nextModel = MODELS.find((m) => m.id === modelId);
+        if (!nextModel) return;
+
+        const isSameModel = nextModel.id === activeModel.id;
+        if (isSameModel && !options.forceReload) return;
+
+        activeModel = nextModel;
+
+        // Perbarui status tombol tab aktif & scroll mulus pada mobile
+        tabButtons.forEach((btn) => {
+          const isSelected = btn.dataset.modelId === nextModel.id;
+          btn.classList.toggle("is-active", isSelected);
+          btn.setAttribute("aria-selected", String(isSelected));
+          if (isSelected) {
+            btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+        });
+
+        hideError();
+        updateInfoPanel(nextModel);
+        setStatus("loading", "Memuat");
+        setProgress(0, `Memuat ${nextModel.name}...`);
+
+        // Transisi fade-out halus sebelum sumber GLB diganti
+        viewer.classList.add("is-switching");
+        viewer.setAttribute("alt", `Model 3D ${nextModel.name}`);
+        viewer.setAttribute("camera-orbit", nextModel.orbit);
+
+        // Tambahkan query sementara hanya saat menekan "Coba Muat Ulang"
+        const nextSrc = options.forceReload
+          ? `${nextModel.file}?reload=${Date.now()}`
+          : nextModel.file;
+
+        viewer.setAttribute("src", nextSrc);
+      }
+
+      /**
+       * Kontrol Modal panduan AR (pengganti alert()).
+       */
+      function openARModal() {
+        arInfoModal.hidden = false;
+        requestAnimationFrame(() => {
+          arInfoModal.classList.add("is-open");
+        });
+      }
+
+      function closeARModal() {
+        arInfoModal.classList.remove("is-open");
+        setTimeout(() => {
+          if (!arInfoModal.classList.contains("is-open")) {
+            arInfoModal.hidden = true;
+          }
+        }, 240);
+      }
+
+      // -------------------------------------------------------------------
+      // Event Listener: @google/model-viewer
+      // -------------------------------------------------------------------
+      viewer.addEventListener("progress", (event) => {
+        const ratio = event.detail && typeof event.detail.totalProgress === "number"
+          ? event.detail.totalProgress
+          : 0;
+
+        if (ratio < 1) {
+          setProgress(ratio, `Memuat ${activeModel.name}...`);
+          setStatus("loading", "Memuat");
+        } else {
+          setProgress(1, "Menyiapkan tampilan 3D...");
+        }
+      });
+
+      viewer.addEventListener("load", () => {
+        hideError();
+        viewer.classList.remove("is-switching");
+        setProgress(1, "Model siap");
+        hideProgress(false);
+        setStatus("ready", "Siap");
+        syncARButtonVisibility();
+      });
+
+      viewer.addEventListener("error", () => {
+        viewer.classList.remove("is-switching");
+        const safeFile = activeModel.file.replace(/[<>&"']/g, "");
+        showError(
+          "File Model Tidak Ditemukan",
+          `Gagal memuat <code>${safeFile}</code>. Pastikan file tersebut berada satu folder dengan <code>index.html</code> dan halaman dijalankan melalui server lokal (HTTP/HTTPS).`
+        );
+        syncARButtonVisibility();
+      });
+
+      viewer.addEventListener("ar-status", (event) => {
+        const status = event.detail ? event.detail.status : "";
+        if (status === "failed") {
+          openARModal();
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // Event Listener: Navigasi Tab
+      // -------------------------------------------------------------------
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectModel(btn.dataset.modelId);
+        });
+      });
+
+      // Dukung navigasi keyboard Panah Kiri / Kanan untuk berganti model
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && arInfoModal.classList.contains("is-open")) {
+          closeARModal();
+          return;
+        }
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          const currentIndex = MODELS.findIndex((m) => m.id === activeModel.id);
+          const step = event.key === "ArrowRight" ? 1 : -1;
+          const nextIndex = (currentIndex + step + MODELS.length) % MODELS.length;
+          selectModel(MODELS[nextIndex].id);
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // Event Listener: Utilitas Kamera & Putar Otomatis
+      // -------------------------------------------------------------------
+      toggleRotateBtn.addEventListener("click", () => {
+        autoRotateEnabled = !autoRotateEnabled;
+        if (autoRotateEnabled) {
+          viewer.setAttribute("auto-rotate", "");
+        } else {
+          viewer.removeAttribute("auto-rotate");
+        }
+        toggleRotateBtn.classList.toggle("is-active", autoRotateEnabled);
+        toggleRotateBtn.setAttribute("aria-pressed", String(autoRotateEnabled));
+      });
+
+      resetCameraBtn.addEventListener("click", () => {
+        try {
+          viewer.cameraOrbit = activeModel.orbit;
+          viewer.fieldOfView = "auto";
+          viewer.resetTurntableRotation();
+        } catch (err) {
+          console.warn("Tidak dapat mereset kamera:", err);
+        }
+      });
+
+      retryBtn.addEventListener("click", () => {
+        selectModel(activeModel.id, { forceReload: true });
+      });
+
+      // -------------------------------------------------------------------
+      // Event Listener: Tombol Fallback AR & Modal
+      // -------------------------------------------------------------------
+      arFallbackBtn.addEventListener("click", () => {
+        if (viewer && viewer.canActivateAR && typeof viewer.activateAR === "function") {
+          viewer.activateAR();
+        } else {
+          openARModal();
+        }
+      });
+
+      arModalClose.addEventListener("click", closeARModal);
+      arModalOk.addEventListener("click", closeARModal);
+      arInfoModal.addEventListener("click", (event) => {
+        if (event.target === arInfoModal) {
+          closeARModal();
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // Inisialisasi Awal & Pemeriksaan Ketersediaan CDN model-viewer
+      // -------------------------------------------------------------------
+      function init() {
+        viewer.setAttribute("camera-orbit", activeModel.orbit);
+        setProgress(0, `Memuat ${activeModel.name}...`);
+
+        // Periksa kesiapan Web Component @google/model-viewer
+        let defined = false;
+        const cdnTimeout = setTimeout(() => {
+          if (!defined && !customElements.get("model-viewer")) {
+            showError(
+              "Library 3D Belum Termuat",
+              "Tidak dapat memuat <code>@google/model-viewer</code> dari CDN. Periksa koneksi internet Anda lalu muat ulang halaman."
+            );
+          }
+        }, 10000);
+
+        customElements.whenDefined("model-viewer")
+          .then(() => {
+            defined = true;
+            clearTimeout(cdnTimeout);
+            syncARButtonVisibility();
+          })
+          .catch(() => {
+            clearTimeout(cdnTimeout);
+            showError(
+              "Gagal Inisialisasi Penampil",
+              "Terjadi kendala saat menginisialisasi <code>@google/model-viewer</code> pada browser ini."
+            );
+          });
+
+        // Evaluasi ulang tombol AR setelah layout stabil
+        window.addEventListener("resize", syncARButtonVisibility);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
