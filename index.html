@@ -392,7 +392,7 @@
   <!-- Kilatan transisi saat mengganti Remote <-> Goggles -->
   <div id="goggles-flash"></div>
 
-  <!-- Overlay HUD Mode FPV Goggles (Bingkai ala goggles.glb) -->
+  <!-- Overlay HUD Mode FPV Goggles (Bingkai ala goggles-v1.glb) -->
   <div id="fpv-overlay">
     <div class="goggles-vignette"></div>
     <div class="fpv-scanlines"></div>
@@ -1581,13 +1581,13 @@
         props,
         leds,
         gimbalVisual: gimbalPivotVis,
-        batteryMesh,
-        batteryBasePos: batteryMesh.position.clone(),
-        batteryOutOffset: new THREE.Vector3(0, 0.28, 0.68),
-        groundOffsetY: 0.22,
-      };
-      return root;
-    }
+    // Daftar nama file model 3D persis (peka huruf besar/kecil)
+    const ASSET_FILENAMES = {
+      neo: 'Neo-v1.glb',
+      mavic: 'mavic-v1.glb',
+      remote: 'remote-v1.glb',
+      goggles: 'goggles-v1.glb',
+    };
 
     // Muat keempat aset .glb dengan timeout cepat & fallback aman agar tidak pernah crash
     function loadAllAssets() {
@@ -1602,10 +1602,10 @@
         }
 
         const assetFiles = [
-          { key: 'neo', url: './neo.glb' },
-          { key: 'mavic', url: './mavic.glb' },
-          { key: 'remote', url: './remote.glb' },
-          { key: 'goggles', url: './goggles.glb' },
+          { key: 'neo', url: `./${ASSET_FILENAMES.neo}` },
+          { key: 'mavic', url: `./${ASSET_FILENAMES.mavic}` },
+          { key: 'remote', url: `./${ASSET_FILENAMES.remote}` },
+          { key: 'goggles', url: `./${ASSET_FILENAMES.goggles}` },
         ];
 
         let remaining = assetFiles.length;
@@ -1662,7 +1662,7 @@
                   gogglesFloatModel = gWrap;
                   gogglesFloatModel.visible = false;
                   mainCamera.add(gogglesFloatModel);
-                  dom.fpvGogglesModel.textContent = 'GOGGLES.GLB';
+                  dom.fpvGogglesModel.textContent = ASSET_FILENAMES.goggles;
                 }
                 state.assetsLoaded[key] = true;
               } catch (e) {
@@ -1738,7 +1738,7 @@
     }
 
     function updateAssetBadge() {
-      const loaded = Object.entries(state.assetsLoaded).filter(([, ok]) => ok).map(([k]) => `${k}.glb`);
+      const loaded = Object.entries(state.assetsLoaded).filter(([, ok]) => ok).map(([k]) => ASSET_FILENAMES[k] || `${k}.glb`);
       if (loaded.length === 4) {
         dom.assetBadgeText.textContent = 'Model GLB kustom aktif (4/4)';
       } else if (loaded.length > 0) {
@@ -1824,7 +1824,7 @@
         ctx.fillStyle = '#38bdf8';
         ctx.font = 'bold 28px Inter, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('DJI-DRONE RC CONTROLLER', w / 2, h / 2 - 14);
+        ctx.fillText('DJI-Drone RC CONTROLLER', w / 2, h / 2 - 14);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '18px JetBrains Mono, monospace';
         ctx.fillText('STANDBY • TAP CONNECT & FLY', w / 2, h / 2 + 24);
@@ -3142,7 +3142,7 @@
         activeDroneObj.userData.gimbalVisual.rotation.x = degToRad(state.gimbalCurrentDeg);
       }
 
-      // Gerakkan stik fisik 3D pada remote.glb mengikuti input pemain
+      // Gerakkan stik fisik 3D pada remote-v1.glb mengikuti input pemain
       if (remoteStickLeft) {
         remoteStickLeft.rotation.x = -inp.thr * 0.42;
         remoteStickLeft.rotation.y = inp.yaw * 0.42;
@@ -3299,7 +3299,7 @@
         mainCamera.position.lerp(desiredPos, Math.min(1, dt * 3));
         mainCamera.lookAt(desiredLook);
       } else if (state.phase === 'CONNECTING') {
-        // Fokus ke drone + remote.glb menyala di depan layar
+        // Fokus ke drone + remote-v1.glb menyala di depan layar
         desiredPos.set(0, 1.35, 3.6);
         desiredLook.set(0, 0.28, 0);
         mainCamera.position.lerp(desiredPos, Math.min(1, dt * 4));
@@ -3333,7 +3333,7 @@
         mainCamera.lookAt(desiredLook);
       }
 
-      // Posisi & goyangan halus kokpit remote.glb di bagian bawah layar
+      // Posisi & goyangan halus kokpit remote-v1.glb di bagian bawah layar
       let remY = isPortrait ? -0.46 : -0.43;
       let remZ = isPortrait ? -1.32 : -1.04;
       let remScale = isPortrait ? 0.85 : 1.0;
@@ -3352,7 +3352,7 @@
       remoteRig.rotation.x = THREE.MathUtils.lerp(remoteRig.rotation.x, state.phase === 'CONNECTING' ? -0.12 : -0.26, dt * 5);
       remoteRig.scale.setScalar(THREE.MathUtils.lerp(remoteRig.scale.x, remScale, dt * 5));
 
-      // Efek mini model goggles.glb melayang sesaat saat beralih ke mode FPV
+      // Efek mini model goggles-v1.glb melayang sesaat saat beralih ke mode FPV
       if (gogglesTransitionTimer > 0 && gogglesFloatModel) {
         gogglesTransitionTimer -= dt;
         gogglesFloatModel.visible = true;
@@ -3431,7 +3431,7 @@
         drawRemoteScreenOverlay();
       }
 
-      // Render Live Drone Camera ke WebGLRenderTarget pada layar remote.glb (mode Remote!)
+      // Render Live Drone Camera ke WebGLRenderTarget pada layar remote-v1.glb (mode Remote!)
       if (state.phase === 'READY' && state.viewMode === 'REMOTE' && !state.batteryPanelOpen && remoteRig.visible) {
         remoteRig.visible = false;
         renderer.setRenderTarget(fpvRenderTarget);
@@ -3469,12 +3469,12 @@
         fpvCamera = new THREE.PerspectiveCamera(72, 16 / 10, 0.08, 360);
         scene.add(fpvCamera);
 
-        // Lampu khusus untuk kokpit remote.glb agar jelas & realistis
+        // Lampu khusus untuk kokpit remote-v1.glb agar jelas & realistis
         const cockpitLight = new THREE.PointLight(0xffffff, 1.3, 4);
         cockpitLight.position.set(0.2, 0.45, -0.3);
         mainCamera.add(cockpitLight);
 
-        // Sistem layar live remote.glb
+        // Sistem layar live remote-v1.glb
         createLiveRemoteScreenSystem();
 
         // Rig Drone Utama
@@ -3519,7 +3519,7 @@
         lastTime = performance.now();
         requestAnimationFrame(animate);
 
-        dom.loadingStatus.textContent = 'Memeriksa neo.glb, mavic.glb, remote.glb, goggles.glb...';
+        dom.loadingStatus.textContent = `Memeriksa ${ASSET_FILENAMES.neo}, ${ASSET_FILENAMES.mavic}, ${ASSET_FILENAMES.remote}, ${ASSET_FILENAMES.goggles}...`;
         await loadAllAssets();
 
         // Hilangkan layar loading dengan mulus
