@@ -465,21 +465,21 @@
         </div>
       </div>
 
-      <!-- Kanan Atas Menu: Status Unduhan .GLB Berurutan + Tombol Mode AR Kamera -->
+      <!-- Kanan Atas Menu: Status Unduhan .GLB Langsung + Tombol Mode AR Kamera -->
       <div class="flex flex-wrap items-center justify-end gap-2">
         <div id="assetStatusBadge" class="glass-pill rounded-xl px-3 py-2 flex flex-col gap-1 min-w-[205px] sm:min-w-[260px] text-[10px] font-mono-tech text-slate-300">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 min-w-0">
               <span id="assetStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
-              <span id="assetStatusText" class="truncate">Memulai muatan paralel...</span>
+              <span id="assetStatusText" class="truncate">Menghubungkan aset 3D...</span>
             </div>
-            <span id="assetProgressPct" class="font-bold text-amber-300 shrink-0">0%</span>
+            <span id="assetProgressPct" class="font-bold text-amber-300 shrink-0">Memuat...</span>
           </div>
           <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden border border-white/10">
-            <div id="assetProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150"></div>
+            <div id="assetProgressBar" class="h-full w-1/4 bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150 animate-pulse"></div>
           </div>
           <div id="assetProgressMeta" class="text-[9px] text-slate-400 flex items-center justify-between gap-2">
-            <span>Paralel • GLTFLoader.load()</span>
+            <span>Langsung • GLTFLoader.load()</span>
             <span>0/3</span>
           </div>
         </div>
@@ -496,11 +496,11 @@
 
     <!-- Panel Bawah Pemilihan Drone & Tombol CONNECT & FLY -->
     <div class="w-full max-w-3xl mx-auto flex flex-col gap-3">
-      <!-- Badge Status 5 File GLB (3 Paralel Awal + 2 On-Demand) -->
+      <!-- Badge Status 5 File GLB (3 Langsung di Awal + 2 On-Demand Saat Dipilih) -->
       <div class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono-tech">
-        <span id="badgeNeo" class="glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/40">Neo-v1.glb: 0%</span>
-        <span id="badgeRemote" class="glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/40">remote-v1.glb: 0%</span>
-        <span id="badgeMap" class="glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/40">map-v1.glb: 0%</span>
+        <span id="badgeNeo" class="glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/40">Neo-v1.glb: Memuat...</span>
+        <span id="badgeRemote" class="glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/40">remote-v1.glb: Memuat...</span>
+        <span id="badgeMap" class="glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/40">map-v1.glb: Memuat...</span>
         <span id="badgeMavic" class="glass-pill px-2 py-0.5 rounded-full text-slate-400">mavic-v1.glb: On-demand</span>
         <span id="badgeGoggles" class="glass-pill px-2 py-0.5 rounded-full text-slate-400">goggles-v1.glb: On-demand</span>
       </div>
@@ -619,17 +619,17 @@
       </div>
     </div>
 
-    <!-- INDIKATOR DOWNLOAD .GLB PARALEL & ON-DEMAND SAAT TERBANG (0% - 100%) -->
+    <!-- INDIKATOR DOWNLOAD .GLB LANGSUNG & ON-DEMAND SAAT TERBANG -->
     <div id="hudAssetLoader" class="absolute top-12 sm:top-14 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
       <div class="glass-pill rounded-xl px-3 py-1.5 flex items-center gap-2.5 text-[10px] font-mono-tech text-slate-200 border border-cyan-400/25 min-w-[240px] sm:min-w-[310px]">
         <span id="hudAssetDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
         <div class="flex-1 min-w-0 flex flex-col gap-0.5">
           <div class="flex items-center justify-between gap-2">
             <span id="hudAssetText" class="truncate">Memuat aset 3D aktif...</span>
-            <span id="hudAssetPct" class="font-bold text-amber-300 shrink-0">0%</span>
+            <span id="hudAssetPct" class="font-bold text-amber-300 shrink-0">Memuat...</span>
           </div>
           <div class="w-full h-1 bg-slate-800/90 rounded-full overflow-hidden">
-            <div id="hudAssetBar" class="h-full w-0 bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150"></div>
+            <div id="hudAssetBar" class="h-full w-1/4 bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150 animate-pulse"></div>
           </div>
         </div>
       </div>
@@ -846,30 +846,46 @@
         goggles: 'idle'
       },
       assetProgress: {
-        neo: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'idle' },
-        remote: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'idle' },
-        map: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'idle' },
-        mavic: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'idle' },
-        goggles: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'idle' }
+        neo: { percent: null, loadedBytes: 0, totalBytes: 0, computable: false, stage: 'idle' },
+        remote: { percent: null, loadedBytes: 0, totalBytes: 0, computable: false, stage: 'idle' },
+        map: { percent: null, loadedBytes: 0, totalBytes: 0, computable: false, stage: 'idle' },
+        mavic: { percent: null, loadedBytes: 0, totalBytes: 0, computable: false, stage: 'idle' },
+        goggles: { percent: null, loadedBytes: 0, totalBytes: 0, computable: false, stage: 'idle' }
       },
       assetErrors: {},
 
-      // Sistem 3 Baterai Lepas-Pasang & Charging Hub 3-Slot
+      // Sistem 3 Baterai (Battery 1 terpasang di drone, Battery 2 & 3 di Charging Hub)
       batteries: [
         { id: 1, name: 'Battery 1', charge: 100, location: 'drone', slot: null },
-        { id: 2, name: 'Battery 2', charge: 64, location: 'hub', slot: 0 },
-        { id: 3, name: 'Battery 3', charge: 28, location: 'hub', slot: 1 }
+        { id: 2, name: 'Battery 2', charge: 46, location: 'hub', slot: 0 },
+        { id: 3, name: 'Battery 3', charge: 18, location: 'hub', slot: 1 }
       ]
     };
 
+    const ALL_GLB_KEYS = ['neo', 'remote', 'map', 'mavic', 'goggles'];
+    const INITIAL_GLB_KEYS = ['neo', 'remote', 'map'];
+    const GLB_FILE_LABELS = {
+      neo: 'Neo-v1.glb',
+      remote: 'remote-v1.glb',
+      map: 'map-v1.glb',
+      mavic: 'mavic-v1.glb',
+      goggles: 'goggles-v1.glb'
+    };
+    const GLB_SHORT_LABELS = {
+      neo: 'Neo',
+      remote: 'RC',
+      map: 'Map',
+      mavic: 'Mavic',
+      goggles: 'FPV'
+    };
+    let hudLoaderHideTimer = null;
+    let previewFallbackNotified = false;
     /* =====================================================================
        2. REFERENSI ELEMEN DOM
        ===================================================================== */
     const dom = {
-      canvas: document.getElementById('gameCanvas'),
+      gameCanvas: document.getElementById('gameCanvas'),
       cameraFlash: document.getElementById('cameraFlash'),
-
-      // Overlay FPV
       fpvOverlay: document.getElementById('fpvOverlay'),
       fpvHorizon: document.getElementById('fpvHorizon'),
       fpvGimbalMark: document.getElementById('fpvGimbalMark'),
@@ -878,23 +894,17 @@
       fpvAlt: document.getElementById('fpvAlt'),
       fpvHome: document.getElementById('fpvHome'),
       fpvGogglesBat: document.getElementById('fpvGogglesBat'),
-
-      // Pairing banner
+      toastContainer: document.getElementById('toastContainer'),
+      glbErrorPanel: document.getElementById('glbErrorPanel'),
+      glbErrorList: document.getElementById('glbErrorList'),
+      closeGlbErrorBtn: document.getElementById('closeGlbErrorBtn'),
       pairingBanner: document.getElementById('pairingBanner'),
       pairLedDot: document.getElementById('pairLedDot'),
       pairTitle: document.getElementById('pairTitle'),
       pairSubtitle: document.getElementById('pairSubtitle'),
       pairProgress: document.getElementById('pairProgress'),
-
-      // Menu utama
       mainMenu: document.getElementById('mainMenu'),
-      selectNeoBtn: document.getElementById('selectNeoBtn'),
-      selectMavicBtn: document.getElementById('selectMavicBtn'),
-      neoCheck: document.getElementById('neoCheck'),
-      mavicCheck: document.getElementById('mavicCheck'),
-      connectFlyBtn: document.getElementById('connectFlyBtn'),
-
-      // Indikator pemuatan GLB di Menu & HUD
+      assetStatusBadge: document.getElementById('assetStatusBadge'),
       assetStatusDot: document.getElementById('assetStatusDot'),
       assetStatusText: document.getElementById('assetStatusText'),
       assetProgressPct: document.getElementById('assetProgressPct'),
@@ -905,14 +915,11 @@
       badgeMap: document.getElementById('badgeMap'),
       badgeMavic: document.getElementById('badgeMavic'),
       badgeGoggles: document.getElementById('badgeGoggles'),
-
-      hudAssetLoader: document.getElementById('hudAssetLoader'),
-      hudAssetDot: document.getElementById('hudAssetDot'),
-      hudAssetText: document.getElementById('hudAssetText'),
-      hudAssetPct: document.getElementById('hudAssetPct'),
-      hudAssetBar: document.getElementById('hudAssetBar'),
-
-      // HUD terbang
+      selectNeoBtn: document.getElementById('selectNeoBtn'),
+      neoCheck: document.getElementById('neoCheck'),
+      selectMavicBtn: document.getElementById('selectMavicBtn'),
+      mavicCheck: document.getElementById('mavicCheck'),
+      connectFlyBtn: document.getElementById('connectFlyBtn'),
       flightHud: document.getElementById('flightHud'),
       statusBadge: document.getElementById('statusBadge'),
       hudHomeDist: document.getElementById('hudHomeDist'),
@@ -928,10 +935,13 @@
       btnAudioToggle: document.getElementById('btnAudioToggle'),
       audioIconOn: document.getElementById('audioIconOn'),
       audioIconOff: document.getElementById('audioIconOff'),
-
-      // Kontrol Gimbal & Aksi
-      gimbalSlider: document.getElementById('gimbalSlider'),
+      hudAssetLoader: document.getElementById('hudAssetLoader'),
+      hudAssetDot: document.getElementById('hudAssetDot'),
+      hudAssetText: document.getElementById('hudAssetText'),
+      hudAssetPct: document.getElementById('hudAssetPct'),
+      hudAssetBar: document.getElementById('hudAssetBar'),
       gimbalUpBtn: document.getElementById('gimbalUpBtn'),
+      gimbalSlider: document.getElementById('gimbalSlider'),
       gimbalDownBtn: document.getElementById('gimbalDownBtn'),
       gimbalValueLabel: document.getElementById('gimbalValueLabel'),
       btnTakeoffLand: document.getElementById('btnTakeoffLand'),
@@ -941,127 +951,104 @@
       btnBatteryManager: document.getElementById('btnBatteryManager'),
       hubChargingDot: document.getElementById('hubChargingDot'),
       btnBackMenu: document.getElementById('btnBackMenu'),
-      remoteCockpitHint: document.getElementById('remoteCockpitHint'),
-
-      // Dual Joystick
       joystickLeft: document.getElementById('joystickLeft'),
       knobLeft: document.getElementById('knobLeft'),
       joystickRight: document.getElementById('joystickRight'),
       knobRight: document.getElementById('knobRight'),
-
-      // Battery Manager modal
+      remoteCockpitHint: document.getElementById('remoteCockpitHint'),
       batteryModal: document.getElementById('batteryModal'),
       closeBatteryModalBtn: document.getElementById('closeBatteryModalBtn'),
-      doneBatteryBtn: document.getElementById('doneBatteryBtn'),
       bmDroneName: document.getElementById('bmDroneName'),
       bmDroneBayStatus: document.getElementById('bmDroneBayStatus'),
       droneBatteryBay: document.getElementById('droneBatteryBay'),
       chargingHubSlots: document.getElementById('chargingHubSlots'),
       batteryTray: document.getElementById('batteryTray'),
-
-      // Panel error & toast
-      glbErrorPanel: document.getElementById('glbErrorPanel'),
-      glbErrorList: document.getElementById('glbErrorList'),
-      closeGlbErrorBtn: document.getElementById('closeGlbErrorBtn'),
-      toastContainer: document.getElementById('toastContainer')
+      doneBatteryBtn: document.getElementById('doneBatteryBtn')
     };
 
     /* =====================================================================
-       3. NOTIFIKASI TOAST (PENGGANTI alert() / confirm())
+       3. NOTIFIKASI TOAST & MESIN AUDIO WEB AUDIO API
        ===================================================================== */
     function showToast(message, type = 'info', duration = 2600) {
-      const palette = {
-        info: 'border-cyan-400/50 bg-slate-900/90 text-cyan-100',
-        success: 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100',
-        warn: 'border-amber-400/50 bg-amber-950/90 text-amber-100',
-        danger: 'border-rose-500/60 bg-rose-950/92 text-rose-100'
+      if (!dom.toastContainer) return;
+      const styles = {
+        success: 'bg-emerald-950/90 border-emerald-400/55 text-emerald-100',
+        warn: 'bg-amber-950/90 border-amber-400/55 text-amber-100',
+        danger: 'bg-rose-950/92 border-rose-500/70 text-rose-100',
+        info: 'bg-slate-900/90 border-cyan-400/45 text-slate-100'
       };
-      const el = document.createElement('div');
-      el.className = `glass-panel rounded-xl px-3.5 py-2 text-xs font-semibold border shadow-xl text-center transition-all duration-300 opacity-0 -translate-y-2 ${palette[type] || palette.info}`;
-      el.textContent = message;
-      dom.toastContainer.appendChild(el);
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto glass-panel rounded-xl px-3.5 py-2 border text-[11px] sm:text-xs font-semibold text-center shadow-xl transition-all duration-200 ${styles[type] || styles.info}`;
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(-6px)';
+      toast.textContent = message;
+      dom.toastContainer.appendChild(toast);
 
       requestAnimationFrame(() => {
-        el.classList.remove('opacity-0', '-translate-y-2');
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateY(0)';
       });
 
+      while (dom.toastContainer.children.length > 4) {
+        dom.toastContainer.removeChild(dom.toastContainer.firstChild);
+      }
+
       setTimeout(() => {
-        el.classList.add('opacity-0', '-translate-y-2');
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
         setTimeout(() => {
-          if (el.parentNode) el.parentNode.removeChild(el);
-        }, 320);
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 220);
       }, duration);
     }
 
-    /* =====================================================================
-       4. WEB AUDIO API ENGINE (BEEP PAIRING, MOTOR HUM & EFEK SUARA)
-       ===================================================================== */
     const SoundEngine = {
       ctx: null,
       motorOsc1: null,
       motorOsc2: null,
       motorGain: null,
-      motorFilter: null,
-      unlocked: false,
 
       unlock() {
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
           if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
             this.ctx = new AudioCtx();
-            this.initMotorHum();
           }
           if (this.ctx.state === 'suspended') {
             this.ctx.resume().catch(() => {});
           }
-          this.unlocked = true;
+          if (!this.motorOsc1 && this.ctx) {
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 420;
+
+            this.motorGain = this.ctx.createGain();
+            this.motorGain.gain.value = 0.0001;
+
+            this.motorOsc1 = this.ctx.createOscillator();
+            this.motorOsc1.type = 'sawtooth';
+            this.motorOsc1.frequency.value = 110;
+
+            this.motorOsc2 = this.ctx.createOscillator();
+            this.motorOsc2.type = 'triangle';
+            this.motorOsc2.frequency.value = 223;
+
+            this.motorOsc1.connect(filter);
+            this.motorOsc2.connect(filter);
+            filter.connect(this.motorGain);
+            this.motorGain.connect(this.ctx.destination);
+
+            this.motorOsc1.start();
+            this.motorOsc2.start();
+          }
         } catch (err) {
-          console.warn('Web Audio tidak tersedia:', err);
+          console.warn('AudioContext tidak tersedia:', err);
         }
       },
 
-      initMotorHum() {
-        if (!this.ctx || this.motorGain) return;
-        this.motorOsc1 = this.ctx.createOscillator();
-        this.motorOsc2 = this.ctx.createOscillator();
-        this.motorFilter = this.ctx.createBiquadFilter();
-        this.motorGain = this.ctx.createGain();
-
-        this.motorOsc1.type = 'sawtooth';
-        this.motorOsc2.type = 'triangle';
-        this.motorOsc1.frequency.value = 115;
-        this.motorOsc2.frequency.value = 230;
-
-        this.motorFilter.type = 'lowpass';
-        this.motorFilter.frequency.value = 340;
-        this.motorGain.gain.value = 0;
-
-        this.motorOsc1.connect(this.motorFilter);
-        this.motorOsc2.connect(this.motorFilter);
-        this.motorFilter.connect(this.motorGain);
-        this.motorGain.connect(this.ctx.destination);
-
-        this.motorOsc1.start();
-        this.motorOsc2.start();
-      },
-
-      updateMotor(rpmRatio, active) {
-        if (!this.ctx || !this.motorGain) return;
-        const now = this.ctx.currentTime;
-        const targetGain = active && state.audioEnabled ? (0.015 + rpmRatio * 0.048) : 0;
-        const baseFreq = state.selectedDrone === 'neo' ? 148 : 96;
-        const f1 = baseFreq + rpmRatio * 140;
-        const f2 = f1 * 2.02;
-
-        this.motorGain.gain.setTargetAtTime(targetGain, now, 0.08);
-        this.motorOsc1.frequency.setTargetAtTime(f1, now, 0.08);
-        this.motorOsc2.frequency.setTargetAtTime(f2, now, 0.08);
-        this.motorFilter.frequency.setTargetAtTime(280 + rpmRatio * 680, now, 0.08);
-      },
-
-      beep(freq = 880, duration = 0.09, volume = 0.08, type = 'sine', delay = 0) {
-        if (!this.ctx || !state.audioEnabled) return;
+      tone(freq, duration = 0.08, type = 'sine', volume = 0.08, delay = 0) {
+        if (!state.audioEnabled || !this.ctx || this.ctx.state !== 'running') return;
         try {
           const now = this.ctx.currentTime + delay;
           const osc = this.ctx.createOscillator();
@@ -1075,66 +1062,73 @@
           gain.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + duration + 0.02);
-        } catch (err) {
-          console.warn('Gagal memutar beep:', err);
-        }
+        } catch (err) {}
       },
 
       playClick() {
-        this.beep(640, 0.045, 0.05, 'triangle');
+        this.tone(760, 0.055, 'triangle', 0.05);
       },
 
       playPairingSequence() {
-        this.beep(784, 0.11, 0.07, 'sine', 0.05);
-        this.beep(784, 0.11, 0.07, 'sine', 0.35);
-        this.beep(988, 0.11, 0.08, 'sine', 0.65);
-        // Nada kunci sinyal hijau solid
-        this.beep(1046.5, 0.14, 0.09, 'triangle', 1.15);
-        this.beep(1318.5, 0.14, 0.09, 'triangle', 1.30);
-        this.beep(1568.0, 0.28, 0.10, 'triangle', 1.46);
+        this.tone(660, 0.12, 'sine', 0.09, 0.05);
+        this.tone(880, 0.12, 'sine', 0.09, 0.24);
+        this.tone(1174, 0.14, 'sine', 0.08, 0.62);
+        this.tone(1318, 0.16, 'triangle', 0.09, 1.24);
+        this.tone(1760, 0.26, 'sine', 0.09, 1.40);
       },
 
       playTakeoff() {
-        this.beep(523.25, 0.12, 0.08, 'sine', 0);
-        this.beep(783.99, 0.18, 0.09, 'sine', 0.12);
+        this.tone(520, 0.11, 'triangle', 0.07, 0);
+        this.tone(780, 0.14, 'triangle', 0.07, 0.1);
       },
 
       playLand() {
-        this.beep(783.99, 0.12, 0.07, 'sine', 0);
-        this.beep(523.25, 0.20, 0.08, 'sine', 0.12);
+        this.tone(680, 0.1, 'triangle', 0.06, 0);
+        this.tone(440, 0.16, 'triangle', 0.06, 0.11);
       },
 
       playRing() {
-        this.beep(880, 0.11, 0.09, 'triangle', 0);
-        this.beep(1174.66, 0.12, 0.09, 'triangle', 0.09);
-        this.beep(1760, 0.24, 0.10, 'triangle', 0.18);
-      },
-
-      playBatteryAction(insert = true) {
-        if (insert) {
-          this.beep(420, 0.07, 0.08, 'square', 0);
-          this.beep(840, 0.10, 0.08, 'triangle', 0.08);
-        } else {
-          this.beep(660, 0.07, 0.07, 'triangle', 0);
-          this.beep(330, 0.09, 0.07, 'triangle', 0.07);
-        }
+        this.tone(880, 0.12, 'sine', 0.09, 0);
+        this.tone(1174, 0.14, 'sine', 0.09, 0.08);
+        this.tone(1568, 0.24, 'triangle', 0.08, 0.16);
       },
 
       playLowBattery() {
-        this.beep(980, 0.10, 0.08, 'square', 0);
-        this.beep(980, 0.10, 0.08, 'square', 0.16);
+        this.tone(980, 0.14, 'square', 0.055, 0);
+        this.tone(980, 0.14, 'square', 0.055, 0.2);
+      },
+
+      playBatteryAction(isInsert) {
+        if (isInsert) {
+          this.tone(360, 0.06, 'triangle', 0.08, 0);
+          this.tone(620, 0.09, 'sine', 0.07, 0.07);
+        } else {
+          this.tone(520, 0.07, 'triangle', 0.07, 0);
+          this.tone(300, 0.09, 'sine', 0.06, 0.06);
+        }
+      },
+
+      updateMotor(rpmRatio, active) {
+        if (!this.ctx || !this.motorGain || !this.motorOsc1 || !this.motorOsc2) return;
+        try {
+          const now = this.ctx.currentTime;
+          if (!state.audioEnabled || !active) {
+            this.motorGain.gain.setTargetAtTime(0.0001, now, 0.08);
+            return;
+          }
+          const baseFreq = 92 + rpmRatio * 145;
+          this.motorOsc1.frequency.setTargetAtTime(baseFreq, now, 0.06);
+          this.motorOsc2.frequency.setTargetAtTime(baseFreq * 2.04, now, 0.06);
+          this.motorGain.gain.setTargetAtTime(0.014 + rpmRatio * 0.026, now, 0.08);
+        } catch (err) {}
       }
     };
 
     /* =====================================================================
-       5. INISIALISASI SCENE, RENDERER, KAMERA & PENCAHAYAAN THREE.JS
+       4. INISIALISASI SCENE THREE.JS, KAMERA & LIVE RENDER TARGET
        ===================================================================== */
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#7dd3fc');
-    scene.fog = new THREE.FogExp2('#bae6fd', 0.0042);
-
     const renderer = new THREE.WebGLRenderer({
-      canvas: dom.canvas,
+      canvas: dom.gameCanvas,
       antialias: true,
       powerPreference: 'high-performance'
     });
@@ -1142,800 +1136,645 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.1;
 
-    // Kamera utama (3rd-person Remote / Menu / FPV)
-    const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.06, 1000);
-    scene.add(camera);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#7cc4fa');
+    scene.fog = new THREE.FogExp2('#a8d8f8', 0.0036);
 
-    // Kamera onboard drone (dipakai untuk live screen di remote & orientasi FPV)
-    const droneCam = new THREE.PerspectiveCamera(78, 16 / 9, 0.08, 650);
+    const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.05, 800);
+    scene.add(camera); // Wajib agar kokpit remote 3D ikut ter-render bersama kamera
 
-    // WebGLRenderTarget untuk layar LCD kecil live camera pada kokpit remote 3D
-    const remoteScreenRT = new THREE.WebGLRenderTarget(384, 216, {
+    const droneCam = new THREE.PerspectiveCamera(70, 16 / 9, 0.12, 600);
+    const remoteScreenRT = new THREE.WebGLRenderTarget(512, 288, {
       minFilter: THREE.LinearFilter,
       magFilter: THREE.LinearFilter,
-      depthBuffer: true
+      format: THREE.RGBAFormat
     });
 
-    // Pencahayaan Siang Cerah
-    const hemiLight = new THREE.HemisphereLight('#f0f9ff', '#3f6212', 1.15);
+    // Pencahayaan siang hari yang cerah dan jelas
+    const hemiLight = new THREE.HemisphereLight('#e0f2fe', '#334155', 0.92);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight('#fffbeb', 1.9);
-    sunLight.position.set(68, 95, 52);
+    const sunLight = new THREE.DirectionalLight('#fff7ed', 1.45);
+    sunLight.position.set(52, 85, 42);
     sunLight.castShadow = true;
-    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.mapSize.width = 1024;
+    sunLight.shadow.mapSize.height = 1024;
     sunLight.shadow.camera.near = 10;
-    sunLight.shadow.camera.far = 260;
-    const dShadow = 92;
-    sunLight.shadow.camera.left = -dShadow;
-    sunLight.shadow.camera.right = dShadow;
-    sunLight.shadow.camera.top = dShadow;
-    sunLight.shadow.camera.bottom = -dShadow;
-    sunLight.shadow.bias = -0.0006;
+    sunLight.shadow.camera.far = 230;
+    const shadowExtent = 75;
+    sunLight.shadow.camera.left = -shadowExtent;
+    sunLight.shadow.camera.right = shadowExtent;
+    sunLight.shadow.camera.top = shadowExtent;
+    sunLight.shadow.camera.bottom = -shadowExtent;
+    sunLight.shadow.bias = -0.0005;
     scene.add(sunLight);
 
-    // Kubah langit gradien halus
-    function createSkyDome() {
-      const geo = new THREE.SphereGeometry(420, 24, 16);
-      const canvas = document.createElement('canvas');
-      canvas.width = 16;
-      canvas.height = 256;
-      const ctx = canvas.getContext('2d');
-      const grad = ctx.createLinearGradient(0, 0, 0, 256);
-      grad.addColorStop(0.0, '#0284c7');
-      grad.addColorStop(0.38, '#38bdf8');
-      grad.addColorStop(0.55, '#bae6fd');
-      grad.addColorStop(0.68, '#f0f9ff');
-      grad.addColorStop(1.0, '#cbd5e1');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 16, 256);
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false });
-      const dome = new THREE.Mesh(geo, mat);
-      dome.name = 'SkyDome';
-      return dome;
+    const fillLight = new THREE.DirectionalLight('#bae6fd', 0.45);
+    fillLight.position.set(-45, 32, -38);
+    scene.add(fillLight);
+
+    // Awan ringan di langit agar sensasi gerak FPV lebih terasa
+    const cloudsGroup = new THREE.Group();
+    const cloudMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.95, metalness: 0 });
+    for (let i = 0; i < 16; i++) {
+      const cGroup = new THREE.Group();
+      const puffs = 3 + (i % 3);
+      for (let p = 0; p < puffs; p++) {
+        const geo = new THREE.SphereGeometry(3.2 + Math.random() * 2.4, 8, 6);
+        const puff = new THREE.Mesh(geo, cloudMat);
+        puff.scale.set(1.5, 0.55, 1.15);
+        puff.position.set((p - 1.2) * 4.2, (Math.random() - 0.5) * 1.1, (Math.random() - 0.5) * 2.4);
+        cGroup.add(puff);
+      }
+      const angle = (i / 16) * Math.PI * 2;
+      const dist = 70 + (i % 4) * 28;
+      cGroup.position.set(Math.cos(angle) * dist, 52 + (i % 3) * 8, Math.sin(angle) * dist);
+      cloudsGroup.add(cGroup);
     }
-    scene.add(createSkyDome());
+    scene.add(cloudsGroup);
 
     /* =====================================================================
-       6. ARENA MAP 3D CADANGAN, HOMEPOINT "H", RING CHECKPOINT & NPC
+       5. ARENA MAP 3D, HOMEPOINT "H", CHECKPOINT RINGS & PARTIKEL
        ===================================================================== */
+    const ROAD_RADIUS_X = 48;
+    const ROAD_RADIUS_Z = 40;
+    const externalMapSlot = new THREE.Group();
+    scene.add(externalMapSlot);
+
     const fallbackCityGroup = new THREE.Group();
-    fallbackCityGroup.name = 'FallbackCityArena';
     scene.add(fallbackCityGroup);
 
-    const homepointGroup = new THREE.Group();
-    homepointGroup.name = 'HomepointPad';
-    scene.add(homepointGroup);
+    // Lantai dasar rumput hijau luas untuk kota cadangan sementara
+    const groundMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(220, 48),
+      new THREE.MeshStandardMaterial({ color: '#4d7c4a', roughness: 0.94, metalness: 0 })
+    );
+    groundMesh.rotation.x = -Math.PI / 2;
+    groundMesh.position.y = -0.02;
+    groundMesh.receiveShadow = true;
+    fallbackCityGroup.add(groundMesh);
 
-    const checkpointsGroup = new THREE.Group();
-    checkpointsGroup.name = 'CheckpointsGroup';
-    scene.add(checkpointsGroup);
-
-    const npcCarsGroup = new THREE.Group();
-    npcCarsGroup.name = 'NpcCarsGroup';
-    scene.add(npcCarsGroup);
-
-    const npcDronesGroup = new THREE.Group();
-    npcDronesGroup.name = 'NpcDronesGroup';
-    scene.add(npcDronesGroup);
-
-    const particlesGroup = new THREE.Group();
-    particlesGroup.name = 'ParticlesGroup';
-    scene.add(particlesGroup);
-
-    // Tekstur Landasan Helipad "H"
-    function createHelipadTexture() {
-      const size = 512;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, size, size);
-
-      // Lingkaran oranye DJI Homepoint
-      ctx.beginPath();
-      ctx.arc(size / 2, size / 2, size * 0.44, 0, Math.PI * 2);
-      ctx.fillStyle = '#1e293b';
-      ctx.fill();
-      ctx.lineWidth = 22;
-      ctx.strokeStyle = '#f97316';
-      ctx.stroke();
-
-      // Lingkaran dalam putus-putus putih
-      ctx.beginPath();
-      ctx.setLineDash([28, 18]);
-      ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
-      ctx.lineWidth = 8;
-      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Huruf H tebal
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(size * 0.31, size * 0.25, size * 0.085, size * 0.50);
-      ctx.fillRect(size * 0.605, size * 0.25, size * 0.085, size * 0.50);
-      ctx.fillRect(size * 0.31, size * 0.455, size * 0.38, size * 0.09);
-
-      // Penanda arah utara
-      ctx.fillStyle = '#f97316';
-      ctx.font = 'bold 42px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('N', size / 2, size * 0.19);
-
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 4;
-      return tex;
-    }
-
-    // Buat Homepoint "H" permanen di (0, 0, 0)
-    function buildHomepoint() {
-      const baseGeo = new THREE.CylinderGeometry(2.6, 2.85, 0.08, 36);
-      const sideMat = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.7 });
-      const topMat = new THREE.MeshStandardMaterial({ map: createHelipadTexture(), roughness: 0.6, metalness: 0.1 });
-      const pad = new THREE.Mesh(baseGeo, [sideMat, topMat, sideMat]);
-      pad.position.y = 0.04;
-      pad.receiveShadow = true;
-      pad.name = 'HomepointHMesh';
-      homepointGroup.add(pad);
-
-      // 8 LED penanda tepi Homepoint
-      const ledGeo = new THREE.SphereGeometry(0.085, 10, 10);
-      const ledMat = new THREE.MeshBasicMaterial({ color: '#22c55e' });
-      for (let i = 0; i < 8; i++) {
-        const angle = (i / 8) * Math.PI * 2;
-        const led = new THREE.Mesh(ledGeo, ledMat);
-        led.position.set(Math.cos(angle) * 2.55, 0.09, Math.sin(angle) * 2.55);
-        homepointGroup.add(led);
+    // Jalan raya elips mulus sesuai lintasan mobil NPC
+    function createEllipseRoad(rx, rz, halfWidth, yPos, color, segments = 80) {
+      const shape = new THREE.Shape();
+      for (let i = 0; i <= segments; i++) {
+        const a = (i / segments) * Math.PI * 2;
+        const x = Math.cos(a) * (rx + halfWidth);
+        const y = Math.sin(a) * (rz + halfWidth);
+        if (i === 0) shape.moveTo(x, y);
+        else shape.lineTo(x, y);
       }
-    }
-    buildHomepoint();
-
-    // Tekstur jendela gedung prosedural untuk kota cadangan
-    function createWindowTexture(baseHex, litHex) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 128;
-      canvas.height = 128;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = baseHex;
-      ctx.fillRect(0, 0, 128, 128);
-      for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 4; c++) {
-          const isLit = (r * 7 + c * 13) % 3 !== 0;
-          ctx.fillStyle = isLit ? litHex : '#0f172a';
-          ctx.fillRect(8 + c * 30, 6 + r * 15, 20, 9);
-        }
-      }
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.RepeatWrapping;
-      return tex;
-    }
-
-    // Bangun Kota, Jalan Raya Loop & Taman sebagai cadangan sementara saat map-v1.glb dimuat
-    const ROAD_RADIUS_X = 48;
-    const ROAD_RADIUS_Z = 42;
-    function buildFallbackCityArena() {
-      // Hamparan tanah hijau luas
-      const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(480, 480),
-        new THREE.MeshStandardMaterial({ color: '#4d7c0f', roughness: 0.95 })
-      );
-      ground.rotation.x = -Math.PI / 2;
-      ground.position.y = -0.02;
-      ground.receiveShadow = true;
-      fallbackCityGroup.add(ground);
-
-      // Plaza beton di bawah Homepoint
-      const plaza = new THREE.Mesh(
-        new THREE.CylinderGeometry(11.5, 12, 0.04, 32),
-        new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.85 })
-      );
-      plaza.position.y = -0.01;
-      plaza.receiveShadow = true;
-      fallbackCityGroup.add(plaza);
-
-      // Jalan raya loop oval tempat mobil NPC melaju
-      const roadShape = new THREE.Shape();
-      roadShape.absellipse(0, 0, ROAD_RADIUS_X + 6.5, ROAD_RADIUS_Z + 6.5, 0, Math.PI * 2, false, 0);
       const hole = new THREE.Path();
-      hole.absellipse(0, 0, ROAD_RADIUS_X - 6.5, ROAD_RADIUS_Z - 6.5, 0, Math.PI * 2, true, 0);
-      roadShape.holes.push(hole);
-      const roadGeo = new THREE.ShapeGeometry(roadShape, 64);
-      const road = new THREE.Mesh(
-        roadGeo,
-        new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.88 })
-      );
-      road.rotation.x = -Math.PI / 2;
-      road.position.y = 0.015;
-      road.receiveShadow = true;
-      fallbackCityGroup.add(road);
-
-      // Garis putus-putus pembagi lajur jalan
-      const dashMat = new THREE.MeshBasicMaterial({ color: '#f8fafc' });
-      const dashGeo = new THREE.PlaneGeometry(2.8, 0.28);
-      for (let i = 0; i < 42; i++) {
-        const a = (i / 42) * Math.PI * 2;
-        const x = Math.cos(a) * ROAD_RADIUS_X;
-        const z = Math.sin(a) * ROAD_RADIUS_Z;
-        const tx = -Math.sin(a) * ROAD_RADIUS_X;
-        const tz = Math.cos(a) * ROAD_RADIUS_Z;
-        const dash = new THREE.Mesh(dashGeo, dashMat);
-        dash.rotation.x = -Math.PI / 2;
-        dash.rotation.z = -Math.atan2(tz, tx);
-        dash.position.set(x, 0.03, z);
-        fallbackCityGroup.add(dash);
+      for (let i = 0; i <= segments; i++) {
+        const a = (i / segments) * Math.PI * 2;
+        const x = Math.cos(a) * (rx - halfWidth);
+        const y = Math.sin(a) * (rz - halfWidth);
+        if (i === 0) hole.moveTo(x, y);
+        else hole.lineTo(x, y);
       }
+      shape.holes.push(hole);
 
-      // Danau mini di taman
-      const lake = new THREE.Mesh(
-        new THREE.CircleGeometry(14, 28),
-        new THREE.MeshStandardMaterial({ color: '#0284c7', roughness: 0.18, metalness: 0.45 })
+      const geo = new THREE.ShapeGeometry(shape, 1);
+      geo.rotateX(-Math.PI / 2);
+      const mesh = new THREE.Mesh(
+        geo,
+        new THREE.MeshStandardMaterial({ color, roughness: 0.88, metalness: 0.05 })
       );
-      lake.rotation.x = -Math.PI / 2;
-      lake.position.set(-22, 0.02, -16);
-      lake.receiveShadow = true;
-      fallbackCityGroup.add(lake);
-
-      // Gedung-gedung kota bertingkat di sekeliling jalan raya
-      const winTex1 = createWindowTexture('#475569', '#bae6fd');
-      const winTex2 = createWindowTexture('#334155', '#fde68a');
-      const winTex3 = createWindowTexture('#64748b', '#e0f2fe');
-      const bldTextures = [winTex1, winTex2, winTex3];
-      const roofMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.75 });
-
-      const buildingSpots = [
-        [72, -45, 14, 34, 14], [78, -14, 12, 26, 18], [74, 22, 16, 44, 15], [62, 54, 14, 22, 12],
-        [-70, -48, 15, 38, 15], [-78, -12, 13, 28, 16], [-72, 28, 16, 36, 14], [-58, 58, 15, 24, 13],
-        [-24, -68, 18, 42, 14], [14, -72, 15, 30, 14], [44, -66, 13, 25, 13],
-        [-26, 66, 14, 29, 13], [16, 70, 18, 39, 14], [40, 62, 12, 20, 12],
-        [24, -18, 11, 16, 11], [28, 14, 10, 12, 10]
-      ];
-
-      buildingSpots.forEach(([x, z, w, h, d], idx) => {
-        const wallMat = new THREE.MeshStandardMaterial({
-          map: bldTextures[idx % bldTextures.length],
-          roughness: 0.55,
-          metalness: 0.25
-        });
-        const bld = new THREE.Mesh(
-          new THREE.BoxGeometry(w, h, d),
-          [wallMat, wallMat, roofMat, roofMat, wallMat, wallMat]
-        );
-        bld.position.set(x, h / 2, z);
-        bld.castShadow = true;
-        bld.receiveShadow = true;
-        fallbackCityGroup.add(bld);
-      });
-
-      // Pohon-pohon taman
-      const trunkMat = new THREE.MeshStandardMaterial({ color: '#78350f', roughness: 0.9 });
-      const leafMat1 = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.85 });
-      const leafMat2 = new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.85 });
-      const treeCoords = [
-        [-18, 10], [-25, 14], [-30, 2], [-15, 24], [-6, 26], [12, 24], [18, -2], [14, -26],
-        [-2, -28], [-12, -32], [32, -28], [34, 24], [-34, -24], [58, 0], [-60, 4], [0, 56]
-      ];
-      treeCoords.forEach(([tx, tz], i) => {
-        const tree = new THREE.Group();
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 2.2, 8), trunkMat);
-        trunk.position.y = 1.1;
-        trunk.castShadow = true;
-        tree.add(trunk);
-
-        const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.85 + (i % 3) * 0.35, 0), i % 2 === 0 ? leafMat1 : leafMat2);
-        crown.position.y = 3.2;
-        crown.castShadow = true;
-        tree.add(crown);
-
-        tree.position.set(tx, 0, tz);
-        fallbackCityGroup.add(tree);
-      });
-
-      // Awan tipis di langit
-      const cloudMat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.78 });
-      const cloudSpots = [[-80, 68, -90], [60, 76, -110], [110, 64, 40], [-95, 72, 75], [15, 84, 95]];
-      cloudSpots.forEach(([cx, cy, cz]) => {
-        const c = new THREE.Group();
-        for (let j = 0; j < 3; j++) {
-          const puff = new THREE.Mesh(new THREE.SphereGeometry(8 + j * 2, 10, 8), cloudMat);
-          puff.position.set((j - 1) * 9, (j % 2) * 2, 0);
-          puff.scale.set(1.4, 0.55, 0.9);
-          c.add(puff);
-        }
-        c.position.set(cx, cy, cz);
-        fallbackCityGroup.add(c);
-      });
+      mesh.position.y = yPos;
+      mesh.receiveShadow = true;
+      return mesh;
     }
-    buildFallbackCityArena();
 
-    // 8 Ring Checkpoint bercahaya
+    fallbackCityGroup.add(createEllipseRoad(ROAD_RADIUS_X, ROAD_RADIUS_Z, 6.4, 0.01, '#334155'));
+    fallbackCityGroup.add(createEllipseRoad(ROAD_RADIUS_X, ROAD_RADIUS_Z, 7.2, 0.005, '#94a3b8'));
+
+    // Marka garis putus-putus di tengah jalan raya
+    const dashMat = new THREE.MeshBasicMaterial({ color: '#f8fafc' });
+    const dashGeo = new THREE.PlaneGeometry(0.32, 2.2);
+    dashGeo.rotateX(-Math.PI / 2);
+    for (let i = 0; i < 48; i++) {
+      const a = (i / 48) * Math.PI * 2;
+      const dash = new THREE.Mesh(dashGeo, dashMat);
+      dash.position.set(Math.cos(a) * ROAD_RADIUS_X, 0.03, Math.sin(a) * ROAD_RADIUS_Z);
+      dash.lookAt(
+        Math.cos(a + 0.05) * ROAD_RADIUS_X,
+        0.03,
+        Math.sin(a + 0.05) * ROAD_RADIUS_Z
+      );
+      fallbackCityGroup.add(dash);
+    }
+
+    // Plaza tengah di sekitar Homepoint "H"
+    const plazaMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(14, 32),
+      new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.9 })
+    );
+    plazaMesh.rotation.x = -Math.PI / 2;
+    plazaMesh.position.y = 0.015;
+    plazaMesh.receiveShadow = true;
+    fallbackCityGroup.add(plazaMesh);
+
+    // Gedung-gedung kota ringan di sekeliling luar arena jalan raya
+    const bldgColors = ['#64748b', '#475569', '#94a3b8', '#334155', '#5b6c82', '#7c8da3'];
+    const buildingDefs = [
+      [-68, -26, 12, 24, 14], [-72, 6, 14, 32, 16], [-64, 34, 13, 18, 12],
+      [-40, -64, 16, 28, 12], [-10, -68, 18, 38, 14], [22, -66, 14, 22, 14],
+      [48, -58, 14, 26, 12], [70, -24, 15, 34, 15], [74, 10, 14, 20, 16],
+      [66, 38, 14, 29, 13], [34, 62, 16, 24, 13], [4, 64, 18, 35, 14],
+      [-28, 62, 15, 21, 13], [-22, -20, 8, 11, 8], [24, -18, 9, 14, 9],
+      [22, 18, 8, 9, 8], [-24, 18, 9, 12, 9]
+    ];
+
+    const windowMat = new THREE.MeshBasicMaterial({ color: '#bae6fd' });
+    buildingDefs.forEach(([x, z, w, h, d], idx) => {
+      const mat = new THREE.MeshStandardMaterial({
+        color: bldgColors[idx % bldgColors.length],
+        roughness: 0.72,
+        metalness: 0.15
+      });
+      const bldg = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      bldg.position.set(x, h / 2, z);
+      bldg.castShadow = true;
+      bldg.receiveShadow = true;
+      fallbackCityGroup.add(bldg);
+
+      // Aksen jendela tipis di bagian atas gedung
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(w + 0.15, 1.2, d + 0.15), windowMat);
+      stripe.position.set(x, h - 2.2, z);
+      fallbackCityGroup.add(stripe);
+    });
+
+    // Pohon taman di sekitar plaza & sisi jalan
+    const trunkMat = new THREE.MeshStandardMaterial({ color: '#78350f', roughness: 0.95 });
+    const leafMat1 = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.85 });
+    const leafMat2 = new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.85 });
+    const treeCoords = [
+      [-16, -8], [-17, 6], [16, -7], [17, 7], [-9, -18], [9, -18],
+      [-8, 19], [10, 19], [-34, -8], [-35, 10], [34, -9], [35, 9],
+      [-14, -30], [14, -30], [-14, 28], [15, 29], [0, -29], [0, 29]
+    ];
+    treeCoords.forEach(([tx, tz], idx) => {
+      const tGroup = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.38, 2.2, 6), trunkMat);
+      trunk.position.y = 1.1;
+      trunk.castShadow = true;
+      tGroup.add(trunk);
+
+      const crown = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(1.75 + (idx % 2) * 0.35, 0),
+        idx % 2 === 0 ? leafMat1 : leafMat2
+      );
+      crown.position.y = 3.2;
+      crown.castShadow = true;
+      tGroup.add(crown);
+
+      tGroup.position.set(tx, 0, tz);
+      fallbackCityGroup.add(tGroup);
+    });
+
+    // Landasan Homepoint "H" (tetap tampil di atas fallback maupun map-v1.glb)
+    const homepadCanvas = document.createElement('canvas');
+    homepadCanvas.width = 512;
+    homepadCanvas.height = 512;
+    const hCtx = homepadCanvas.getContext('2d');
+    hCtx.fillStyle = '#0f172a';
+    hCtx.beginPath();
+    hCtx.arc(256, 256, 250, 0, Math.PI * 2);
+    hCtx.fill();
+    hCtx.strokeStyle = '#f97316';
+    hCtx.lineWidth = 28;
+    hCtx.beginPath();
+    hCtx.arc(256, 256, 224, 0, Math.PI * 2);
+    hCtx.stroke();
+    hCtx.strokeStyle = '#f8fafc';
+    hCtx.lineWidth = 8;
+    hCtx.setLineDash([24, 18]);
+    hCtx.beginPath();
+    hCtx.arc(256, 256, 178, 0, Math.PI * 2);
+    hCtx.stroke();
+    hCtx.setLineDash([]);
+    hCtx.fillStyle = '#f8fafc';
+    hCtx.font = '900 230px Inter, sans-serif';
+    hCtx.textAlign = 'center';
+    hCtx.textBaseline = 'middle';
+    hCtx.fillText('H', 256, 266);
+
+    const homepadTex = new THREE.CanvasTexture(homepadCanvas);
+    homepadTex.anisotropy = 4;
+    const homepadMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.15, 2.25, 0.08, 32),
+      [
+        new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.55 }),
+        new THREE.MeshStandardMaterial({ map: homepadTex, roughness: 0.65 }),
+        new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.9 })
+      ]
+    );
+    homepadMesh.position.set(0, 0.04, 0);
+    homepadMesh.receiveShadow = true;
+    scene.add(homepadMesh);
+
+    // 8 Ring Checkpoint bercahaya di jalur terbang
     const checkpoints = [];
-    function buildCheckpointRings() {
-      const ringDefs = [
-        { pos: [0, 5.5, -18], rotY: 0 },
-        { pos: [20, 8.0, -34], rotY: -0.65 },
-        { pos: [44, 11.5, -26], rotY: -1.35 },
-        { pos: [46, 9.5, 16], rotY: -2.4 },
-        { pos: [22, 13.0, 40], rotY: 2.9 },
-        { pos: [-16, 10.5, 38], rotY: 2.15 },
-        { pos: [-44, 8.0, 12], rotY: 1.45 },
-        { pos: [-26, 7.5, -16], rotY: 0.72 }
-      ];
+    const cpDefs = [
+      { x: 0, y: 5.5, z: -16, ry: 0 },
+      { x: 20, y: 7.5, z: -26, ry: -0.6 },
+      { x: 38, y: 9.0, z: -10, ry: -1.35 },
+      { x: 36, y: 7.0, z: 16, ry: -2.2 },
+      { x: 14, y: 8.5, z: 30, ry: 0.35 },
+      { x: -16, y: 6.5, z: 28, ry: -0.45 },
+      { x: -36, y: 8.5, z: 8, ry: 1.45 },
+      { x: -24, y: 6.5, z: -18, ry: 0.75 }
+    ];
+    cpDefs.forEach((def) => {
+      const group = new THREE.Group();
+      const basePos = new THREE.Vector3(def.x, def.y, def.z);
+      group.position.copy(basePos);
+      group.rotation.y = def.ry;
 
-      ringDefs.forEach((def, idx) => {
-        const group = new THREE.Group();
-        group.name = `CheckpointRing_${idx + 1}`;
-        group.position.set(def.pos[0], def.pos[1], def.pos[2]);
-        group.rotation.y = def.rotY;
-
-        const torusMat = new THREE.MeshStandardMaterial({
-          color: '#f97316',
-          emissive: '#f97316',
-          emissiveIntensity: 0.7,
-          roughness: 0.25,
-          metalness: 0.4
-        });
-        const torus = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.24, 12, 36), torusMat);
-        group.add(torus);
-
-        const innerRing = new THREE.Mesh(
-          new THREE.TorusGeometry(2.95, 0.06, 8, 32),
-          new THREE.MeshBasicMaterial({ color: '#22d3ee', transparent: true, opacity: 0.7 })
-        );
-        group.add(innerRing);
-
-        checkpointsGroup.add(group);
-        checkpoints.push({ group, torusMat, innerRing, passed: false, basePos: group.position.clone() });
+      const torusMat = new THREE.MeshStandardMaterial({
+        color: '#f97316',
+        emissive: '#f97316',
+        emissiveIntensity: 0.65,
+        roughness: 0.3,
+        metalness: 0.4
       });
-    }
-    buildCheckpointRings();
+      const outer = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.24, 12, 32), torusMat);
+      group.add(outer);
 
-    // Partikel ledakan kecil saat melewati checkpoint ring
+      const innerMat = new THREE.MeshBasicMaterial({ color: '#22d3ee', transparent: true, opacity: 0.8 });
+      const innerRing = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.06, 8, 24), innerMat);
+      group.add(innerRing);
+
+      scene.add(group);
+      checkpoints.push({ group, innerRing, torusMat, basePos, passed: false });
+    });
+
+    // Sistem partikel saat drone melewati checkpoint ring
+    const particlesGroup = new THREE.Group();
+    scene.add(particlesGroup);
     const activeParticles = [];
+    const burstGeo = new THREE.BoxGeometry(0.24, 0.24, 0.24);
+    const burstColors = ['#34d399', '#22d3ee', '#fbbf24', '#fb923c'];
+
     function spawnRingBurst(origin) {
-      const geo = new THREE.BoxGeometry(0.24, 0.24, 0.24);
-      const colors = ['#22d3ee', '#4ade80', '#facc15', '#fb923c'];
-      for (let i = 0; i < 18; i++) {
+      for (let i = 0; i < 20; i++) {
         const mat = new THREE.MeshBasicMaterial({
-          color: colors[i % colors.length],
+          color: burstColors[i % burstColors.length],
           transparent: true,
           opacity: 1
         });
-        const mesh = new THREE.Mesh(geo, mat);
+        const mesh = new THREE.Mesh(burstGeo, mat);
         mesh.position.copy(origin);
+        const vel = new THREE.Vector3(
+          (Math.random() - 0.5) * 14,
+          2 + Math.random() * 9,
+          (Math.random() - 0.5) * 14
+        );
         particlesGroup.add(mesh);
-        activeParticles.push({
-          mesh,
-          vel: new THREE.Vector3(
-            (Math.random() - 0.5) * 14,
-            (Math.random() - 0.2) * 12,
-            (Math.random() - 0.5) * 14
-          ),
-          life: 0.95
-        });
+        activeParticles.push({ mesh, vel, life: 0.75 + Math.random() * 0.45 });
       }
     }
-
-    // NPC 6 Mobil melaju di jalan raya loop (2 lajur berlawanan)
-    const npcCars = [];
-    function buildNpcCars() {
-      const colors = ['#ef4444', '#3b82f6', '#eab308', '#f8fafc', '#10b981', '#a855f7'];
-      const wheelGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.22, 12);
-      const wheelMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.9 });
-
-      for (let i = 0; i < 6; i++) {
-        const car = new THREE.Group();
-        car.name = `NpcCar_${i + 1}`;
-
-        const bodyMat = new THREE.MeshStandardMaterial({ color: colors[i], roughness: 0.35, metalness: 0.4 });
-        const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.72, 4.1), bodyMat);
-        body.position.y = 0.58;
-        body.castShadow = true;
-        car.add(body);
-
-        const cabin = new THREE.Mesh(
-          new THREE.BoxGeometry(1.62, 0.62, 2.2),
-          new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.2, metalness: 0.6 })
-        );
-        cabin.position.set(0, 1.15, -0.15);
-        car.add(cabin);
-
-        // Lampu depan & belakang
-        const headMat = new THREE.MeshBasicMaterial({ color: '#fef9c3' });
-        const tailMat = new THREE.MeshBasicMaterial({ color: '#ef4444' });
-        [-0.65, 0.65].forEach((ox) => {
-          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.08), headMat);
-          hl.position.set(ox, 0.62, 2.06);
-          car.add(hl);
-          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.16, 0.08), tailMat);
-          tl.position.set(ox, 0.62, -2.06);
-          car.add(tl);
-        });
-
-        // 4 roda
-        [[-0.95, 1.25], [0.95, 1.25], [-0.95, -1.25], [0.95, -1.25]].forEach(([wx, wz]) => {
-          const w = new THREE.Mesh(wheelGeo, wheelMat);
-          w.rotation.z = Math.PI / 2;
-          w.position.set(wx, 0.32, wz);
-          car.add(w);
-        });
-
-        const dir = i % 2 === 0 ? 1 : -1;
-        const laneOffset = dir === 1 ? -2.9 : 2.9;
-        npcCarsGroup.add(car);
-        npcCars.push({
-          mesh: car,
-          angle: (i / 6) * Math.PI * 2,
-          speed: (0.24 + (i % 3) * 0.05) * dir,
-          laneOffset
-        });
-      }
-    }
-    buildNpcCars();
-
-    // NPC 2 Drone Patroli bergerak di udara
-    const npcDrones = [];
-    function buildNpcDrones() {
-      const patrolConfigs = [
-        { cx: -22, cy: 17, cz: -14, rx: 18, rz: 14, speed: 0.55, color: '#06b6d4' },
-        { cx: 24, cy: 21, cz: 16, rx: 20, rz: 16, speed: -0.46, color: '#f59e0b' }
-      ];
-
-      patrolConfigs.forEach((cfg, idx) => {
-        const d = new THREE.Group();
-        d.name = `NpcPatrolDrone_${idx + 1}`;
-
-        const hull = new THREE.Mesh(
-          new THREE.BoxGeometry(0.65, 0.22, 0.85),
-          new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.4, metalness: 0.5 })
-        );
-        d.add(hull);
-
-        const strobeMat = new THREE.MeshBasicMaterial({ color: cfg.color });
-        const strobe = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), strobeMat);
-        strobe.position.set(0, 0.2, 0);
-        d.add(strobe);
-
-        const armMat = new THREE.MeshStandardMaterial({ color: '#475569' });
-        const propMat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.65 });
-        const props = [];
-        [[-0.55, -0.55], [0.55, -0.55], [-0.55, 0.55], [0.55, 0.55]].forEach(([px, pz]) => {
-          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.78, 6), armMat);
-          arm.rotation.x = Math.PI / 2;
-          arm.rotation.z = px * pz > 0 ? Math.PI / 4 : -Math.PI / 4;
-          arm.position.set(px * 0.5, 0, pz * 0.5);
-          d.add(arm);
-
-          const prop = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.025, 0.08), propMat);
-          prop.position.set(px, 0.14, pz);
-          d.add(prop);
-          props.push(prop);
-        });
-
-        npcDronesGroup.add(d);
-        npcDrones.push({ mesh: d, props, strobe, cfg, phase: idx * Math.PI });
-      });
-    }
-    buildNpcDrones();
 
     /* =====================================================================
-       7. MODEL 3D DRONE PEMAIN (FALLBACK INSTAN NEO & MAVIC) + GIMBAL + LED
+       6. NPC BERGERAK: 6 MOBIL DI JALAN RAYA & 2 DRONE PATROLI DI UDARA
+       ===================================================================== */
+    const npcCars = [];
+    const carPalette = ['#ef4444', '#3b82f6', '#eab308', '#f8fafc', '#10b981', '#a855f7'];
+    const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.26, 10);
+    wheelGeo.rotateZ(Math.PI / 2);
+    const wheelMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.9 });
+    const glassMat = new THREE.MeshStandardMaterial({ color: '#0ea5e9', roughness: 0.15, metalness: 0.8 });
+
+    for (let i = 0; i < 6; i++) {
+      const car = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(1.9, 0.75, 4.1),
+        new THREE.MeshStandardMaterial({ color: carPalette[i % carPalette.length], roughness: 0.35, metalness: 0.5 })
+      );
+      body.position.y = 0.65;
+      body.castShadow = true;
+      car.add(body);
+
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.62, 2.0), glassMat);
+      cabin.position.set(0, 1.28, -0.2);
+      cabin.castShadow = true;
+      car.add(cabin);
+
+      const wheelOffsets = [[-0.95, 0.36, 1.22], [0.95, 0.36, 1.22], [-0.95, 0.36, -1.22], [0.95, 0.36, -1.22]];
+      wheelOffsets.forEach(([wx, wy, wz]) => {
+        const w = new THREE.Mesh(wheelGeo, wheelMat);
+        w.position.set(wx, wy, wz);
+        car.add(w);
+      });
+
+      // Lampu depan & belakang
+      const headMat = new THREE.MeshBasicMaterial({ color: '#fef9c3' });
+      const tailMat = new THREE.MeshBasicMaterial({ color: '#ef4444' });
+      const hl1 = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.16, 0.08), headMat);
+      hl1.position.set(-0.6, 0.68, 2.06);
+      const hl2 = hl1.clone();
+      hl2.position.x = 0.6;
+      const tl1 = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.16, 0.08), tailMat);
+      tl1.position.set(-0.6, 0.68, -2.06);
+      const tl2 = tl1.clone();
+      tl2.position.x = 0.6;
+      car.add(hl1, hl2, tl1, tl2);
+
+      scene.add(car);
+      const dir = i % 2 === 0 ? 1 : -1;
+      npcCars.push({
+        mesh: car,
+        angle: (i / 6) * Math.PI * 2,
+        speed: dir * (0.18 + (i % 3) * 0.035),
+        laneOffset: dir > 0 ? 2.9 : -2.9
+      });
+    }
+
+    const npcDrones = [];
+    const patrolConfigs = [
+      { cx: 18, cy: 14, cz: -14, rx: 14, rz: 10, speed: 0.55 },
+      { cx: -20, cy: 16.5, cz: 14, rx: 16, rz: 12, speed: -0.45 }
+    ];
+    patrolConfigs.forEach((cfg, idx) => {
+      const group = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: idx === 0 ? '#0ea5e9' : '#f43f5e',
+        roughness: 0.35,
+        metalness: 0.55
+      });
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.28, 1.35), bodyMat);
+      group.add(body);
+
+      const props = [];
+      const armPos = [[-0.75, 0.1, -0.75], [0.75, 0.1, -0.75], [-0.75, 0.1, 0.75], [0.75, 0.1, 0.75]];
+      armPos.forEach(([ax, ay, az]) => {
+        const arm = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 0.1, 0.9),
+          new THREE.MeshStandardMaterial({ color: '#1e293b' })
+        );
+        arm.position.set(ax * 0.55, 0.02, az * 0.55);
+        arm.lookAt(0, 0.02, 0);
+        group.add(arm);
+
+        const rotor = new THREE.Mesh(
+          new THREE.BoxGeometry(0.68, 0.03, 0.09),
+          new THREE.MeshBasicMaterial({ color: '#e2e8f0' })
+        );
+        rotor.position.set(ax, ay + 0.08, az);
+        group.add(rotor);
+        props.push(rotor);
+      });
+
+      const strobe = new THREE.Mesh(
+        new THREE.SphereGeometry(0.14, 8, 8),
+        new THREE.MeshBasicMaterial({ color: '#facc15' })
+      );
+      strobe.position.set(0, -0.22, 0);
+      group.add(strobe);
+
+      scene.add(group);
+      npcDrones.push({ mesh: group, cfg, phase: idx * Math.PI, props, strobe });
+    });
+
+    /* =====================================================================
+       7. MODEL DRONE PEMAIN (FALLBACK INSTAN + SLOT .GLB)
        ===================================================================== */
     const droneRoot = new THREE.Group();
-    droneRoot.name = 'PlayerDroneRoot';
     droneRoot.position.copy(state.pos);
     scene.add(droneRoot);
 
     const droneTiltGroup = new THREE.Group();
     droneRoot.add(droneTiltGroup);
 
+    // Pivot gimbal stabil di bawah droneRoot (-90° s/d +20°)
+    const gimbalPivot = new THREE.Group();
+    gimbalPivot.position.set(0, 0.26, -0.46);
+    droneRoot.add(gimbalPivot);
+    gimbalPivot.add(droneCam);
+
+    const droneLedMat = new THREE.MeshBasicMaterial({ color: '#f59e0b' });
     const neoModelSlot = new THREE.Group();
     const mavicModelSlot = new THREE.Group();
     droneTiltGroup.add(neoModelSlot);
     droneTiltGroup.add(mavicModelSlot);
 
-    // Pivot gimbal kamera onboard (mengikuti Slider Gimbal Tilt -90 s/d +20 derajat)
-    const gimbalPivot = new THREE.Group();
-    gimbalPivot.position.set(0, -0.02, -0.34);
-    droneTiltGroup.add(gimbalPivot);
-    gimbalPivot.add(droneCam);
-
-    // LED Status Pairing pada bodi drone (berkedip kuning -> hijau solid)
-    const droneLedMat = new THREE.MeshBasicMaterial({ color: '#f59e0b' });
-    const droneLedMesh = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), droneLedMat);
-    droneLedMesh.position.set(0, 0.16, 0.28);
-    droneTiltGroup.add(droneLedMesh);
-
     const neoProps = [];
     const mavicProps = [];
 
-    function buildFallbackNeo() {
+    function createFallbackNeo() {
       const g = new THREE.Group();
-      const bodyMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.35, metalness: 0.2 });
-      const darkMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.5 });
-      const accentMat = new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.4 });
-      const propMat = new THREE.MeshBasicMaterial({ color: '#334155' });
+      const bodyMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.45, metalness: 0.25 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.55, metalness: 0.35 });
+      const propMat = new THREE.MeshBasicMaterial({ color: '#f97316' });
 
-      // Badan kompak cinewhoop DJI Neo
-      const body = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.46), bodyMat);
-      body.position.y = 0.09;
-      body.castShadow = true;
-      g.add(body);
+      const core = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.52), bodyMat);
+      core.position.y = 0.14;
+      core.castShadow = true;
+      g.add(core);
 
-      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.025, 0.26), accentMat);
-      stripe.position.set(0, 0.15, 0);
-      g.add(stripe);
+      const camPod = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 0.16), darkMat);
+      camPod.position.set(0, 0.14, -0.28);
+      g.add(camPod);
 
-      // Rumah kamera depan
-      const camHousing = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 0.14), darkMat);
-      camHousing.position.set(0, 0.07, -0.26);
-      g.add(camHousing);
+      const led = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), droneLedMat);
+      led.position.set(0, 0.19, 0.26);
+      g.add(led);
 
-      const lens = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.04, 0.04, 0.05, 12),
-        new THREE.MeshStandardMaterial({ color: '#0ea5e9', metalness: 0.9, roughness: 0.1 })
-      );
-      lens.rotation.x = Math.PI / 2;
-      lens.position.set(0, 0.07, -0.33);
-      g.add(lens);
-
-      // 4 Pelindung baling-baling (propeller guard khas Neo)
-      const ductPositions = [[-0.24, -0.22], [0.24, -0.22], [-0.24, 0.22], [0.24, 0.22]];
-      ductPositions.forEach(([x, z]) => {
-        const guard = new THREE.Mesh(new THREE.TorusGeometry(0.175, 0.022, 10, 24), bodyMat);
+      const ducts = [[-0.27, -0.25], [0.27, -0.25], [-0.27, 0.25], [0.27, 0.25]];
+      ducts.forEach(([dx, dz]) => {
+        const guard = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.025, 8, 20), bodyMat);
         guard.rotation.x = Math.PI / 2;
-        guard.position.set(x, 0.09, z);
+        guard.position.set(dx, 0.14, dz);
         guard.castShadow = true;
         g.add(guard);
 
-        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.06, 10), darkMat);
-        motor.position.set(x, 0.09, z);
+        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.08, 10), darkMat);
+        motor.position.set(dx, 0.13, dz);
         g.add(motor);
 
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.012, 0.042), propMat);
-        blade.position.set(x, 0.125, z);
-        g.add(blade);
-        neoProps.push(blade);
+        const prop = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.015, 0.045), propMat);
+        prop.position.set(dx, 0.18, dz);
+        g.add(prop);
+        neoProps.push(prop);
       });
-
       return g;
     }
 
-    function buildFallbackMavic() {
+    function createFallbackMavic() {
       const g = new THREE.Group();
-      const grayMat = new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.35, metalness: 0.35 });
-      const darkMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.45, metalness: 0.4 });
-      const propMat = new THREE.MeshBasicMaterial({ color: '#1e293b' });
+      const slateMat = new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.42, metalness: 0.45 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.55, metalness: 0.5 });
+      const propMat = new THREE.MeshBasicMaterial({ color: '#38bdf8' });
 
-      // Badan aerodinamis DJI Mavic
-      const hull = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.68), grayMat);
-      hull.position.y = 0.14;
-      hull.castShadow = true;
-      g.add(hull);
+      const core = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.18, 0.72), slateMat);
+      core.position.y = 0.2;
+      core.castShadow = true;
+      g.add(core);
 
-      const canopy = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.06, 0.45), darkMat);
-      canopy.position.set(0, 0.22, 0.02);
-      g.add(canopy);
+      const camPod = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), darkMat);
+      camPod.position.set(0, 0.14, -0.38);
+      g.add(camPod);
 
-      // Kamera Hasselblad di depan bawah
-      const gimbal = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.13, 0.16), darkMat);
-      gimbal.position.set(0, 0.08, -0.35);
-      g.add(gimbal);
+      const led = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), droneLedMat);
+      led.position.set(0, 0.26, 0.36);
+      g.add(led);
 
-      const armPositions = [[-0.50, -0.34], [0.50, -0.34], [-0.46, 0.36], [0.46, 0.36]];
-      armPositions.forEach(([ax, az]) => {
-        const dx = ax;
-        const dz = az * 0.72;
-        const len = Math.hypot(dx, dz);
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.045, len), grayMat);
-        arm.position.set(dx * 0.5, 0.15, az * 0.5);
-        arm.lookAt(ax, 0.15, az);
+      const motors = [[-0.56, -0.44], [0.56, -0.44], [-0.54, 0.42], [0.54, 0.42]];
+      motors.forEach(([mx, mz]) => {
+        const armLen = Math.hypot(mx, mz);
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.06, armLen), slateMat);
+        arm.position.set(mx * 0.5, 0.21, mz * 0.5);
+        arm.lookAt(0, 0.21, 0);
         arm.castShadow = true;
         g.add(arm);
 
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.015, 0.18, 8), darkMat);
-        leg.position.set(ax * 0.88, 0.09, az * 0.88);
-        g.add(leg);
-
-        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.07, 12), darkMat);
-        motor.position.set(ax, 0.185, az);
+        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.1, 10), darkMat);
+        motor.position.set(mx, 0.23, mz);
         g.add(motor);
 
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.012, 0.048), propMat);
-        blade.position.set(ax, 0.23, az);
-        g.add(blade);
-        mavicProps.push(blade);
+        const prop = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.016, 0.055), propMat);
+        prop.position.set(mx, 0.29, mz);
+        g.add(prop);
+        mavicProps.push(prop);
       });
-
       return g;
     }
 
-    neoModelSlot.add(buildFallbackNeo());
-    mavicModelSlot.add(buildFallbackMavic());
-    mavicModelSlot.visible = false;
+    neoModelSlot.add(createFallbackNeo());
+    mavicModelSlot.add(createFallbackMavic());
 
     function applySelectedDroneVisibility() {
-      neoModelSlot.visible = state.selectedDrone === 'neo';
-      mavicModelSlot.visible = state.selectedDrone === 'mavic';
-      dom.bmDroneName.textContent = DRONE_SPECS[state.selectedDrone].name;
+      const isNeo = state.selectedDrone === 'neo';
+      neoModelSlot.visible = isNeo;
+      mavicModelSlot.visible = !isNeo;
     }
 
     /* =====================================================================
-       8. KOKPIT REMOTE 3D (LIVE CAMERA SCREEN + 2 STIK 3D) & GOGGLES 3D
+       8. KOKPIT REMOTE CONTROLLER 3D (LAYAR LIVE FEED & 2 STIK 3D)
        ===================================================================== */
     const cockpitGroup = new THREE.Group();
-    cockpitGroup.name = 'RemoteCockpitGroup';
     cockpitGroup.visible = false;
     camera.add(cockpitGroup);
 
     const remoteBodySlot = new THREE.Group();
     cockpitGroup.add(remoteBodySlot);
 
-    // Pivot 2 stik 3D yang miring mengikuti Dual Virtual Joystick
-    const leftStickPivot = new THREE.Group();
-    const rightStickPivot = new THREE.Group();
-    cockpitGroup.add(leftStickPivot);
-    cockpitGroup.add(rightStickPivot);
+    const gogglesModelSlot = new THREE.Group();
+    gogglesModelSlot.visible = false;
+    cockpitGroup.add(gogglesModelSlot);
 
-    // Layar kecil live camera feed drone pada remote (WebGLRenderTarget)
-    const remoteScreenMat = new THREE.MeshBasicMaterial({
-      color: '#0f172a',
-      toneMapped: false
-    });
-    const remoteScreenMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.255), remoteScreenMat);
-    remoteScreenMesh.position.set(0, 0.055, 0.04);
+    function createFallbackRemote() {
+      const g = new THREE.Group();
+      const shellMat = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.45, metalness: 0.35 });
+      const gripMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.72, metalness: 0.15 });
+
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.42, 0.14), shellMat);
+      g.add(body);
+
+      const leftGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.095, 0.36, 12), gripMat);
+      leftGrip.position.set(-0.37, -0.05, 0.01);
+      leftGrip.rotation.z = 0.22;
+      g.add(leftGrip);
+
+      const rightGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.095, 0.36, 12), gripMat);
+      rightGrip.position.set(0.37, -0.05, 0.01);
+      rightGrip.rotation.z = -0.22;
+      g.add(rightGrip);
+
+      const ant1 = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.018, 0.2, 8), gripMat);
+      ant1.position.set(-0.18, 0.28, -0.02);
+      const ant2 = ant1.clone();
+      ant2.position.x = 0.18;
+      g.add(ant1, ant2);
+
+      const bezel = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.265, 0.02), gripMat);
+      bezel.position.set(0, 0.065, 0.075);
+      g.add(bezel);
+
+      return g;
+    }
+
+    remoteBodySlot.add(createFallbackRemote());
+
+    // Layar live kamera drone (WebGLRenderTarget) pada remote 3D
+    const remoteScreenMat = new THREE.MeshBasicMaterial({ color: '#0f172a' });
+    const remoteScreenMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.236), remoteScreenMat);
+    remoteScreenMesh.position.set(0, 0.065, 0.09);
     cockpitGroup.add(remoteScreenMesh);
 
+    // Indikator LED status pairing pada remote
     const remoteScreenLedMat = new THREE.MeshBasicMaterial({ color: '#f59e0b' });
-    const remoteLed = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 8), remoteScreenLedMat);
-    remoteLed.position.set(0, -0.105, 0.05);
+    const remoteLed = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 10), remoteScreenLedMat);
+    remoteLed.position.set(0, -0.11, 0.10);
     cockpitGroup.add(remoteLed);
 
-    function buildFallbackRemote() {
-      const g = new THREE.Group();
-      const shellMat = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.45, metalness: 0.25 });
-      const gripMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.72 });
-      const bezelMat = new THREE.MeshStandardMaterial({ color: '#020617', roughness: 0.25 });
+    // Dua stik 3D yang miring mengikuti Dual Virtual Joystick
+    function createStickPivot(xPos) {
+      const pivot = new THREE.Group();
+      pivot.position.set(xPos, -0.12, 0.09);
 
-      // Badan utama Remote RC
-      const mainBody = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.34, 0.07), shellMat);
-      mainBody.position.set(0, -0.05, 0);
-      g.add(mainBody);
+      const base = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.05, 0.055, 0.014, 14),
+        new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.6 })
+      );
+      base.rotation.x = Math.PI / 2;
+      pivot.add(base);
 
-      // Grip ergonomis kiri & kanan
-      [-0.39, 0.39].forEach((gx) => {
-        const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.075, 0.30, 12), gripMat);
-        grip.rotation.z = gx < 0 ? 0.16 : -0.16;
-        grip.position.set(gx, -0.08, -0.01);
-        g.add(grip);
-      });
-
-      // Dudukan HP / layar di atas
-      const phoneFrame = new THREE.Mesh(new THREE.BoxGeometry(0.495, 0.285, 0.028), bezelMat);
-      phoneFrame.position.set(0, 0.055, 0.022);
-      g.add(phoneFrame);
-
-      // Ring gimbal stik 3D kiri & kanan
-      [-0.22, 0.22].forEach((sx) => {
-        const ring = new THREE.Mesh(new THREE.RingGeometry(0.042, 0.056, 20), bezelMat);
-        ring.position.set(sx, -0.135, 0.038);
-        g.add(ring);
-      });
-
-      return g;
-    }
-
-    function buildThumbStick(targetPivot, posX) {
-      targetPivot.position.set(posX, -0.135, 0.038);
-      const shaftMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.8, roughness: 0.2 });
-      const capMat = new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.35, metalness: 0.2 });
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.075, 10), shaftMat);
+      const shaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.011, 0.014, 0.085, 10),
+        new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.8, roughness: 0.25 })
+      );
       shaft.rotation.x = Math.PI / 2;
-      shaft.position.z = 0.038;
-      targetPivot.add(shaft);
+      shaft.position.z = 0.045;
+      pivot.add(shaft);
 
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.026, 0.02, 16), capMat);
+      const cap = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.024, 0.018, 0.02, 12),
+        new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.4 })
+      );
       cap.rotation.x = Math.PI / 2;
-      cap.position.z = 0.076;
-      targetPivot.add(cap);
+      cap.position.z = 0.085;
+      pivot.add(cap);
+
+      cockpitGroup.add(pivot);
+      return pivot;
     }
 
-    remoteBodySlot.add(buildFallbackRemote());
-    buildThumbStick(leftStickPivot, -0.22);
-    buildThumbStick(rightStickPivot, 0.22);
+    const leftStickPivot = createStickPivot(-0.20);
+    const rightStickPivot = createStickPivot(0.20);
 
-    // Posisi kokpit remote tepat di bawah pandangan kamera 3rd-person
-    cockpitGroup.position.set(0, -0.43, -0.92);
-    cockpitGroup.rotation.x = -0.34;
-    cockpitGroup.scale.setScalar(0.86);
-
-    // Slot model goggles-v1.glb (dipasang kecil di atas kepala saat mode FPV & untuk validasi loading)
-    const gogglesModelSlot = new THREE.Group();
-    gogglesModelSlot.name = 'GogglesModelSlot';
-    gogglesModelSlot.visible = false;
-    gogglesModelSlot.position.set(0, 0.28, -0.45);
-    camera.add(gogglesModelSlot);
-
-    function buildFallbackGoggles() {
-      const g = new THREE.Group();
-      const shell = new THREE.Mesh(
-        new THREE.BoxGeometry(0.42, 0.17, 0.18),
-        new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.4, metalness: 0.3 })
-      );
-      g.add(shell);
-      const visor = new THREE.Mesh(
-        new THREE.BoxGeometry(0.39, 0.12, 0.03),
-        new THREE.MeshStandardMaterial({ color: '#020617', roughness: 0.1, metalness: 0.9 })
-      );
-      visor.position.z = 0.085;
-      g.add(visor);
-      return g;
+    function updateCockpitLayout() {
+      const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      if (aspect < 0.85) {
+        // Mode HP portrait: perkecil sedikit agar muat rapi di antara dua joystick
+        cockpitGroup.scale.setScalar(0.68);
+        cockpitGroup.position.set(0, -0.44, -1.05);
+        cockpitGroup.rotation.set(-0.36, 0, 0);
+      } else if (window.innerHeight < 520) {
+        // Mode HP landscape pendek
+        cockpitGroup.scale.setScalar(0.76);
+        cockpitGroup.position.set(0, -0.46, -1.12);
+        cockpitGroup.rotation.set(-0.34, 0, 0);
+      } else {
+        // Mode desktop / tablet
+        cockpitGroup.scale.setScalar(0.95);
+        cockpitGroup.position.set(0, -0.50, -1.18);
+        cockpitGroup.rotation.set(-0.34, 0, 0);
+      }
     }
-    gogglesModelSlot.add(buildFallbackGoggles());
+    updateCockpitLayout();
 
     /* =====================================================================
-       9. PEMUATAN PARALEL GLTFLoader.load() + ON-DEMAND MAVIC & GOGGLES
+       9. DRACOLOADER + GLTFLOADER (PEMUATAN PARALEL & ON-DEMAND)
        ===================================================================== */
     const dracoLoader = new DRACOLoader();
-    // Path resmi folder decoder Draco di gstatic.com agar draco_wasm_wrapper.js & .wasm terunduh tepat
     dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
 
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
-
-    // 3 file aktif dimuat paralel saat awal; mavic & goggles hanya on-demand
-    const INITIAL_GLB_KEYS = ['neo', 'remote', 'map'];
-    const ALL_GLB_KEYS = ['neo', 'remote', 'map', 'mavic', 'goggles'];
-    const GLB_FILE_LABELS = {
-      neo: 'Neo-v1.glb',
-      remote: 'remote-v1.glb',
-      map: 'map-v1.glb',
-      mavic: 'mavic-v1.glb',
-      goggles: 'goggles-v1.glb'
-    };
-    const GLB_SHORT_LABELS = {
-      neo: 'Neo',
-      remote: 'Remote',
-      map: 'Map',
-      mavic: 'Mavic',
-      goggles: 'Goggles'
-    };
-
-    let hudLoaderHideTimer = null;
-    let externalMapRoot = null;
-
-    function normalizeModelScale(object3d, targetSize) {
-      object3d.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(object3d);
-      if (box.isEmpty()) return;
-      const size = new THREE.Vector3();
-      const center = new THREE.Vector3();
-      box.getSize(size);
-      box.getCenter(center);
-      const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = targetSize / maxDim;
-      object3d.scale.setScalar(scale);
-      object3d.position.sub(center.multiplyScalar(scale));
-      object3d.updateMatrixWorld(true);
-    }
-
-    function collectPropellers(object3d, targetArray) {
-      object3d.traverse((child) => {
-        if (/prop|rotor|blade|fan/i.test(child.name || '')) {
-          targetArray.push(child);
-        }
-      });
-    }
 
     function formatBytes(bytes) {
       if (!bytes || bytes <= 0) return '0 KB';
@@ -1943,184 +1782,182 @@
       return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
     }
 
-    // Raycast grid 5x5 di area tengah map-v1.glb untuk menentukan ketinggian tanah dominan
-    function findMapGroundElevation(mapRoot, centeredBox) {
-      mapRoot.updateMatrixWorld(true);
-      const raycaster = new THREE.Raycaster();
-      const down = new THREE.Vector3(0, -1, 0);
-      const rayStartY = centeredBox.max.y + 50;
-
-      const meshes = [];
-      mapRoot.traverse((child) => {
-        if (child.isMesh) meshes.push(child);
-      });
-      if (meshes.length === 0) return centeredBox.min.y;
-
-      const size = new THREE.Vector3();
-      centeredBox.getSize(size);
-      const spanX = Math.max(8, size.x * 0.3);
-      const spanZ = Math.max(8, size.z * 0.3);
-      const sampleHits = [];
-
-      for (let ix = -2; ix <= 2; ix++) {
-        for (let iz = -2; iz <= 2; iz++) {
-          const px = (ix / 2) * spanX;
-          const pz = (iz / 2) * spanZ;
-          raycaster.set(new THREE.Vector3(px, rayStartY, pz), down);
-          const hits = raycaster.intersectObjects(meshes, false);
-          if (hits.length > 0) sampleHits.push(hits[0].point.y);
-        }
-      }
-
-      raycaster.set(new THREE.Vector3(0, rayStartY, 0), down);
-      const centerHits = raycaster.intersectObjects(meshes, false);
-
-      if (sampleHits.length === 0 && centerHits.length === 0) {
-        return centeredBox.min.y;
-      }
-
-      sampleHits.sort((a, b) => a - b);
-      const p20Idx = Math.max(0, Math.floor(sampleHits.length * 0.2));
-      const groundEstimate = sampleHits.length > 0 ? sampleHits[p20Idx] : centeredBox.min.y;
-
-      if (centerHits.length > 0) {
-        let bestCenterY = centerHits[0].point.y;
-        let bestDiff = Math.abs(bestCenterY - groundEstimate);
-        for (let i = 1; i < centerHits.length; i++) {
-          const y = centerHits[i].point.y;
-          const diff = Math.abs(y - groundEstimate);
-          if (diff < bestDiff) {
-            bestDiff = diff;
-            bestCenterY = y;
-          }
-        }
-        if (bestDiff <= 8) return bestCenterY;
-      }
-
-      return groundEstimate;
+    // Format progres dalam MB saat server tidak mengirim header Content-Length (xhr.total === 0)
+    function formatDownloadProgressMB(bytes) {
+      if (!bytes || bytes <= 0) return 'Memuat...';
+      const mb = bytes / (1024 * 1024);
+      if (mb < 1) return `${Math.max(0.01, mb).toFixed(2)} MB...`;
+      return `${mb.toFixed(1)} MB...`;
     }
 
-    // Pasang map-v1.glb, atur skala & elevasi pas di bawah Homepoint "H", lalu sembunyikan kota cadangan
-    function applyExternalMapModel(rawMapScene) {
-      const wrapper = new THREE.Group();
-      wrapper.name = 'ExternalMapRoot';
-      wrapper.add(rawMapScene);
-      wrapper.updateMatrixWorld(true);
+    // Raycast grid 5x5 di area tengah map-v1.glb untuk menentukan ketinggian tanah dominan
+    function sampleMapGroundY(mapObj) {
+      mapObj.updateMatrixWorld(true);
+      const raycaster = new THREE.Raycaster();
+      const hitsY = [];
+      const offsets = [-20, -10, 0, 10, 20];
+      const down = new THREE.Vector3(0, -1, 0);
 
-      const rawBox = new THREE.Box3().setFromObject(wrapper);
-      if (rawBox.isEmpty()) {
-        throw new Error('File map-v1.glb tidak berisi geometri mesh 3D.');
-      }
-
-      const rawSize = new THREE.Vector3();
-      rawBox.getSize(rawSize);
-      const horizSpan = Math.max(rawSize.x, rawSize.z) || 1;
-
-      let scale = 1;
-      if (horizSpan < 200 || horizSpan > 420) {
-        scale = 260 / horizSpan;
-      }
-      wrapper.scale.multiplyScalar(scale);
-      wrapper.updateMatrixWorld(true);
-
-      const scaledBox = new THREE.Box3().setFromObject(wrapper);
-      const scaledCenter = new THREE.Vector3();
-      scaledBox.getCenter(scaledCenter);
-      wrapper.position.x -= scaledCenter.x;
-      wrapper.position.z -= scaledCenter.z;
-      wrapper.updateMatrixWorld(true);
-
-      const centeredBox = new THREE.Box3().setFromObject(wrapper);
-      const detectedGroundY = findMapGroundElevation(wrapper, centeredBox);
-      wrapper.position.y += (-0.03) - detectedGroundY;
-      wrapper.updateMatrixWorld(true);
-
-      wrapper.traverse((child) => {
-        if (child.isMesh) {
-          child.receiveShadow = true;
-          child.castShadow = true;
-          if (child.material) {
-            const mats = Array.isArray(child.material) ? child.material : [child.material];
-            mats.forEach((m) => {
-              if (m && m.map) m.map.anisotropy = 4;
-            });
+      for (const ox of offsets) {
+        for (const oz of offsets) {
+          raycaster.set(new THREE.Vector3(ox, 500, oz), down);
+          const hits = raycaster.intersectObject(mapObj, true);
+          if (hits.length > 0) {
+            hitsY.push(hits[0].point.y);
           }
+        }
+      }
+      if (hitsY.length === 0) {
+        const box = new THREE.Box3().setFromObject(mapObj);
+        return isFinite(box.min.y) ? box.min.y : 0;
+      }
+      hitsY.sort((a, b) => a - b);
+      return hitsY[Math.floor(hitsY.length / 2)];
+    }
+
+    function normalizeModelScale(model, targetSize) {
+      model.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(model);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+
+      const maxDim = Math.max(size.x, size.y, size.z);
+      if (maxDim > 0 && isFinite(maxDim)) {
+        const scale = targetSize / maxDim;
+        model.scale.setScalar(scale);
+        model.position.set(
+          -center.x * scale,
+          -center.y * scale,
+          -center.z * scale
+        );
+      }
+      return model;
+    }
+
+    function collectPropellers(model, targetArr) {
+      model.traverse((child) => {
+        if (!child.name) return;
+        const name = child.name.toLowerCase();
+        if (/(prop|blade|rotor)/.test(name) && !/(guard|shield|cage|arm|cover)/.test(name)) {
+          targetArr.push(child);
+        }
+      });
+    }
+
+    function applyExternalMapModel(model) {
+      model.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(model);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+
+      const horizSpan = Math.max(size.x, size.z);
+      if (horizSpan > 0 && isFinite(horizSpan)) {
+        const targetSpan = 260;
+        const scale = targetSpan / horizSpan;
+        model.scale.setScalar(scale);
+        model.position.set(-center.x * scale, 0, -center.z * scale);
+      }
+
+      const groundY = sampleMapGroundY(model);
+      model.position.y -= groundY;
+
+      model.traverse((c) => {
+        if (c.isMesh) {
+          c.receiveShadow = true;
         }
       });
 
-      if (externalMapRoot && externalMapRoot.parent) {
-        externalMapRoot.parent.remove(externalMapRoot);
-      }
-      externalMapRoot = wrapper;
-      scene.add(externalMapRoot);
-
-      // Hanya sembunyikan kota bawaan cadangan; Homepoint "H", checkpoint & NPC tetap aktif
+      externalMapSlot.clear();
+      externalMapSlot.add(model);
       fallbackCityGroup.visible = false;
     }
 
-    // Penerjemah pesan error spesifik dari GLTFLoader / Fetch / DRACOLoader
+    // Resolusi URL .glb secara aman (deteksi sandbox blob:/data:/about: agar FileLoader tidak melempar TypeError)
+    function resolveGlbUrl(url) {
+      if (/^(https?:|blob:|data:)/i.test(url)) {
+        return { url, isSandboxRelative: false };
+      }
+      const proto = window.location.protocol;
+      if (proto === 'blob:' || proto === 'data:' || proto === 'about:') {
+        return { url: null, isSandboxRelative: true };
+      }
+      try {
+        return { url: new URL(url, window.location.href).href, isSandboxRelative: false };
+      } catch (err) {
+        return { url: null, isSandboxRelative: true };
+      }
+    }
+
     function formatGlbErrorDetails(err) {
-      const rawMsg = err && typeof err === 'object'
-        ? (err.message || '')
-        : (typeof err === 'string' ? err : '');
-      const status = (err && err.response && typeof err.response.status === 'number')
-        ? err.response.status
-        : (err && typeof err.status === 'number'
-          ? err.status
-          : (err && err.target && typeof err.target.status === 'number' ? err.target.status : null));
+      const isFileProto = window.location.protocol === 'file:';
+      const isSandboxProto = ['blob:', 'data:', 'about:'].includes(window.location.protocol);
+      const msg = (err && (err.message || (err.target && err.target.statusText))) ? String(err.message || err.target.statusText) : '';
+      const status = (err && err.target && typeof err.target.status === 'number') ? err.target.status : 0;
 
-      let shortReason = 'Error';
-      let reason = rawMsg || 'Gagal mengunduh atau membaca file .glb.';
-
-      if (status === 404 || /\b404\b|not found/i.test(rawMsg)) {
-        shortReason = 'HTTP 404';
-        reason = 'HTTP 404 — File tidak ditemukan (cek nama & huruf besar/kecil).';
-      } else if (status === 403 || /\b403\b|forbidden/i.test(rawMsg)) {
-        shortReason = 'HTTP 403';
-        reason = 'HTTP 403 — Akses ke file ditolak oleh server.';
-      } else if (status !== null && status >= 500) {
-        shortReason = `HTTP ${status}`;
-        reason = `HTTP ${status} — Terjadi error di server saat mengirim file.`;
-      } else if (status === 0 || /failed to fetch|networkerror|load failed/i.test(rawMsg)) {
-        if (window.location.protocol === 'file:') {
-          shortReason = 'file://';
-          reason = 'Browser memblokir pembacaan file dari protokol file:// (CORS). Jalankan lewat HTTP server lokal.';
-        } else {
-          shortReason = 'Fetch/CORS';
-          reason = rawMsg
-            ? `Koneksi/CORS gagal (${rawMsg}). Pastikan file tersedia & server mendukung akses.`
-            : 'Koneksi ditolak atau diblokir CORS saat mengunduh file.';
-        }
-      } else if (/draco|wasm|decoder/i.test(rawMsg)) {
-        shortReason = 'Draco Err';
-        reason = `Gagal dekompresi Draco (${rawMsg}). Cek koneksi ke decoder gstatic.com.`;
-      } else if (/unexpected token|magic|json|invalid typed array|gltf|parse/i.test(rawMsg)) {
-        shortReason = 'Format';
-        reason = `File .glb tidak valid atau korup (${rawMsg}). Pastikan server tidak mengirim halaman HTML.`;
-      } else if (status !== null) {
-        shortReason = `HTTP ${status}`;
-        reason = `HTTP ${status} saat mengunduh file.`;
-      } else if (rawMsg) {
-        shortReason = rawMsg.length > 18 ? `${rawMsg.slice(0, 16)}…` : rawMsg;
+      if (isSandboxProto || /failed to parse url|failed to construct 'request'|invalid url/i.test(msg)) {
+        return {
+          shortReason: 'Preview Sandbox',
+          reason: 'Halaman berjalan dari URL blob:/sandbox sehingga path relatif .glb tidak dapat diakses. Jalankan index.html lewat HTTP server bersama file .glb.'
+        };
       }
-
-      if (window.location.protocol === 'file:' && !/file:\/\//i.test(reason)) {
-        reason += ' (Terdeteksi protokol file:// — gunakan HTTP server lokal).';
+      if (isFileProto) {
+        return {
+          shortReason: 'CORS file://',
+          reason: 'Browser memblokir pemuatan .glb dari file://. Jalankan melalui HTTP server lokal (mis. Live Server).'
+        };
       }
-
-      return { shortReason, reason };
+      if (status === 404 || /404|not found/i.test(msg)) {
+        return {
+          shortReason: 'HTTP 404',
+          reason: 'File tidak ditemukan (404). Pastikan nama & huruf besar/kecil file sesuai di folder yang sama.'
+        };
+      }
+      if (status === 403 || /403|forbidden/i.test(msg)) {
+        return {
+          shortReason: 'HTTP 403',
+          reason: 'Akses file ditolak oleh server (403).'
+        };
+      }
+      if (/draco|wasm|decode/i.test(msg)) {
+        return {
+          shortReason: 'Draco Error',
+          reason: `Gagal mendekode kompresi Draco (${msg || 'periksa koneksi ke gstatic.com'}).`
+        };
+      }
+      if (/unexpected token|json|magic|invalid gltf|unsupported gltf|bad glb|invalid glb/i.test(msg)) {
+        return {
+          shortReason: 'Format Invalid',
+          reason: 'File bukan GLB valid (server mungkin mengirim halaman HTML 404).'
+        };
+      }
+      if (msg) {
+        return {
+          shortReason: status ? `HTTP ${status}` : 'Error',
+          reason: msg
+        };
+      }
+      return {
+        shortReason: 'Network Error',
+        reason: 'Gagal mengunduh file .glb (periksa apakah file ada di folder yang sama & server aktif).'
+      };
     }
 
     function reportGlbError(key, url, err) {
       const fileName = url.replace(/^\.\//, '');
       const { shortReason, reason } = formatGlbErrorDetails(err);
 
+      console.error(`[GLB Error] ${fileName}: ${reason}`, err);
+
       state.assetStatus[key] = 'error';
       state.assetProgress[key] = {
-        percent: 0,
+        percent: null,
         loadedBytes: 0,
         totalBytes: 0,
-        computable: true,
+        computable: false,
         stage: 'error'
       };
       state.assetErrors[key] = { fileName, shortReason, reason };
@@ -2132,10 +1969,10 @@
       dom.glbErrorList.innerHTML = '';
       Object.values(state.assetErrors).forEach((item) => {
         const row = document.createElement('div');
-        row.className = 'rounded-lg bg-rose-900/55 border border-rose-400/30 px-2.5 py-1.5 leading-snug break-words';
+        row.className = 'rounded-lg bg-rose-900/65 border border-rose-400/45 px-2.5 py-1.5 leading-snug break-words';
 
         const title = document.createElement('span');
-        title.className = 'font-bold text-amber-200';
+        title.className = 'font-bold text-rose-200';
         title.textContent = `${item.fileName}: `;
 
         const detail = document.createElement('span');
@@ -2149,7 +1986,7 @@
 
       dom.glbErrorPanel.classList.remove('hidden');
       updateAssetBadges();
-      showToast(`Gagal memuat ${fileName}: ${reason}`, 'danger', 4800);
+      showToast(`Gagal memuat ${fileName}: ${reason}`, 'danger', 5200);
     }
 
     function updateAssetBadges() {
@@ -2161,31 +1998,39 @@
         goggles: dom.badgeGoggles
       };
 
-      // Update seluruh badge individual (0%-100%, On-demand, ✓, atau Gagal + alasan singkat)
+      // Update seluruh badge individual (persentase, jumlah MB saat xhr.total === 0, Fallback 3D, On-demand, ✓, atau Error merah)
       for (const key of ALL_GLB_KEYS) {
         const el = badgeMap[key];
         if (!el) continue;
         const label = GLB_FILE_LABELS[key];
         const st = state.assetStatus[key] || 'idle';
-        const prog = state.assetProgress[key] || { percent: 0, loadedBytes: 0, computable: true, stage: st };
+        const prog = state.assetProgress[key] || { percent: null, loadedBytes: 0, computable: false, stage: st };
 
         if (st === 'loaded') {
           el.textContent = `${label}: 100% ✓`;
           el.title = `${label} berhasil dimuat`;
           el.className = 'glass-pill px-2 py-0.5 rounded-full text-emerald-300 border border-emerald-400/35';
+        } else if (st === 'fallback') {
+          el.textContent = `${label}: Fallback 3D`;
+          el.title = `Preview sandbox (${window.location.protocol}) tidak dapat mengakses path relatif ${label}. Jalankan lewat HTTP server bersama file .glb.`;
+          el.className = 'glass-pill px-2 py-0.5 rounded-full text-cyan-200 border border-cyan-400/35';
         } else if (st === 'error') {
           const errInfo = state.assetErrors[key] || { shortReason: 'Error', reason: 'Gagal memuat file.' };
           el.textContent = `${label}: Gagal (${errInfo.shortReason})`;
           el.title = errInfo.reason;
-          el.className = 'glass-pill px-2 py-0.5 rounded-full text-rose-300 border border-rose-500/50';
+          el.className = 'glass-pill px-2 py-0.5 rounded-full bg-rose-950/90 text-rose-200 border border-rose-500/75 font-bold';
         } else if (st === 'loading') {
           if (prog.stage === 'decoding') {
             el.textContent = `${label}: 100% Dekode...`;
             el.title = `Sedang mendekompresi Draco ${label}...`;
             el.className = 'glass-pill px-2 py-0.5 rounded-full text-cyan-200 border border-cyan-400/45';
-          } else if (!prog.computable && prog.loadedBytes > 0) {
-            el.textContent = `${label}: ${prog.percent}% (${formatBytes(prog.loadedBytes)})`;
-            el.title = `Mengunduh ${label}... ${formatBytes(prog.loadedBytes)}`;
+          } else if (!prog.computable || prog.totalBytes <= 0) {
+            // xhr.total === 0: tampilkan MB yang sudah terunduh (mis. "1.2 MB...") alih-alih stuck di "0%"
+            const mbLabel = formatDownloadProgressMB(prog.loadedBytes);
+            el.textContent = `${label}: ${mbLabel}`;
+            el.title = prog.loadedBytes > 0
+              ? `Mengunduh ${label}... ${mbLabel}`
+              : `Menghubungkan ke ${label}...`;
             el.className = 'glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/45';
           } else {
             el.textContent = `${label}: ${prog.percent}%`;
@@ -2202,8 +2047,8 @@
             el.title = 'Dimuat otomatis saat menekan tombol Mode FPV';
             el.className = 'glass-pill px-2 py-0.5 rounded-full text-slate-400';
           } else {
-            el.textContent = `${label}: 0%`;
-            el.title = `Menyiapkan unduhan ${label}`;
+            el.textContent = `${label}: Memuat...`;
+            el.title = `Memulai unduhan ${label}`;
             el.className = 'glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/35';
           }
         }
@@ -2213,6 +2058,7 @@
       const trackedKeys = ALL_GLB_KEYS.filter((k) => INITIAL_GLB_KEYS.includes(k) || state.assetStatus[k] !== 'idle');
       const totalCount = trackedKeys.length;
       let loadedCount = 0;
+      let fallbackCount = 0;
       let errorCount = 0;
       let doneCount = 0;
       let sumPct = 0;
@@ -2220,9 +2066,13 @@
 
       for (const key of trackedKeys) {
         const st = state.assetStatus[key];
-        const prog = state.assetProgress[key] || { percent: 0, stage: st };
+        const prog = state.assetProgress[key] || { percent: null, loadedBytes: 0, totalBytes: 0, computable: false, stage: st };
         if (st === 'loaded') {
           loadedCount++;
+          doneCount++;
+          sumPct += 100;
+        } else if (st === 'fallback') {
+          fallbackCount++;
           doneCount++;
           sumPct += 100;
         } else if (st === 'error') {
@@ -2231,7 +2081,11 @@
           sumPct += 0;
         } else if (st === 'loading') {
           loadingKeys.push(key);
-          sumPct += prog.stage === 'decoding' ? 99 : Math.min(99, prog.percent || 0);
+          if (prog.stage === 'decoding') {
+            sumPct += 99;
+          } else if (prog.computable && prog.percent !== null) {
+            sumPct += Math.min(99, prog.percent);
+          }
         }
       }
 
@@ -2244,112 +2098,187 @@
 
       if (doneCount < totalCount) {
         const activeParts = loadingKeys.map((k) => {
-          const p = state.assetProgress[k] || { percent: 0, stage: 'downloading' };
-          return p.stage === 'decoding'
-            ? `${GLB_SHORT_LABELS[k]}: Dekode`
-            : `${GLB_SHORT_LABELS[k]}: ${p.percent}%`;
+          const p = state.assetProgress[k] || { percent: null, loadedBytes: 0, totalBytes: 0, computable: false, stage: 'connecting' };
+          if (p.stage === 'decoding') return `${GLB_SHORT_LABELS[k]}: Dekode`;
+          if (!p.computable || p.totalBytes <= 0) return `${GLB_SHORT_LABELS[k]}: ${formatDownloadProgressMB(p.loadedBytes)}`;
+          return `${GLB_SHORT_LABELS[k]}: ${p.percent}%`;
         });
-        const statusText = activeParts.length > 0 ? activeParts.join(' • ') : 'Memulai GLTFLoader.load()...';
+        const statusText = activeParts.length > 0 ? activeParts.join(' • ') : 'Menghubungkan GLTFLoader.load()...';
 
-        dom.assetStatusDot.className = errorCount > 0
+        const hasUnknownTotal = loadingKeys.some((k) => {
+          const p = state.assetProgress[k];
+          return !p || (p.stage !== 'decoding' && (!p.computable || p.totalBytes <= 0));
+        });
+
+        let metricText = `${avgPct}%`;
+        let barWidth = Math.max(4, avgPct);
+        let barClass = 'h-full bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150';
+
+        if (hasUnknownTotal) {
+          const totalLoadedBytes = loadingKeys.reduce((acc, k) => acc + ((state.assetProgress[k] && state.assetProgress[k].loadedBytes) || 0), 0);
+          metricText = totalLoadedBytes > 0 ? formatDownloadProgressMB(totalLoadedBytes) : 'Memuat...';
+          barWidth = Math.max(24, Math.min(92, Math.round(((doneCount + 0.5) / totalCount) * 100)));
+          barClass = 'h-full bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-200 animate-pulse';
+        }
+
+        const dotClass = errorCount > 0
           ? 'w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0'
           : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+
+        dom.assetStatusDot.className = dotClass;
         dom.assetStatusText.textContent = statusText;
-        dom.assetProgressPct.textContent = `${avgPct}%`;
-        dom.assetProgressPct.className = 'font-bold text-amber-300 shrink-0';
-        dom.assetProgressBar.className = 'h-full bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150';
-        dom.assetProgressBar.style.width = `${avgPct}%`;
+        dom.assetProgressPct.textContent = metricText;
+        dom.assetProgressPct.className = errorCount > 0 ? 'font-bold text-rose-300 shrink-0' : 'font-bold text-amber-300 shrink-0';
+        dom.assetProgressBar.className = barClass;
+        dom.assetProgressBar.style.width = `${barWidth}%`;
 
         dom.assetProgressMeta.innerHTML = '';
         const left = document.createElement('span');
-        left.textContent = errorCount > 0 ? `${errorCount} gagal • Paralel` : 'Paralel • GLTFLoader.load()';
+        if (errorCount > 0) {
+          left.textContent = `${errorCount} gagal • Cek panel merah`;
+          left.className = 'text-rose-300 font-bold';
+        } else {
+          left.textContent = 'Langsung • GLTFLoader.load()';
+        }
         const right = document.createElement('span');
         right.textContent = `Selesai ${doneCount}/${totalCount}`;
         dom.assetProgressMeta.appendChild(left);
         dom.assetProgressMeta.appendChild(right);
 
         dom.hudAssetLoader.classList.remove('hidden');
-        dom.hudAssetDot.className = errorCount > 0
-          ? 'w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0'
-          : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+        dom.hudAssetDot.className = dotClass;
         dom.hudAssetText.textContent = statusText;
-        dom.hudAssetPct.textContent = `${avgPct}%`;
-        dom.hudAssetPct.className = 'font-bold text-amber-300 shrink-0';
-        dom.hudAssetBar.className = 'h-full bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150';
-        dom.hudAssetBar.style.width = `${avgPct}%`;
+        dom.hudAssetPct.textContent = metricText;
+        dom.hudAssetPct.className = errorCount > 0 ? 'font-bold text-rose-300 shrink-0' : 'font-bold text-amber-300 shrink-0';
+        dom.hudAssetBar.className = barClass;
+        dom.hudAssetBar.style.width = `${barWidth}%`;
       } else {
-        const finalSummary = errorCount > 0
-          ? `${loadedCount}/${totalCount} GLB • ${errorCount} Gagal`
-          : `${loadedCount}/${totalCount} GLB Aktif`;
-        const finalPct = errorCount === 0 ? 100 : avgPct;
-        const barClass = errorCount === 0
-          ? 'h-full bg-emerald-400 transition-all duration-150'
-          : (loadedCount === 0
+        let finalSummary = '';
+        let finalMetric = '';
+        let barWidthPct = 100;
+        let barClass = '';
+        let dotClass = '';
+        let pctClass = '';
+        let metaLeftText = '';
+        let metaLeftClass = '';
+        let metaRightText = '';
+
+        if (errorCount > 0) {
+          finalSummary = fallbackCount > 0
+            ? `${loadedCount} GLB • ${fallbackCount} Fallback • ${errorCount} Gagal`
+            : `${loadedCount}/${totalCount} GLB • ${errorCount} Gagal`;
+          finalMetric = loadedCount === 0 && fallbackCount === 0 ? 'GAGAL' : `${errorCount} Gagal`;
+          barWidthPct = loadedCount === 0 ? 100 : Math.max(15, Math.round((loadedCount / totalCount) * 100));
+          barClass = loadedCount === 0
             ? 'h-full bg-rose-500 transition-all duration-150'
-            : 'h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-150');
-        const dotClass = errorCount === 0
-          ? 'w-2 h-2 rounded-full bg-emerald-400 shrink-0'
-          : (loadedCount === 0
-            ? 'w-2 h-2 rounded-full bg-rose-500 shrink-0'
-            : 'w-2 h-2 rounded-full bg-amber-400 shrink-0');
-        const pctClass = errorCount === 0
-          ? 'font-bold text-emerald-300 shrink-0'
-          : (loadedCount === 0 ? 'font-bold text-rose-300 shrink-0' : 'font-bold text-amber-300 shrink-0');
+            : 'h-full bg-gradient-to-r from-emerald-400 to-rose-500 transition-all duration-150';
+          dotClass = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+          pctClass = 'font-bold text-rose-400 shrink-0';
+          metaLeftText = 'Error merah • Model fallback aktif';
+          metaLeftClass = 'text-rose-300 font-bold';
+          metaRightText = `${loadedCount}/${totalCount}`;
+        } else if (fallbackCount > 0 && loadedCount === 0) {
+          finalSummary = 'Mode Preview: Fallback 3D Aktif';
+          finalMetric = 'SANDBOX';
+          barWidthPct = 100;
+          barClass = 'h-full bg-cyan-400 transition-all duration-150';
+          dotClass = 'w-2 h-2 rounded-full bg-cyan-400 shrink-0';
+          pctClass = 'font-bold text-cyan-300 shrink-0';
+          metaLeftText = 'Jalankan lewat HTTP server untuk .glb asli';
+          metaRightText = `${fallbackCount}/${totalCount} Fallback`;
+        } else if (fallbackCount > 0) {
+          finalSummary = `${loadedCount} GLB • ${fallbackCount} Fallback`;
+          finalMetric = 'READY';
+          barWidthPct = 100;
+          barClass = 'h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-150';
+          dotClass = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+          pctClass = 'font-bold text-cyan-300 shrink-0';
+          metaLeftText = 'Fallback aktif untuk aset relatif di sandbox';
+          metaRightText = `${loadedCount + fallbackCount}/${totalCount}`;
+        } else {
+          finalSummary = `${loadedCount}/${totalCount} GLB Aktif`;
+          finalMetric = '100%';
+          barWidthPct = 100;
+          barClass = 'h-full bg-emerald-400 transition-all duration-150';
+          dotClass = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+          pctClass = 'font-bold text-emerald-300 shrink-0';
+          metaLeftText = totalCount < ALL_GLB_KEYS.length
+            ? 'Mavic & Goggles dimuat saat dipilih'
+            : 'Semua 5 model GLB aktif';
+          metaRightText = `${loadedCount}/${totalCount}`;
+        }
 
         dom.assetStatusDot.className = dotClass;
         dom.assetStatusText.textContent = finalSummary;
-        dom.assetProgressPct.textContent = `${finalPct}%`;
+        dom.assetProgressPct.textContent = finalMetric;
         dom.assetProgressPct.className = pctClass;
         dom.assetProgressBar.className = barClass;
-        dom.assetProgressBar.style.width = `${errorCount === 0 ? 100 : Math.max(12, finalPct)}%`;
+        dom.assetProgressBar.style.width = `${barWidthPct}%`;
 
         dom.assetProgressMeta.innerHTML = '';
         const left = document.createElement('span');
-        if (errorCount > 0) {
-          left.textContent = 'Cek panel error • Fallback aktif';
-        } else if (totalCount < ALL_GLB_KEYS.length) {
-          left.textContent = 'Mavic & Goggles dimuat saat dipilih';
-        } else {
-          left.textContent = 'Semua 5 model GLB aktif';
-        }
+        left.textContent = metaLeftText;
+        if (metaLeftClass) left.className = metaLeftClass;
         const right = document.createElement('span');
-        right.textContent = `${loadedCount}/${totalCount}`;
+        right.textContent = metaRightText;
         dom.assetProgressMeta.appendChild(left);
         dom.assetProgressMeta.appendChild(right);
 
         dom.hudAssetDot.className = dotClass;
         dom.hudAssetText.textContent = finalSummary;
-        dom.hudAssetPct.textContent = `${finalPct}%`;
+        dom.hudAssetPct.textContent = finalMetric;
         dom.hudAssetPct.className = pctClass;
         dom.hudAssetBar.className = barClass;
-        dom.hudAssetBar.style.width = `${errorCount === 0 ? 100 : Math.max(12, finalPct)}%`;
+        dom.hudAssetBar.style.width = `${barWidthPct}%`;
 
         hudLoaderHideTimer = setTimeout(() => {
           dom.hudAssetLoader.classList.add('hidden');
-        }, errorCount > 0 ? 5200 : 2800);
+        }, errorCount > 0 ? 8000 : (fallbackCount > 0 ? 4200 : 2800));
       }
     }
 
-    // Pemuatan langsung menggunakan GLTFLoader.load() standar tanpa antrean XHR manual
+    // Pemuatan langsung menggunakan GLTFLoader.load() standar tanpa sistem antrean
     function loadGlbModel(key, url, onSuccess) {
       const currentStatus = state.assetStatus[key];
-      if (currentStatus === 'loading' || currentStatus === 'loaded') return;
+      if (currentStatus === 'loading' || currentStatus === 'loaded' || currentStatus === 'fallback') return;
 
       const fileName = url.replace(/^\.\//, '');
+      const resolved = resolveGlbUrl(url);
+      if (resolved.isSandboxRelative || !resolved.url) {
+        state.assetStatus[key] = 'fallback';
+        state.assetProgress[key] = {
+          percent: 100,
+          loadedBytes: 0,
+          totalBytes: 0,
+          computable: true,
+          stage: 'fallback'
+        };
+        delete state.assetErrors[key];
+        if (key === 'map') {
+          fallbackCityGroup.visible = true;
+        }
+        updateAssetBadges();
+        if (!previewFallbackNotified) {
+          previewFallbackNotified = true;
+          showToast('Mode Preview (blob:): Model 3D fallback aktif. File .glb asli akan dimuat otomatis saat dijalankan di HTTP server.', 'info', 4500);
+        }
+        return;
+      }
+
       state.assetStatus[key] = 'loading';
       state.assetProgress[key] = {
-        percent: 0,
+        percent: null,
         loadedBytes: 0,
         totalBytes: 0,
-        computable: true,
-        stage: 'downloading'
+        computable: false,
+        stage: 'connecting'
       };
       delete state.assetErrors[key];
       updateAssetBadges();
 
       try {
         gltfLoader.load(
-          url,
+          resolved.url,
           (gltf) => {
             try {
               onSuccess(gltf.scene);
@@ -2371,8 +2300,9 @@
           (xhr) => {
             const loaded = (xhr && typeof xhr.loaded === 'number') ? xhr.loaded : 0;
             const total = (xhr && typeof xhr.total === 'number') ? xhr.total : 0;
-            if (xhr && xhr.lengthComputable && total > 0) {
-              const pct = Math.min(100, Math.max(0, Math.round((loaded / total) * 100)));
+            if (total > 0 && xhr && xhr.lengthComputable) {
+              const rawPct = Math.round((loaded / total) * 100);
+              const pct = loaded > 0 ? Math.max(1, Math.min(100, rawPct)) : 0;
               state.assetProgress[key] = {
                 percent: pct,
                 loadedBytes: loaded,
@@ -2381,15 +2311,13 @@
                 stage: pct >= 100 ? 'decoding' : 'downloading'
               };
             } else {
-              const estPct = loaded > 0
-                ? Math.min(95, Math.round((1 - Math.exp(-loaded / (2.5 * 1024 * 1024))) * 100))
-                : 0;
+              // xhr.total === 0 (tanpa Content-Length): tampilkan jumlah MB terunduh (mis. "1.2 MB...") alih-alih stuck di "0%"
               state.assetProgress[key] = {
-                percent: estPct,
+                percent: null,
                 loadedBytes: loaded,
                 totalBytes: 0,
                 computable: false,
-                stage: 'downloading'
+                stage: loaded > 0 ? 'downloading' : 'connecting'
               };
             }
             updateAssetBadges();
@@ -3179,6 +3107,7 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      updateCockpitLayout();
     });
 
     /* =====================================================================
