@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AeroSim 3D — Simulator Terbang Drone Interaktif</title>
+  <title>DJI-Drone</title>
 
   <!-- Google Fonts: Inter untuk UI & JetBrains Mono untuk Telemetri Avionik -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -460,7 +460,7 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-sm sm:text-base font-extrabold leading-tight tracking-tight">AeroSim <span class="text-cyan-400">3D</span></h1>
+          <h1 class="text-sm sm:text-base font-extrabold leading-tight tracking-tight">DJI-<span class="text-cyan-400">Drone</span></h1>
           <p class="text-[10px] sm:text-xs text-slate-300 leading-none">Simulator Terbang Drone Interaktif</p>
         </div>
       </div>
@@ -1808,7 +1808,7 @@
         `,
       });
     }
-
+    // function drawRemoteScreenOverlay()
     function drawRemoteScreenOverlay() {
       const ctx = screenOverlayCtx;
       const w = screenOverlayCanvas.width;
@@ -1824,7 +1824,7 @@
         ctx.fillStyle = '#38bdf8';
         ctx.font = 'bold 28px Inter, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('AEROSIM RC CONTROLLER', w / 2, h / 2 - 14);
+        ctx.fillText('DJI-DRONE RC CONTROLLER', w / 2, h / 2 - 14);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '18px JetBrains Mono, monospace';
         ctx.fillText('STANDBY • TAP CONNECT & FLY', w / 2, h / 2 + 24);
@@ -3524,9 +3524,9 @@
 
         // Hilangkan layar loading dengan mulus
         dom.loadingOverlay.classList.add('opacity-0');
-        setTimeout(() => dom.loadingOverlay.remove(), 520);
+      // async function initApp() - catch block
       } catch (err) {
-        console.error('Kesalahan inisialisasi AeroSim 3D:', err);
+        console.error('Kesalahan inisialisasi DJI-Drone:', err);
         dom.loadingOverlay.classList.add('hidden');
         dom.webglError.classList.remove('hidden');
         dom.webglErrorMsg.textContent = err?.message || 'Tidak dapat menginisialisasi konteks WebGL 3D.';
