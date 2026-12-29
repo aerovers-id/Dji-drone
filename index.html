@@ -467,11 +467,11 @@
 
       <!-- Kanan Atas Menu: Status Unduhan .GLB Berurutan + Tombol Mode AR Kamera -->
       <div class="flex flex-wrap items-center justify-end gap-2">
-        <div id="assetStatusBadge" class="glass-pill rounded-xl px-3 py-2 flex flex-col gap-1 min-w-[185px] sm:min-w-[235px] text-[10px] font-mono-tech text-slate-300">
+        <div id="assetStatusBadge" class="glass-pill rounded-xl px-3 py-2 flex flex-col gap-1 min-w-[205px] sm:min-w-[260px] text-[10px] font-mono-tech text-slate-300">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 min-w-0">
               <span id="assetStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
-              <span id="assetStatusText" class="truncate">3D Siap • Menyiapkan antrean...</span>
+              <span id="assetStatusText" class="truncate">Memulai muatan paralel...</span>
             </div>
             <span id="assetProgressPct" class="font-bold text-amber-300 shrink-0">0%</span>
           </div>
@@ -479,8 +479,8 @@
             <div id="assetProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150"></div>
           </div>
           <div id="assetProgressMeta" class="text-[9px] text-slate-400 flex items-center justify-between gap-2">
-            <span>Mode berurutan (tanpa timeout)</span>
-            <span>0/5</span>
+            <span>Paralel • GLTFLoader.load()</span>
+            <span>0/3</span>
           </div>
         </div>
 
@@ -496,13 +496,13 @@
 
     <!-- Panel Bawah Pemilihan Drone & Tombol CONNECT & FLY -->
     <div class="w-full max-w-3xl mx-auto flex flex-col gap-3">
-      <!-- Badge Status 5 File GLB Sesuai Urutan Unduhan -->
+      <!-- Badge Status 5 File GLB (3 Paralel Awal + 2 On-Demand) -->
       <div class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono-tech">
-        <span id="badgeNeo" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">1. Neo-v1.glb: Antre</span>
-        <span id="badgeRemote" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">2. remote-v1.glb: Antre</span>
-        <span id="badgeMap" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">3. map-v1.glb: Antre</span>
-        <span id="badgeMavic" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">4. mavic-v1.glb: Antre</span>
-        <span id="badgeGoggles" class="glass-pill px-2 py-0.5 rounded-full text-slate-300">5. goggles-v1.glb: Antre</span>
+        <span id="badgeNeo" class="glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/40">Neo-v1.glb: 0%</span>
+        <span id="badgeRemote" class="glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/40">remote-v1.glb: 0%</span>
+        <span id="badgeMap" class="glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/40">map-v1.glb: 0%</span>
+        <span id="badgeMavic" class="glass-pill px-2 py-0.5 rounded-full text-slate-400">mavic-v1.glb: On-demand</span>
+        <span id="badgeGoggles" class="glass-pill px-2 py-0.5 rounded-full text-slate-400">goggles-v1.glb: On-demand</span>
       </div>
 
       <!-- Pilihan Drone Cards -->
@@ -619,13 +619,13 @@
       </div>
     </div>
 
-    <!-- INDIKATOR DOWNLOAD .GLB BERURUTAN SAAT TERBANG (0% - 100%) -->
+    <!-- INDIKATOR DOWNLOAD .GLB PARALEL & ON-DEMAND SAAT TERBANG (0% - 100%) -->
     <div id="hudAssetLoader" class="absolute top-12 sm:top-14 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-      <div class="glass-pill rounded-xl px-3 py-1.5 flex items-center gap-2.5 text-[10px] font-mono-tech text-slate-200 border border-cyan-400/25 min-w-[220px] sm:min-w-[270px]">
+      <div class="glass-pill rounded-xl px-3 py-1.5 flex items-center gap-2.5 text-[10px] font-mono-tech text-slate-200 border border-cyan-400/25 min-w-[240px] sm:min-w-[310px]">
         <span id="hudAssetDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
         <div class="flex-1 min-w-0 flex flex-col gap-0.5">
           <div class="flex items-center justify-between gap-2">
-            <span id="hudAssetText" class="truncate">Menyiapkan unduhan .glb...</span>
+            <span id="hudAssetText" class="truncate">Memuat aset 3D aktif...</span>
             <span id="hudAssetPct" class="font-bold text-amber-300 shrink-0">0%</span>
           </div>
           <div class="w-full h-1 bg-slate-800/90 rounded-full overflow-hidden">
@@ -837,20 +837,20 @@
       totalRings: 8,
       ringResetTimer: null,
 
-      // Status Pemuatan Aset GLB Berurutan (Neo -> Remote -> Map -> Mavic -> Goggles)
+      // Status Pemuatan Aset GLB (3 paralel awal: Neo, Remote, Map + 2 on-demand: Mavic, Goggles)
       assetStatus: {
-        neo: 'queued',
-        remote: 'queued',
-        map: 'queued',
-        mavic: 'queued',
-        goggles: 'queued'
+        neo: 'idle',
+        remote: 'idle',
+        map: 'idle',
+        mavic: 'idle',
+        goggles: 'idle'
       },
       assetProgress: {
-        neo: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' },
-        remote: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' },
-        map: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' },
-        mavic: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' },
-        goggles: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' }
+        neo: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'idle' },
+        remote: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'idle' },
+        map: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'idle' },
+        mavic: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'idle' },
+        goggles: { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'idle' }
       },
       assetErrors: {},
 
@@ -1884,7 +1884,7 @@
     gogglesModelSlot.add(buildFallbackGoggles());
 
     /* =====================================================================
-       9. PEMUATAN BERURUTAN .GLB TANPA TIMEOUT (DRACO + MAP-V1.GLB + PROGRESS)
+       9. PEMUATAN PARALEL GLTFLoader.load() + ON-DEMAND MAVIC & GOGGLES
        ===================================================================== */
     const dracoLoader = new DRACOLoader();
     // Path resmi folder decoder Draco di gstatic.com agar draco_wasm_wrapper.js & .wasm terunduh tepat
@@ -1893,8 +1893,9 @@
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
-    // Urutan wajib satu per satu sesuai spesifikasi user
-    const GLB_LOAD_ORDER = ['neo', 'remote', 'map', 'mavic', 'goggles'];
+    // 3 file aktif dimuat paralel saat awal; mavic & goggles hanya on-demand
+    const INITIAL_GLB_KEYS = ['neo', 'remote', 'map'];
+    const ALL_GLB_KEYS = ['neo', 'remote', 'map', 'mavic', 'goggles'];
     const GLB_FILE_LABELS = {
       neo: 'Neo-v1.glb',
       remote: 'remote-v1.glb',
@@ -1902,11 +1903,14 @@
       mavic: 'mavic-v1.glb',
       goggles: 'goggles-v1.glb'
     };
+    const GLB_SHORT_LABELS = {
+      neo: 'Neo',
+      remote: 'Remote',
+      map: 'Map',
+      mavic: 'Mavic',
+      goggles: 'Goggles'
+    };
 
-    const glbQueueMap = new Map();
-    let glbQueueStarted = false;
-    let glbQueueRunning = false;
-    let currentGlbKey = null;
     let hudLoaderHideTimer = null;
     let externalMapRoot = null;
 
@@ -2054,37 +2058,64 @@
       fallbackCityGroup.visible = false;
     }
 
-    function formatGlbErrorMessage(err) {
-      let msg = 'Gagal mengunduh atau membaca file.';
-      if (err && typeof err === 'object') {
-        if (err.message) {
-          msg = err.message;
-        } else if (err.target && typeof err.target.status === 'number') {
-          if (err.target.status === 404) {
-            msg = 'HTTP 404 — File tidak ditemukan (cek huruf besar/kecil).';
-          } else if (err.target.status === 0) {
-            msg = 'Koneksi ditolak / CORS (jalankan lewat server HTTP, bukan file://).';
-          } else {
-            msg = `HTTP ${err.target.status} saat mengunduh file.`;
-          }
-        } else if (typeof err.status === 'number') {
-          msg = err.status === 404
-            ? 'HTTP 404 — File tidak ditemukan (cek huruf besar/kecil).'
-            : `HTTP ${err.status} saat mengunduh file.`;
+    // Penerjemah pesan error spesifik dari GLTFLoader / Fetch / DRACOLoader
+    function formatGlbErrorDetails(err) {
+      const rawMsg = err && typeof err === 'object'
+        ? (err.message || '')
+        : (typeof err === 'string' ? err : '');
+      const status = (err && err.response && typeof err.response.status === 'number')
+        ? err.response.status
+        : (err && typeof err.status === 'number'
+          ? err.status
+          : (err && err.target && typeof err.target.status === 'number' ? err.target.status : null));
+
+      let shortReason = 'Error';
+      let reason = rawMsg || 'Gagal mengunduh atau membaca file .glb.';
+
+      if (status === 404 || /\b404\b|not found/i.test(rawMsg)) {
+        shortReason = 'HTTP 404';
+        reason = 'HTTP 404 — File tidak ditemukan (cek nama & huruf besar/kecil).';
+      } else if (status === 403 || /\b403\b|forbidden/i.test(rawMsg)) {
+        shortReason = 'HTTP 403';
+        reason = 'HTTP 403 — Akses ke file ditolak oleh server.';
+      } else if (status !== null && status >= 500) {
+        shortReason = `HTTP ${status}`;
+        reason = `HTTP ${status} — Terjadi error di server saat mengirim file.`;
+      } else if (status === 0 || /failed to fetch|networkerror|load failed/i.test(rawMsg)) {
+        if (window.location.protocol === 'file:') {
+          shortReason = 'file://';
+          reason = 'Browser memblokir pembacaan file dari protokol file:// (CORS). Jalankan lewat HTTP server lokal.';
+        } else {
+          shortReason = 'Fetch/CORS';
+          reason = rawMsg
+            ? `Koneksi/CORS gagal (${rawMsg}). Pastikan file tersedia & server mendukung akses.`
+            : 'Koneksi ditolak atau diblokir CORS saat mengunduh file.';
         }
-      } else if (typeof err === 'string' && err.trim()) {
-        msg = err.trim();
+      } else if (/draco|wasm|decoder/i.test(rawMsg)) {
+        shortReason = 'Draco Err';
+        reason = `Gagal dekompresi Draco (${rawMsg}). Cek koneksi ke decoder gstatic.com.`;
+      } else if (/unexpected token|magic|json|invalid typed array|gltf|parse/i.test(rawMsg)) {
+        shortReason = 'Format';
+        reason = `File .glb tidak valid atau korup (${rawMsg}). Pastikan server tidak mengirim halaman HTML.`;
+      } else if (status !== null) {
+        shortReason = `HTTP ${status}`;
+        reason = `HTTP ${status} saat mengunduh file.`;
+      } else if (rawMsg) {
+        shortReason = rawMsg.length > 18 ? `${rawMsg.slice(0, 16)}…` : rawMsg;
       }
-      if (/draco|wasm|decoder/i.test(msg)) {
-        msg += ' (Cek akses ke decoder Draco gstatic.com).';
+
+      if (window.location.protocol === 'file:' && !/file:\/\//i.test(reason)) {
+        reason += ' (Terdeteksi protokol file:// — gunakan HTTP server lokal).';
       }
-      return msg;
+
+      return { shortReason, reason };
     }
 
     function reportGlbError(key, url, err) {
-      const fileName = url.replace('./', '');
-      const reason = formatGlbErrorMessage(err);
-      state.assetStatus[key] = 'fallback';
+      const fileName = url.replace(/^\.\//, '');
+      const { shortReason, reason } = formatGlbErrorDetails(err);
+
+      state.assetStatus[key] = 'error';
       state.assetProgress[key] = {
         percent: 0,
         loadedBytes: 0,
@@ -2092,7 +2123,7 @@
         computable: true,
         stage: 'error'
       };
-      state.assetErrors[key] = { fileName, reason };
+      state.assetErrors[key] = { fileName, shortReason, reason };
 
       if (key === 'map') {
         fallbackCityGroup.visible = true;
@@ -2118,58 +2149,93 @@
 
       dom.glbErrorPanel.classList.remove('hidden');
       updateAssetBadges();
-      showToast(`Gagal memuat ${fileName}: ${reason}`, 'danger', 4500);
+      showToast(`Gagal memuat ${fileName}: ${reason}`, 'danger', 4800);
     }
 
     function updateAssetBadges() {
-      const mapEl = {
-        neo: [dom.badgeNeo, '1. Neo-v1.glb'],
-        remote: [dom.badgeRemote, '2. remote-v1.glb'],
-        map: [dom.badgeMap, '3. map-v1.glb'],
-        mavic: [dom.badgeMavic, '4. mavic-v1.glb'],
-        goggles: [dom.badgeGoggles, '5. goggles-v1.glb']
+      const badgeMap = {
+        neo: dom.badgeNeo,
+        remote: dom.badgeRemote,
+        map: dom.badgeMap,
+        mavic: dom.badgeMavic,
+        goggles: dom.badgeGoggles
       };
 
-      const totalCount = GLB_LOAD_ORDER.length;
-      let loadedCount = 0;
-      let errorCount = 0;
-      let doneCount = 0;
-
-      for (const key of GLB_LOAD_ORDER) {
-        const entry = mapEl[key];
-        if (!entry || !entry[0]) continue;
-        const [el, label] = entry;
-        const st = state.assetStatus[key] || 'queued';
-        const prog = state.assetProgress[key] || { percent: 0, stage: st };
+      // Update seluruh badge individual (0%-100%, On-demand, ✓, atau Gagal + alasan singkat)
+      for (const key of ALL_GLB_KEYS) {
+        const el = badgeMap[key];
+        if (!el) continue;
+        const label = GLB_FILE_LABELS[key];
+        const st = state.assetStatus[key] || 'idle';
+        const prog = state.assetProgress[key] || { percent: 0, loadedBytes: 0, computable: true, stage: st };
 
         if (st === 'loaded') {
           el.textContent = `${label}: 100% ✓`;
+          el.title = `${label} berhasil dimuat`;
           el.className = 'glass-pill px-2 py-0.5 rounded-full text-emerald-300 border border-emerald-400/35';
-          loadedCount++;
-          doneCount++;
-        } else if (st === 'fallback') {
-          if (state.assetErrors[key]) {
-            el.textContent = `${label}: Gagal ✗`;
-            el.className = 'glass-pill px-2 py-0.5 rounded-full text-rose-300 border border-rose-500/45';
-            errorCount++;
-          } else {
-            el.textContent = `${label}: Fallback 3D`;
-            el.className = 'glass-pill px-2 py-0.5 rounded-full text-slate-300';
-          }
-          doneCount++;
+        } else if (st === 'error') {
+          const errInfo = state.assetErrors[key] || { shortReason: 'Error', reason: 'Gagal memuat file.' };
+          el.textContent = `${label}: Gagal (${errInfo.shortReason})`;
+          el.title = errInfo.reason;
+          el.className = 'glass-pill px-2 py-0.5 rounded-full text-rose-300 border border-rose-500/50';
         } else if (st === 'loading') {
           if (prog.stage === 'decoding') {
             el.textContent = `${label}: 100% Dekode...`;
+            el.title = `Sedang mendekompresi Draco ${label}...`;
             el.className = 'glass-pill px-2 py-0.5 rounded-full text-cyan-200 border border-cyan-400/45';
+          } else if (!prog.computable && prog.loadedBytes > 0) {
+            el.textContent = `${label}: ${prog.percent}% (${formatBytes(prog.loadedBytes)})`;
+            el.title = `Mengunduh ${label}... ${formatBytes(prog.loadedBytes)}`;
+            el.className = 'glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/45';
           } else {
             el.textContent = `${label}: ${prog.percent}%`;
+            el.title = `Mengunduh ${label}... ${prog.percent}%`;
             el.className = 'glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/45';
           }
         } else {
-          el.textContent = `${label}: Antre`;
-          el.className = 'glass-pill px-2 py-0.5 rounded-full text-slate-400';
+          if (key === 'mavic') {
+            el.textContent = `${label}: On-demand`;
+            el.title = 'Dimuat otomatis saat memilih DJI Mavic';
+            el.className = 'glass-pill px-2 py-0.5 rounded-full text-slate-400';
+          } else if (key === 'goggles') {
+            el.textContent = `${label}: On-demand`;
+            el.title = 'Dimuat otomatis saat menekan tombol Mode FPV';
+            el.className = 'glass-pill px-2 py-0.5 rounded-full text-slate-400';
+          } else {
+            el.textContent = `${label}: 0%`;
+            el.title = `Menyiapkan unduhan ${label}`;
+            el.className = 'glass-pill px-2 py-0.5 rounded-full text-amber-200 border border-amber-400/35';
+          }
         }
       }
+
+      // Hitung ringkasan progres untuk file yang sedang/sudah dipicu
+      const trackedKeys = ALL_GLB_KEYS.filter((k) => INITIAL_GLB_KEYS.includes(k) || state.assetStatus[k] !== 'idle');
+      const totalCount = trackedKeys.length;
+      let loadedCount = 0;
+      let errorCount = 0;
+      let doneCount = 0;
+      let sumPct = 0;
+      const loadingKeys = [];
+
+      for (const key of trackedKeys) {
+        const st = state.assetStatus[key];
+        const prog = state.assetProgress[key] || { percent: 0, stage: st };
+        if (st === 'loaded') {
+          loadedCount++;
+          doneCount++;
+          sumPct += 100;
+        } else if (st === 'error') {
+          errorCount++;
+          doneCount++;
+          sumPct += 0;
+        } else if (st === 'loading') {
+          loadingKeys.push(key);
+          sumPct += prog.stage === 'decoding' ? 99 : Math.min(99, prog.percent || 0);
+        }
+      }
+
+      const avgPct = totalCount > 0 ? Math.round(sumPct / totalCount) : 0;
 
       if (hudLoaderHideTimer) {
         clearTimeout(hudLoaderHideTimer);
@@ -2177,34 +2243,26 @@
       }
 
       if (doneCount < totalCount) {
-        const activeKey = currentGlbKey
-          || GLB_LOAD_ORDER.find((k) => state.assetStatus[k] === 'loading')
-          || GLB_LOAD_ORDER.find((k) => state.assetStatus[k] === 'queued')
-          || 'neo';
-        const activeIdx = GLB_LOAD_ORDER.indexOf(activeKey) + 1;
-        const activeName = GLB_FILE_LABELS[activeKey];
-        const prog = state.assetProgress[activeKey] || { percent: 0, loadedBytes: 0, totalBytes: 0, computable: true, stage: 'queued' };
-        const pct = Math.min(100, Math.max(0, prog.percent || 0));
-
-        const statusText = prog.stage === 'decoding'
-          ? `[${activeIdx}/${totalCount}] Dekode ${activeName}`
-          : `[${activeIdx}/${totalCount}] ${activeName}`;
-        const sizeMeta = prog.stage === 'decoding'
-          ? 'Dekompresi Draco...'
-          : (prog.totalBytes > 0
-            ? `${formatBytes(prog.loadedBytes)} / ${formatBytes(prog.totalBytes)}`
-            : (prog.loadedBytes > 0 ? `${formatBytes(prog.loadedBytes)} diunduh` : 'Menghubungkan...'));
+        const activeParts = loadingKeys.map((k) => {
+          const p = state.assetProgress[k] || { percent: 0, stage: 'downloading' };
+          return p.stage === 'decoding'
+            ? `${GLB_SHORT_LABELS[k]}: Dekode`
+            : `${GLB_SHORT_LABELS[k]}: ${p.percent}%`;
+        });
+        const statusText = activeParts.length > 0 ? activeParts.join(' • ') : 'Memulai GLTFLoader.load()...';
 
         dom.assetStatusDot.className = errorCount > 0
           ? 'w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0'
           : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
         dom.assetStatusText.textContent = statusText;
-        dom.assetProgressPct.textContent = `${pct}%`;
-        dom.assetProgressPct.className = prog.stage === 'decoding' ? 'font-bold text-cyan-300 shrink-0' : 'font-bold text-amber-300 shrink-0';
-        dom.assetProgressBar.style.width = `${pct}%`;
+        dom.assetProgressPct.textContent = `${avgPct}%`;
+        dom.assetProgressPct.className = 'font-bold text-amber-300 shrink-0';
+        dom.assetProgressBar.className = 'h-full bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150';
+        dom.assetProgressBar.style.width = `${avgPct}%`;
+
         dom.assetProgressMeta.innerHTML = '';
         const left = document.createElement('span');
-        left.textContent = sizeMeta;
+        left.textContent = errorCount > 0 ? `${errorCount} gagal • Paralel` : 'Paralel • GLTFLoader.load()';
         const right = document.createElement('span');
         right.textContent = `Selesai ${doneCount}/${totalCount}`;
         dom.assetProgressMeta.appendChild(left);
@@ -2215,93 +2273,69 @@
           ? 'w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0'
           : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
         dom.hudAssetText.textContent = statusText;
-        dom.hudAssetPct.textContent = `${pct}%`;
-        dom.hudAssetPct.className = prog.stage === 'decoding' ? 'font-bold text-cyan-300 shrink-0' : 'font-bold text-amber-300 shrink-0';
-        dom.hudAssetBar.style.width = `${pct}%`;
+        dom.hudAssetPct.textContent = `${avgPct}%`;
+        dom.hudAssetPct.className = 'font-bold text-amber-300 shrink-0';
+        dom.hudAssetBar.className = 'h-full bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all duration-150';
+        dom.hudAssetBar.style.width = `${avgPct}%`;
       } else {
         const finalSummary = errorCount > 0
           ? `${loadedCount}/${totalCount} GLB • ${errorCount} Gagal`
-          : (loadedCount > 0 ? `${loadedCount}/${totalCount} GLB Aktif` : `${totalCount}/${totalCount} Fallback Aktif`);
+          : `${loadedCount}/${totalCount} GLB Aktif`;
+        const finalPct = errorCount === 0 ? 100 : avgPct;
+        const barClass = errorCount === 0
+          ? 'h-full bg-emerald-400 transition-all duration-150'
+          : (loadedCount === 0
+            ? 'h-full bg-rose-500 transition-all duration-150'
+            : 'h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-150');
+        const dotClass = errorCount === 0
+          ? 'w-2 h-2 rounded-full bg-emerald-400 shrink-0'
+          : (loadedCount === 0
+            ? 'w-2 h-2 rounded-full bg-rose-500 shrink-0'
+            : 'w-2 h-2 rounded-full bg-amber-400 shrink-0');
+        const pctClass = errorCount === 0
+          ? 'font-bold text-emerald-300 shrink-0'
+          : (loadedCount === 0 ? 'font-bold text-rose-300 shrink-0' : 'font-bold text-amber-300 shrink-0');
 
-        dom.assetStatusDot.className = errorCount > 0
-          ? 'w-2 h-2 rounded-full bg-rose-500 shrink-0'
-          : (loadedCount > 0 ? 'w-2 h-2 rounded-full bg-emerald-400 shrink-0' : 'w-2 h-2 rounded-full bg-cyan-400 shrink-0');
+        dom.assetStatusDot.className = dotClass;
         dom.assetStatusText.textContent = finalSummary;
-        dom.assetProgressPct.textContent = '100%';
-        dom.assetProgressPct.className = errorCount > 0 ? 'font-bold text-rose-300 shrink-0' : 'font-bold text-emerald-300 shrink-0';
-        dom.assetProgressBar.style.width = '100%';
+        dom.assetProgressPct.textContent = `${finalPct}%`;
+        dom.assetProgressPct.className = pctClass;
+        dom.assetProgressBar.className = barClass;
+        dom.assetProgressBar.style.width = `${errorCount === 0 ? 100 : Math.max(12, finalPct)}%`;
+
         dom.assetProgressMeta.innerHTML = '';
         const left = document.createElement('span');
-        left.textContent = errorCount > 0 ? 'Fallback aktif untuk file gagal' : 'Semua model siap digunakan';
+        if (errorCount > 0) {
+          left.textContent = 'Cek panel error • Fallback aktif';
+        } else if (totalCount < ALL_GLB_KEYS.length) {
+          left.textContent = 'Mavic & Goggles dimuat saat dipilih';
+        } else {
+          left.textContent = 'Semua 5 model GLB aktif';
+        }
         const right = document.createElement('span');
-        right.textContent = `${totalCount}/${totalCount}`;
+        right.textContent = `${loadedCount}/${totalCount}`;
         dom.assetProgressMeta.appendChild(left);
         dom.assetProgressMeta.appendChild(right);
 
-        dom.hudAssetDot.className = errorCount > 0
-          ? 'w-2 h-2 rounded-full bg-rose-500 shrink-0'
-          : 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+        dom.hudAssetDot.className = dotClass;
         dom.hudAssetText.textContent = finalSummary;
-        dom.hudAssetPct.textContent = '100%';
-        dom.hudAssetPct.className = errorCount > 0 ? 'font-bold text-rose-300 shrink-0' : 'font-bold text-emerald-300 shrink-0';
-        dom.hudAssetBar.style.width = '100%';
+        dom.hudAssetPct.textContent = `${finalPct}%`;
+        dom.hudAssetPct.className = pctClass;
+        dom.hudAssetBar.className = barClass;
+        dom.hudAssetBar.style.width = `${errorCount === 0 ? 100 : Math.max(12, finalPct)}%`;
+
         hudLoaderHideTimer = setTimeout(() => {
           dom.hudAssetLoader.classList.add('hidden');
-        }, 2800);
+        }, errorCount > 0 ? 5200 : 2800);
       }
     }
 
-    // Unduh file .glb tanpa batas timeout (xhr.timeout = 0) dengan pelaporan persentase real-time
-    function downloadGlbWithoutTimeout(url, onProgress) {
-      return new Promise((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.open('GET', url, true);
-        xhr.responseType = 'arraybuffer';
-        xhr.timeout = 0;
+    // Pemuatan langsung menggunakan GLTFLoader.load() standar tanpa antrean XHR manual
+    function loadGlbModel(key, url, onSuccess) {
+      const currentStatus = state.assetStatus[key];
+      if (currentStatus === 'loading' || currentStatus === 'loaded') return;
 
-        xhr.addEventListener('progress', (event) => {
-          if (typeof onProgress !== 'function') return;
-          if (event.lengthComputable && event.total > 0) {
-            const pct = Math.min(100, Math.max(0, Math.round((event.loaded / event.total) * 100)));
-            onProgress(pct, event.loaded, event.total, true);
-          } else {
-            const estPct = Math.min(95, Math.round((1 - Math.exp(-event.loaded / (2.5 * 1024 * 1024))) * 100));
-            onProgress(estPct, event.loaded, 0, false);
-          }
-        });
-
-        xhr.addEventListener('load', () => {
-          const okStatus = (xhr.status >= 200 && xhr.status < 300) || (xhr.status === 0 && xhr.response && xhr.response.byteLength > 0);
-          if (okStatus) {
-            const len = xhr.response ? xhr.response.byteLength : 0;
-            if (typeof onProgress === 'function') onProgress(100, len, len, true);
-            resolve(xhr.response);
-          } else {
-            reject({ target: xhr, status: xhr.status });
-          }
-        });
-
-        xhr.addEventListener('error', () => {
-          reject({
-            target: xhr,
-            message: xhr.status === 0
-              ? 'Koneksi ditolak / CORS (jalankan via server HTTP, bukan file://).'
-              : `HTTP ${xhr.status} saat mengunduh file.`
-          });
-        });
-
-        xhr.addEventListener('abort', () => {
-          reject(new Error('Unduhan dibatalkan.'));
-        });
-
-        xhr.send();
-      });
-    }
-
-    function executeGlbTask(task) {
-      const { key, url, onSuccess } = task;
-      const fileName = url.replace('./', '');
-      currentGlbKey = key;
+      const fileName = url.replace(/^\.\//, '');
       state.assetStatus[key] = 'loading';
       state.assetProgress[key] = {
         percent: 0,
@@ -2310,107 +2344,68 @@
         computable: true,
         stage: 'downloading'
       };
+      delete state.assetErrors[key];
       updateAssetBadges();
 
-      return downloadGlbWithoutTimeout(url, (percent, loadedBytes, totalBytes, computable) => {
-        state.assetProgress[key] = { percent, loadedBytes, totalBytes, computable, stage: 'downloading' };
-        updateAssetBadges();
-      })
-        .then((arrayBuffer) => {
-          const totalLen = arrayBuffer ? arrayBuffer.byteLength : 0;
-          state.assetProgress[key] = {
-            percent: 100,
-            loadedBytes: totalLen,
-            totalBytes: totalLen,
-            computable: true,
-            stage: 'decoding'
-          };
-          updateAssetBadges();
-
-          return new Promise((resolve) => {
+      try {
+        gltfLoader.load(
+          url,
+          (gltf) => {
             try {
-              gltfLoader.parse(
-                arrayBuffer,
-                './',
-                (gltf) => {
-                  try {
-                    onSuccess(gltf.scene);
-                    state.assetStatus[key] = 'loaded';
-                    state.assetProgress[key] = {
-                      percent: 100,
-                      loadedBytes: totalLen,
-                      totalBytes: totalLen,
-                      computable: true,
-                      stage: 'done'
-                    };
-                    delete state.assetErrors[key];
-                    updateAssetBadges();
-                    showToast(`Model ${fileName} berhasil dimuat (100%)`, 'success', 2000);
-                  } catch (procErr) {
-                    reportGlbError(key, url, procErr);
-                  }
-                  resolve();
-                },
-                (parseErr) => {
-                  reportGlbError(key, url, parseErr);
-                  resolve();
-                }
-              );
-            } catch (syncParseErr) {
-              reportGlbError(key, url, syncParseErr);
-              resolve();
+              onSuccess(gltf.scene);
+              state.assetStatus[key] = 'loaded';
+              state.assetProgress[key] = {
+                percent: 100,
+                loadedBytes: state.assetProgress[key].totalBytes || state.assetProgress[key].loadedBytes,
+                totalBytes: state.assetProgress[key].totalBytes || state.assetProgress[key].loadedBytes,
+                computable: true,
+                stage: 'done'
+              };
+              delete state.assetErrors[key];
+              updateAssetBadges();
+              showToast(`Model ${fileName} berhasil dimuat (100%)`, 'success', 2000);
+            } catch (procErr) {
+              reportGlbError(key, url, procErr);
             }
-          });
-        })
-        .catch((loadErr) => {
-          reportGlbError(key, url, loadErr);
-        });
-    }
-
-    function processNextGlbInQueue() {
-      if (glbQueueRunning) return;
-      const nextKey = GLB_LOAD_ORDER.find((key) => glbQueueMap.has(key));
-      if (!nextKey) {
-        currentGlbKey = null;
-        updateAssetBadges();
-        return;
-      }
-
-      const task = glbQueueMap.get(nextKey);
-      glbQueueMap.delete(nextKey);
-      glbQueueRunning = true;
-
-      executeGlbTask(task).finally(() => {
-        glbQueueRunning = false;
-        currentGlbKey = null;
-        processNextGlbInQueue();
-      });
-    }
-
-    function loadSingleGlb(key, url, onSuccess) {
-      glbQueueMap.set(key, { key, url, onSuccess });
-      state.assetStatus[key] = 'queued';
-      state.assetProgress[key] = {
-        percent: 0,
-        loadedBytes: 0,
-        totalBytes: 0,
-        computable: true,
-        stage: 'queued'
-      };
-      updateAssetBadges();
-
-      if (!glbQueueStarted) {
-        glbQueueStarted = true;
-        setTimeout(() => {
-          processNextGlbInQueue();
-        }, 0);
-      } else if (!glbQueueRunning) {
-        processNextGlbInQueue();
+          },
+          (xhr) => {
+            const loaded = (xhr && typeof xhr.loaded === 'number') ? xhr.loaded : 0;
+            const total = (xhr && typeof xhr.total === 'number') ? xhr.total : 0;
+            if (xhr && xhr.lengthComputable && total > 0) {
+              const pct = Math.min(100, Math.max(0, Math.round((loaded / total) * 100)));
+              state.assetProgress[key] = {
+                percent: pct,
+                loadedBytes: loaded,
+                totalBytes: total,
+                computable: true,
+                stage: pct >= 100 ? 'decoding' : 'downloading'
+              };
+            } else {
+              const estPct = loaded > 0
+                ? Math.min(95, Math.round((1 - Math.exp(-loaded / (2.5 * 1024 * 1024))) * 100))
+                : 0;
+              state.assetProgress[key] = {
+                percent: estPct,
+                loadedBytes: loaded,
+                totalBytes: 0,
+                computable: false,
+                stage: 'downloading'
+              };
+            }
+            updateAssetBadges();
+          },
+          (err) => {
+            reportGlbError(key, url, err);
+          }
+        );
+      } catch (syncErr) {
+        reportGlbError(key, url, syncErr);
       }
     }
 
-    function startBackgroundAssetLoading() {
-      loadSingleGlb('neo', './Neo-v1.glb', (model) => {
+    // Muat 3 file aktif secara paralel saat startup
+    function startInitialAssetLoading() {
+      loadGlbModel('neo', 'Neo-v1.glb', (model) => {
         normalizeModelScale(model, DRONE_SPECS.neo.targetSize);
         model.position.y += 0.14;
         model.traverse((c) => {
@@ -2425,7 +2420,7 @@
         neoModelSlot.add(model);
       });
 
-      loadSingleGlb('remote', './remote-v1.glb', (model) => {
+      loadGlbModel('remote', 'remote-v1.glb', (model) => {
         normalizeModelScale(model, 0.78);
         model.traverse((c) => {
           if (c.isMesh) {
@@ -2441,9 +2436,12 @@
         remoteLed.position.set(0, -0.11, 0.10);
       });
 
-      loadSingleGlb('map', './map-v1.glb', applyExternalMapModel);
+      loadGlbModel('map', 'map-v1.glb', applyExternalMapModel);
+    }
 
-      loadSingleGlb('mavic', './mavic-v1.glb', (model) => {
+    // On-demand: hanya dimuat saat pemain memilih DJI Mavic
+    function ensureMavicLoaded() {
+      loadGlbModel('mavic', 'mavic-v1.glb', (model) => {
         normalizeModelScale(model, DRONE_SPECS.mavic.targetSize);
         model.position.y += 0.18;
         model.traverse((c) => {
@@ -2457,8 +2455,11 @@
         mavicModelSlot.clear();
         mavicModelSlot.add(model);
       });
+    }
 
-      loadSingleGlb('goggles', './goggles-v1.glb', (model) => {
+    // On-demand: hanya dimuat saat pemain menekan tombol Mode FPV
+    function ensureGogglesLoaded() {
+      loadGlbModel('goggles', 'goggles-v1.glb', (model) => {
         normalizeModelScale(model, 0.45);
         gogglesModelSlot.clear();
         gogglesModelSlot.add(model);
@@ -2932,7 +2933,8 @@
         dom.takeoffLabel.textContent = 'Takeoff';
         dom.takeoffLabel.className = 'text-[9px] font-bold uppercase text-emerald-200 tracking-wide';
         dom.takeoffIcon.innerHTML = '<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>';
-        dom.takeoffIcon.className = 'w-5 h-5 text-emerald-300';
+        // Gunakan setAttribute('class', ...) karena className pada SVGElement bersifat read-only
+        dom.takeoffIcon.setAttribute('class', 'w-5 h-5 text-emerald-300');
         dom.btnTakeoffLand.className = 'game-btn glass-panel rounded-2xl w-14 h-14 sm:w-16 sm:h-16 flex flex-col items-center justify-center gap-0.5 border border-emerald-400/50 hover:bg-emerald-500/20';
       } else if (state.flightStatus === 'rth') {
         badge.textContent = 'RTH → H';
@@ -2940,7 +2942,7 @@
         dom.takeoffLabel.textContent = 'Cancel';
         dom.takeoffLabel.className = 'text-[9px] font-bold uppercase text-amber-200 tracking-wide';
         dom.takeoffIcon.innerHTML = '<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>';
-        dom.takeoffIcon.className = 'w-5 h-5 text-amber-300';
+        dom.takeoffIcon.setAttribute('class', 'w-5 h-5 text-amber-300');
         dom.btnTakeoffLand.className = 'game-btn glass-panel rounded-2xl w-14 h-14 sm:w-16 sm:h-16 flex flex-col items-center justify-center gap-0.5 border border-amber-400/50 hover:bg-amber-500/20';
       } else {
         badge.textContent = state.flightStatus === 'landing' ? 'LANDING' : (state.flightStatus === 'takingoff' ? 'TAKEOFF' : 'IN FLIGHT');
@@ -2948,7 +2950,7 @@
         dom.takeoffLabel.textContent = 'Land';
         dom.takeoffLabel.className = 'text-[9px] font-bold uppercase text-rose-200 tracking-wide';
         dom.takeoffIcon.innerHTML = '<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>';
-        dom.takeoffIcon.className = 'w-5 h-5 text-rose-300';
+        dom.takeoffIcon.setAttribute('class', 'w-5 h-5 text-rose-300');
         dom.btnTakeoffLand.className = 'game-btn glass-panel rounded-2xl w-14 h-14 sm:w-16 sm:h-16 flex flex-col items-center justify-center gap-0.5 border border-rose-400/50 hover:bg-rose-500/20';
       }
     }
@@ -2956,6 +2958,10 @@
     function toggleCameraMode() {
       SoundEngine.unlock();
       SoundEngine.playClick();
+      const enteringFpv = state.cameraMode === 'remote';
+      if (enteringFpv) {
+        ensureGogglesLoaded();
+      }
       dom.cameraFlash.classList.remove('visor-flash');
       void dom.cameraFlash.offsetWidth;
       dom.cameraFlash.classList.add('visor-flash');
@@ -3099,6 +3105,10 @@
       SoundEngine.playClick();
       state.selectedDrone = id;
       applySelectedDroneVisibility();
+
+      if (id === 'mavic') {
+        ensureMavicLoaded();
+      }
 
       if (id === 'neo') {
         dom.selectNeoBtn.className = 'game-btn glass-panel text-left rounded-2xl p-3 sm:p-4 border-2 border-orange-500 bg-orange-500/10 hover:bg-orange-500/15 transition-all relative overflow-hidden';
@@ -3540,18 +3550,25 @@
     }
 
     /* =====================================================================
-       15. INISIALISASI INSTAN (< 1 DETIK) & PEMUATAN GLB BERURUTAN
+       15. INISIALISASI INSTAN (< 1 DETIK) & PEMUATAN PARALEL GLTFLoader.load()
        ===================================================================== */
+    let appInitialized = false;
     function init() {
+      if (appInitialized) return;
+      appInitialized = true;
       applySelectedDroneVisibility();
       updateHudBattery();
       updateTakeoffButtonUI();
       setGimbalAngle(0);
-      startBackgroundAssetLoading();
+      startInitialAssetLoading();
       animate();
     }
 
-    window.addEventListener('load', init);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+      init();
+    }
   </script>
 </body>
 </html>
